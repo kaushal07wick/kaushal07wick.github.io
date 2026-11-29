@@ -58,7 +58,11 @@ test('cursor strokes excavate a continuous groove and leave persistent volume-co
 });
 test('touch scrolling stays native and DPR is capped without clearing the raked surface on resize',()=>{
   const p=page();p.enter(true);p.step();
-  const clean=Array.from(p.bed().levels);p.events.pointermove({clientX:900,clientY:300,pointerType:'touch'});p.step();assert.deepEqual(Array.from(p.bed().levels),clean);
+  const clean=Array.from(p.bed().levels);
+  p.events.pointerdown({clientX:900,clientY:300,pointerType:'touch',target:{closest:()=>({})}});p.step();assert.deepEqual(Array.from(p.bed().levels),clean);
+  p.events.pointerdown({clientX:900,clientY:300,pointerType:'touch'});
+  p.events.pointermove({clientX:950,clientY:300,pointerType:'touch'});p.step();assert.notDeepEqual(Array.from(p.bed().levels),clean);
+  p.events.pointercancel();p.events.pointerup();
   p.events.pointermove({clientX:900,clientY:300,pointerType:'mouse'});p.step(100);
   assert.equal(p.canvas.width,1500);assert.equal(p.canvas.height,480);
   const previous=Array.from(p.bed().levels);p.events.resize();p.step();assert.deepEqual(Array.from(p.bed().levels),previous);

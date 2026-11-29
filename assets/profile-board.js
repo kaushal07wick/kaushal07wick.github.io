@@ -22,7 +22,7 @@
   },
   {
     "heading": "24+ streams. 6 edge nodes.",
-    "detail": "Built a distributed inference runtime for live video.",
+    "detail": "Distributed inference for concurrent live video streams.",
     "rows": [
       "ffffffffffff",
       "bbbbbbbbbbbb",
@@ -35,8 +35,8 @@
     ]
   },
   {
-    "heading": "Desktop apps, built for fun.",
-    "detail": "Antimatter and Vibe Notch. Native tools built for the Mac.",
+    "heading": "Native apps for everyday use.",
+    "detail": "Antimatter, Vibe Notch, and Folio. Native desktop tools.",
     "rows": [
       "ddiccichfijgggjigciiciid",
       "dcccccjhjjggggfjjhcccccd",
@@ -82,7 +82,7 @@
   },
   {
     "heading": "From idea to production.",
-    "detail": "I work with customers, ship the software, and keep it running.",
+    "detail": "Customer-facing ML systems, from deployment to daily operation.",
     "rows": [
       "eeeeeeeeleeeeeeeeeeeeeee",
       "eeleeeeeeeeeeeeeefeeeeee",

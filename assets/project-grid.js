@@ -30,6 +30,7 @@
     selected = card; opener = trigger;
     card.classList.add('is-detached');
     dialog.showModal();
+    globalThis.fxPreview?.(dialog);
     dialog.scrollTop = 0;
     close.focus({ preventScroll: true });
     if (!reduced.matches && artwork.animate) {
@@ -41,6 +42,9 @@
   }
   cards.forEach(card => {
     card.querySelector('.stamp-open').addEventListener('click', event => open(card, event.currentTarget));
+    card.addEventListener('click', event => {
+      if (!event.target.closest('a,button') && (event.pointerType === 'touch' || matchMedia('(hover: none)').matches)) open(card, card);
+    });
     card.addEventListener('dblclick', event => {
       if (!event.target.closest('a,button')) { event.preventDefault(); open(card, card); }
     });
@@ -75,6 +79,7 @@
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    globalThis.fxPreview?.hide?.();
     demo.querySelectorAll('video').forEach(video => video.pause());
     demo.replaceChildren();
     flight?.cancel(); flight = null;

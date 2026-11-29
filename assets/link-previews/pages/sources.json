@@ -1,0 +1,75 @@
+{
+  "captured": "2026-11-29",
+  "method": "Actual public webpage captures, fetched through the existing /api/shot endpoint, inspected and cached as local WebP. LinkedIn requires sign-in; Medium shows a verification screen; the Streamlit demo is asleep. These captures are not project illustrations or mocked pages.",
+  "pages": [
+    {
+      "url": "https://github.com/kaushal07wick/nanocodex",
+      "asset": "nanocodex.webp"
+    },
+    {
+      "url": "https://github.com/kaushal07wick/FinSight",
+      "asset": "finsight.webp"
+    },
+    {
+      "url": "https://github.com/kaushal07wick/FamAgent",
+      "asset": "famagent.webp"
+    },
+    {
+      "url": "https://github.com/kaushal07wick/waves-voicebot",
+      "asset": "waves-voicebot.webp"
+    },
+    {
+      "url": "https://finsight-data.streamlit.app/",
+      "asset": "finsight-demo.webp"
+    },
+    {
+      "url": "https://osmogrep.com",
+      "asset": "osmogrep-site.webp"
+    },
+    {
+      "url": "https://github.com/kaushal07wick/OsmoGrep",
+      "asset": "osmogrep-repo.webp"
+    },
+    {
+      "url": "https://github.com/kaushal07wick/folio-releases",
+      "asset": "folio-releases.webp"
+    },
+    {
+      "url": "https://github.com/kaushal07wick/Vibe-Notch",
+      "asset": "vibe-notch.webp"
+    },
+    {
+      "url": "https://github.com/kaushal07wick/Captions",
+      "asset": "captions.webp"
+    },
+    {
+      "url": "https://github.com/kaushal07wick/StreamSSN",
+      "asset": "streamssn.webp"
+    },
+    {
+      "url": "https://github.com/kaushal07wick/litellm-aggregator",
+      "asset": "litellm.webp"
+    },
+    {
+      "url": "https://linkedin.com/in/11kaushalkumar",
+      "asset": "linkedin.webp"
+    },
+    {
+      "url": "https://medium.com/@kaushalc64",
+      "asset": "medium.webp"
+    },
+    {
+      "url": "https://kaushalchoudhary.com/blog/cctv-face-recognition/",
+      "asset": "article-cctv.webp",
+      "capture_url": "https://kaushalchoudhary.com/blog/cctv-face-recognition/?capture=public"
+    },
+    {
+      "url": "https://kaushalchoudhary.com/blog/osmogrep/",
+      "asset": "article-osmogrep.webp"
+    },
+    {
+      "url": "https://kaushalchoudhary.com/blog/image-scraping/",
+      "asset": "article-image-scraping.webp"
+    }
+  ]
+}

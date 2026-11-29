@@ -7,7 +7,7 @@ const root = resolve(__dirname, '..');
 const source = readFileSync(resolve(root, 'assets/site-fx.js'), 'utf8');
 const script = source.slice(source.indexOf('  (function () {', source.indexOf('// ---------- link hover preview')), source.indexOf('  // ---------- easter eggs'));
 
-function page({ imagesReady = true } = {}) {
+function page({ imagesReady = true, popover = false, fine = true, width = 1100 } = {}) {
   const events = {}, timers = new Map();
   let next = 0;
   function element() {
@@ -24,12 +24,13 @@ function page({ imagesReady = true } = {}) {
   }
   function link(url, project) { const a = element(); a.setAttribute('href', url); a.project = project; return a; }
   const project = { dataset: { poster: '/assets/projects/osmogrep-cli-poster.jpg', img: '/wrong.gif' } };
-  const links = [link('https://github.com/kaushal07wick/OsmoGrep', project), link('https://www.wiredleap.ai'), link('https://unknown.example'), link('javascript:alert(1)'), link('#work'), link('https://smallest.ai'), link('https://lancedb.com'), link('https://github.com/kaushal07wick/'), link('https://twitter.com/ofcboogeyman'), link('https://linkedin.com/in/11kaushalkumar')];
+  const links = [link('https://github.com/kaushal07wick/OsmoGrep', project), link('https://www.wiredleap.ai'), link('https://unknown.example'), link('javascript:alert(1)'), link('#work'), link('https://smallest.ai'), link('https://lancedb.com'), link('https://github.com/kaushal07wick/'), link('https://twitter.com/ofcboogeyman'), link('https://linkedin.com/in/11kaushalkumar'), link('https://medium.com/@kaushalc64'), link('https://github.com/kaushal07wick'),link('/blog/osmogrep/'),link('mailto:kaushalc64@gmail.com'),link('/assets/projects/osmogrep-cli.mp4')];
   links[3].setAttribute('data-preview', '');
-  links[9].setAttribute('data-preview-skip', '');
-  const card = element(), document = { getElementById: () => card, createElement: element, querySelectorAll: () => links, documentElement: { clientWidth: 1100 } };
+  links[11].setAttribute('data-preview-skip', '');
+  const card = element(), document = { getElementById: () => card, createElement: element, querySelectorAll: () => links, documentElement: { clientWidth: width } };
+  if(popover){card.nativeOpen=false;card.showPopover=()=>card.nativeOpen=true;card.hidePopover=()=>card.nativeOpen=false;card.matches=()=>card.nativeOpen;}
   const context = {
-    window: {}, document, URL, location: new URL('http://localhost:4321/'), innerHeight: 800,
+    fine: { matches: fine }, window: {}, document, URL, location: new URL('http://localhost:4321/'), innerHeight: 800,
     addEventListener: (k, f) => { events[k] = f; },
     setTimeout(f) { timers.set(++next, f); return next; }, clearTimeout: id => timers.delete(id),
   };
@@ -40,16 +41,42 @@ function page({ imagesReady = true } = {}) {
   };
 }
 
-test('project previews use their already-local poster, without screenshot or favicon requests', () => {
+test('touch and small screens retain direct links without invisible preview popovers or image loads', () => {
+  for (const options of [{ fine: false }, { width: 390 }]) {
+    const p = page({ ...options, popover: true });
+    p.hover(0); p.links[0].emit('focus');
+    assert.equal(p.card.children.length, 0);
+    assert.equal(p.card.nativeOpen, false);
+    assert.equal(p.links[0].getAttribute('href'), 'https://github.com/kaushal07wick/OsmoGrep');
+  }
+});
+
+test('project previews show the actual linked website, ignoring adjacent artwork', () => {
   const p = page();
   assert.equal(p.card.children.length, 0);
   p.hover(0);
-  assert.equal(p.image().src, '/assets/projects/osmogrep-cli-poster.jpg');
+  assert.equal(p.image().src, '/assets/link-previews/pages/osmogrep-repo.webp');
   assert.equal(p.card.children.at(-1).textContent, 'github.com');
   assert.equal(p.card.classList.contains('show'), true);
-  assert.equal(p.card.style.left, '788px');
-  assert.ok(Number.parseFloat(p.card.style.top) >= 12);
-  assert.doesNotMatch(script, /\/api\/shot|\/cms\/shot|google\.com|new Image|fetch\(/);
+  assert.equal(p.card.style.left, '682px');
+  assert.ok(Number.parseFloat(p.card.style.top) >= 80);
+  assert.doesNotMatch(script, /project\.dataset|dataset\.previewImage|repo-previews|favicon/);
+});
+
+test('previews follow the hovered pointer, avoid navigation, and stop moving after dismissal', () => {
+  const p=page();p.hover(0);
+  p.links[0].emit('mousemove',{clientX:1000,clientY:100});
+  assert.equal(p.card.style.left,'702px');
+  assert.equal(p.card.style.top,'118px');
+  p.links[0].emit('mousemove',{clientX:100,clientY:790});
+  assert.equal(p.card.style.left,'118px');
+  assert.equal(p.card.style.top,'562px');
+  p.events.scroll();
+  p.links[0].emit('mousemove',{clientX:500,clientY:300});
+  assert.equal(p.card.style.left,'118px');
+  p.links[0].emit('focus');
+  assert.equal(p.card.style.left,'682px');
+  assert.ok(Number.parseFloat(p.card.style.top)>=80);
 });
 
 test('unavailable images and unknown hosts never display an empty preview card', () => {
@@ -57,27 +84,29 @@ test('unavailable images and unknown hosts never display an empty preview card',
   assert.equal(p.image().src, '/assets/link-previews/wiredleap.webp');
   assert.ok(existsSync(resolve(root, p.image().src.slice(1))));
   const oldImage = p.image(); p.hover(2);
-  assert.equal(p.card.classList.contains('show'), false);
+  assert.equal(p.image().src, 'https://kaushalchoudhary.com/api/shot?url=https%3A%2F%2Funknown.example%2F');
+  p.image().emit('error');assert.equal(p.card.classList.contains('show'), false);
   oldImage.emit('error');
   assert.equal(p.card.classList.contains('show'), false);
   p.hover(1); const broken = p.image(); broken.emit('error'); assert.equal(broken.removed, true);
   assert.equal(p.card.classList.contains('show'), false);
 });
 
-test('profile links use real local captures and login-gated destinations opt out', () => {
+test('all social profiles have local previews and explicit opt-outs remain respected', () => {
   const p = page();
-  for (const [index, image, title] of [[7, 'github.webp', 'Kaushal on GitHub'], [8, 'x.webp', 'Kaushal on X']]) {
+  for (const [index, image, title] of [[7, 'social/github.webp', 'Kaushal on GitHub'], [8, 'social/x.webp', 'Kaushal on X'], [9, 'pages/linkedin.webp', 'LinkedIn profile'], [10, 'pages/medium.webp', 'Medium writing']]) {
     p.hover(index);
-    assert.equal(p.image().src, '/assets/link-previews/social/' + image);
+    assert.equal(p.image().src, '/assets/link-previews/' + image);
     assert.ok(existsSync(resolve(root, p.image().src.slice(1))));
     assert.equal(p.card.children.find(x => x.className === 'lc-title').textContent, title);
     assert.equal(p.card.classList.contains('show'), true);
   }
-  p.events.scroll(); p.hover(9);
+  p.events.scroll(); p.hover(11);
   assert.equal(p.card.classList.contains('show'), false);
   const html = readFileSync(resolve(root, 'index.html'), 'utf8');
-  assert.match(html, /href="https:\/\/linkedin.com\/in\/11kaushalkumar" data-preview-skip/);
-  assert.match(html, /href="https:\/\/medium.com\/@kaushalc64" data-preview-skip/);
+  const footer=html.slice(html.indexOf('<footer class="site-footer"'),html.indexOf('</footer>'));
+  assert.doesNotMatch(footer,/data-preview-skip|title="(?:LinkedIn|Medium)/);
+  for(const platform of ['GitHub','LinkedIn','X','Medium'])assert.ok(footer.includes('aria-label="'+platform+'"'));
 });
 
 test('a preview opens only when its image loads, and late loads cannot reopen dismissed cards', () => {
@@ -117,4 +146,36 @@ test('keyboard, Escape, scroll, and leaving before the hover delay close the car
   p.links[4].emit('focus'); assert.equal(p.card.classList.contains('show'), false);
   p.context.window.fxPreview(); p.links[0].emit('focus'); p.links[0].emit('blur');
   assert.equal(p.card.classList.contains('show'), false);
+});
+
+test('internal articles use public page captures and non-web destinations stay native',()=>{
+  const p=page();p.hover(12);assert.equal(p.image().src,'/assets/link-previews/pages/article-osmogrep.webp');
+  p.events.scroll();p.hover(13);assert.equal(p.card.classList.contains('show'),false);p.hover(14);assert.equal(p.card.classList.contains('show'),false);
+  p.hover(9);assert.equal(p.card.children.find(x=>x.className==='lc-state').textContent,'Sign-in required');
+  p.hover(10);assert.equal(p.card.children.find(x=>x.className==='lc-state').textContent,'Verification required');
+});
+
+test('preview popovers appear above native project dialogs and close with the trigger',()=>{
+  const p=page({imagesReady:false,popover:true});p.hover(0);assert.equal(p.card.nativeOpen,false);
+  p.image().emit('load');assert.equal(p.card.nativeOpen,true);
+  p.links[0].emit('mouseleave');assert.equal(p.card.nativeOpen,false);
+  p.hover(1);p.image().emit('load');assert.equal(p.card.nativeOpen,true);
+  p.context.window.fxPreview.hide();assert.equal(p.card.nativeOpen,false);
+});
+
+test('every current webpage link has a real local capture and no project-art override',()=>{
+  const html=readFileSync(resolve(root,'index.html'),'utf8');
+  const captures=JSON.parse(script.match(/const captures = ([\s\S]*?);\n/)[1]);
+  const companies=JSON.parse(script.match(/const snapshots = ([\s\S]*?);\n/)[1]);
+  for(const [,href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)){
+    if(href.startsWith('#'))continue;
+    const target=new URL(href,'https://kaushalchoudhary.com');
+    if(!/^https?:$/.test(target.protocol)||/\.(?:mp4|webm|zip|dmg|exe)$/i.test(target.pathname))continue;
+    const host=target.hostname.replace(/^www\./,''),key=host+target.pathname.replace(/\/$/,'')+target.search;
+    const capture=captures[key];
+    const image=capture?.image||((target.pathname==='/'&&companies[host])?'/assets/link-previews/'+companies[host]+'.webp':null);
+    assert.ok(image,'Missing cached webpage preview: '+href);assert.ok(existsSync(resolve(root,image.slice(1))),image);
+    assert.match(image,/\.webp$/);
+  }
+  assert.doesNotMatch(html,/data-preview-image=/);
 });

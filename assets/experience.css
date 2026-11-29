@@ -1,12 +1,12 @@
-#experience{scroll-margin-top:80px;padding-top:35px;font-family:ProfileMono,monospace;overflow:visible}
+#experience{scroll-margin-top:80px;padding-top:35px;font-family:ProfileMono,monospace;overflow:visible;background-color:#f8f5ed;background-image:url('/assets/experience/letterpress-paper.svg')}
 #experience>.wrap{max-width:1120px;padding-inline:clamp(24px,4vw,48px)}
-.experience-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:40px;padding:0 0 42px}
+.experience-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch;gap:clamp(32px,5vw,64px);padding:0 0 64px}
+.experience-intro>div{display:flex;flex-direction:column;justify-content:start;min-height:0;padding-block:0}
 .experience-intro h3{font:550 clamp(22px,2.9vw,32px)/1.35 ProfileMono,monospace;letter-spacing:-.055em;color:var(--ink)}
-.experience-intro p{max-width:61ch;margin-top:20px;font:400 13px/1.9 ProfileMono,monospace;color:var(--copy)}
-.experience-art{width:100%;aspect-ratio:1400/788;margin:0;justify-self:end;transform:none;filter:drop-shadow(0 12px 16px #12284718);transition:transform .8s cubic-bezier(.16,1,.3,1)}
-.experience-art:hover{transform:translateY(-3px)}
-.experience-art-window{position:relative;width:100%;height:100%;overflow:hidden;background:#24282b}
-.experience-art-window img{display:block;width:100%;height:100%;object-fit:contain}
+.experience-intro p{max-width:54ch;margin-top:22px;font:400 13px/1.9 ProfileMono,monospace;color:var(--copy)}
+.experience-art{width:100%;height:100%;min-height:0;margin:0;align-self:stretch;justify-self:stretch;transform:none;filter:none}
+.experience-art-window{position:relative;width:100%;height:100%;overflow:hidden;background:#e9e1c8}
+.experience-art-window img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
 .work-history{border-top:1px dashed var(--rule)}
 .work-role{--work-ink:#1d2017;--work-tint:#f2c32f;--work-accent:#8a6500;display:grid;grid-template-columns:148px minmax(0,1fr);align-items:start;gap:clamp(26px,4vw,52px);padding:32px 0;border-bottom:1px dashed var(--rule)}
 .work-role[data-company="smallest"]{--work-ink:#f2fff6;--work-tint:#054d41;--work-accent:#076c58}
@@ -43,8 +43,9 @@ a.company-stamp:hover,a.company-stamp:focus-visible{transform:translateY(-4px) r
 .research-stamp .research-dates{font:400 9px/1.7 ProfileMono,monospace;color:var(--secondary);margin:5px 0 12px}
 .research-stamp h4{font:550 11px/1.7 ProfileMono,monospace;color:var(--ink)}
 .research-stamp p{font:400 11px/1.8 ProfileMono,monospace;color:var(--copy);margin-top:6px;max-width:44ch}
+:root[data-theme="dark"] #experience{background-color:#171b18}
 :root[data-theme="dark"] .work-role{--work-accent:#f2c32f}
 :root[data-theme="dark"] .work-role[data-company="smallest"]{--work-accent:#8bd6ad}:root[data-theme="dark"] .work-role[data-company="quartermaster"]{--work-accent:#c1c0ce}:root[data-theme="dark"] .work-role[data-company="lancedb"]{--work-accent:#ff8b64}:root[data-theme="dark"] .work-role[data-company="fisclouds"]{--work-accent:#82a6ff}
-@media(max-width:800px){.experience-intro{grid-template-columns:1fr;gap:26px}.experience-art{width:100%;max-width:520px;justify-self:start}.experience-intro h3{font-size:23px}.experience-intro p{font-size:12px}.work-role{grid-template-columns:140px minmax(0,1fr);gap:28px}.company-stamp{min-height:142px;padding:14px}.company-stamp strong{font-size:15px}.research-stamp{padding:20px 18px;gap:12px}}
+@media(max-width:800px){.experience-intro{grid-template-columns:1fr;gap:26px}.experience-intro>div{min-height:0;justify-content:start}.experience-art{width:100%;height:auto;min-height:0;aspect-ratio:4/3;max-width:100%;justify-self:start}.experience-intro h3{font-size:23px}.experience-intro p{font-size:12px}.work-role{grid-template-columns:140px minmax(0,1fr);gap:28px}.company-stamp{min-height:142px;padding:14px}.company-stamp strong{font-size:15px}.research-stamp{padding:20px 18px;gap:12px}}
 @media(max-width:600px){.experience-intro{grid-template-columns:1fr;padding-right:0;gap:24px}.experience-intro h3{font-size:24px}.experience-art{display:block;max-width:100%}.work-role{grid-template-columns:1fr;gap:22px;padding:28px 0}.work-company{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:20px;align-items:center}.company-stamp{grid-row:span 2;min-height:140px}.work-dates{margin-top:auto;font-size:10px}.work-location{margin-bottom:auto;font-size:10px}.work-details{padding:0}.work-details li{font-size:12px}.research-grid{grid-template-columns:1fr;gap:15px}.research-stamp{padding:23px}}
 @media(prefers-reduced-motion:reduce){.experience-art,a.company-stamp{transition:none;transform:none!important}#experience .reveal{opacity:1;transform:none;transition:none}}

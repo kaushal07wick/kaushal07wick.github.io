@@ -11,14 +11,5 @@
       "asset": "x.webp"
     }
   ],
-  "unavailable": [
-    {
-      "url": "https://linkedin.com/in/11kaushalkumar",
-      "reason": "Capture returned the LinkedIn sign-in screen. Use the native link label."
-    },
-    {
-      "url": "https://medium.com/@kaushalc64",
-      "reason": "Capture returned a security verification screen. Use the native link label."
-    }
-  ]
+  "unavailable": []
 }

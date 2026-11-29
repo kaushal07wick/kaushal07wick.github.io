@@ -6,7 +6,7 @@ const test = require('node:test');
 const root = resolve(__dirname, '..');
 const script = readFileSync(resolve(root, 'assets/project-grid.js'), 'utf8');
 
-function page(reduce = false, hasRecording = false, writeText = async () => {}) {
+function page(reduce = false, hasRecording = false, writeText = async () => {}, touch = false) {
   function element() {
     const handlers = {}, classes = new Set();
     return {
@@ -37,10 +37,29 @@ function page(reduce = false, hasRecording = false, writeText = async () => {}) 
   const stackTemplate = { content: { cloneNode: () => ({ clonedStack: true }) } };
   const image = {};
   card.querySelector = s => ({ '.stamp-face': face, '.project-info': info, '.prow-media': card, '.stamp-open': button, '.stamp-art': image, '.project-demo-template': card.hasRecording ? recording : null, '.project-stack-template': stackTemplate })[s];
+  const previewCalls=[];let previewHides=0;const fxPreview=target=>previewCalls.push(target);fxPreview.hide=()=>previewHides++;
   const motion = element(); motion.matches = reduce;
-  runInNewContext(script, { document: { getElementById: () => dialog, querySelectorAll: () => [card] }, matchMedia: () => motion, navigator: { clipboard: writeText === null ? undefined : { writeText } } });
-  return { dialog, card, button, close, copy, artwork, title, motion, image, demo, video, visual, content, stack, open() { button.emit('click', { currentTarget: button }); } };
+  runInNewContext(script, { fxPreview, document: { getElementById: () => dialog, querySelectorAll: () => [card] }, matchMedia: query => query.includes('hover') ? { matches: touch } : motion, navigator: { clipboard: writeText === null ? undefined : { writeText } } });
+  return { previewCalls,previewHides:()=>previewHides,dialog, card, button, close, copy, artwork, title, motion, image, demo, video, visual, content, stack, open() { button.emit('click', { currentTarget: button }); } };
 }
+
+test('a single touch click opens details, nested actions stay native, and scrolling does not open a card', () => {
+  for (const coarse of [false, true]) {
+    const p = page(false, false, undefined, coarse);
+    const blank = { closest: () => null };
+    p.card.emit('pointermove', { pointerType: 'touch', target: blank });
+    p.card.emit('pointercancel');
+    assert.equal(p.dialog.open, false);
+    p.card.emit('click', { pointerType: 'touch', target: { closest: () => ({}) } });
+    assert.equal(p.dialog.open, false);
+    p.card.emit('click', { pointerType: coarse ? undefined : 'touch', target: blank });
+    assert.equal(p.dialog.open, true);
+    p.dialog.close(); assert.equal(p.card.focused, true);
+  }
+  const desktop = page();
+  desktop.card.emit('click', { pointerType: 'mouse', target: { closest: () => null } });
+  assert.equal(desktop.dialog.open, false);
+});
 
 test('technology badges sit below the art, move to Antimatter’s right column, and reset for the next project', () => {
   const p = page(); p.open();
@@ -122,6 +141,7 @@ test('the recording is mounted only on open, paused on close, and absent for pro
 test('opening a stamp clones its art and details, names the native dialog, and detaches its source', () => {
   const p = page(); p.open();
   assert.equal(p.dialog.open, true);
+  assert.equal(p.previewCalls[0],p.dialog);
   assert.equal(p.artwork.dataset.stamp, 'starfield');
   assert.equal(p.artwork.children[0].originalArtwork, true);
   assert.equal(p.copy.children[0].title.id, 'projectDialogTitle');
@@ -135,6 +155,7 @@ test('opening a stamp clones its art and details, names the native dialog, and d
   assert.equal(p.dialog.open, false);
   assert.equal(p.card.classList.contains('is-detached'), false);
   assert.equal(p.button.focused, true);
+  assert.equal(p.previewHides(),1);
   assert.equal(p.artwork.animations[0].cancelled, true);
 });
 
@@ -198,11 +219,11 @@ test('Enter and Space open a focused stamp without hijacking keys on nested link
 test('Folio joins the main stamps with its own art, real mark, public link and complete detail template',()=>{
   const html=readFileSync(resolve(root,'index.html'),'utf8');
   const cards=html.match(/<article class="prow project-card"[\s\S]*?<\/article>/g);
-  assert.match(cards[0],/>OsmoGrep</);assert.match(cards[1],/id="project-folio"/);
-  assert.match(cards[1],/assets\/projects\/folio-paper-stamp.webp/);
-  assert.match(cards[1],/assets\/projects\/folio-icon.png/);
-  assert.match(cards[1],/HTML and PowerPoint, with local AI editing/);
-  assert.match(cards[1],/href="https:\/\/github.com\/kaushal07wick\/folio-releases"/);
-  assert.doesNotMatch(cards[1],/github.com\/kaushal07wick\/folio["/]/);
-  for(const tech of ['Rust','Tauri','Svelte'])assert.match(cards[1],new RegExp('<span>'+tech+'<'));
+  assert.match(cards[0],/>OsmoGrep</);const folio=cards.find(card=>card.includes('id="project-folio"'));assert.ok(folio);
+  assert.match(folio,/assets\/projects\/folio-paper-stamp.webp/);
+  assert.match(folio,/assets\/projects\/folio-icon.png/);
+  assert.match(folio,/HTML and PowerPoint, with local AI editing/);
+  assert.match(folio,/href="https:\/\/github.com\/kaushal07wick\/folio-releases"/);
+  assert.doesNotMatch(folio,/github.com\/kaushal07wick\/folio["/]/);
+  for(const tech of ['Rust','Tauri','Svelte'])assert.match(folio,new RegExp('<span>'+tech+'<'));
 });

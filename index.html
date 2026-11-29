@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/site-fx.css?v=5" />
+<link rel="stylesheet" href="/assets/site-fx.css?v=8ce2bb8ebf" />
 <style>
   *{ margin:0; padding:0; box-sizing:border-box; }
   :root{
@@ -87,15 +87,15 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/theme.css?v=5">
-<link rel="stylesheet" href="/assets/hero-type.css?v=6">
-<link rel="stylesheet" href="/assets/profile-board.css?v=6">
-<link rel="stylesheet" href="/assets/logo-brand.css?v=3">
-<link rel="stylesheet" href="/assets/experience.css?v=dc00312caf">
-<link rel="stylesheet" href="/assets/project-grid.css?v=8e6e15a01b">
+<link rel="stylesheet" href="/assets/hero-type.css?v=604fe4ca6f">
+<link rel="stylesheet" href="/assets/profile-board.css?v=9ce12b355a">
+<link rel="stylesheet" href="/assets/logo-brand.css?v=ddce7055e1">
+<link rel="stylesheet" href="/assets/experience.css?v=e64a5f5b63">
+<link rel="stylesheet" href="/assets/project-grid.css?v=50cac76cc2">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css">
-<link rel="stylesheet" href="/assets/site-motion.css?v=1">
-<link rel="stylesheet" href="/assets/footer.css?v=811e5f40a4">
-<link rel="stylesheet" href="/assets/collections.css?v=2f894adb95">
+<link rel="stylesheet" href="/assets/site-motion.css?v=38da046753">
+<link rel="stylesheet" href="/assets/footer.css?v=9d74b1577c">
+<link rel="stylesheet" href="/assets/collections.css?v=39799ddb01">
 </head>
 <body>
 
@@ -134,8 +134,8 @@
       <img class="featimg hero-day" src="assets/hero-options/04-copper-fuji-dither.webp" width="1672" height="941" alt="Dithered illustration of Mount Fuji"><img class="featimg hero-night" src="assets/hero-options/06-fuji-night-dither.webp" width="1672" height="941" alt="" aria-hidden="true" loading="eager">
     </div>
     <div class="hero-type-panel type-space">
-      <h1>I’m a forward-deployed<br><span class="type-halftone">ML engineer.</span><br>I optimize inference.</h1>
-      <p class="hero-type-summary">And I build desktop apps for fun.</p>
+      <h1>Forward-deployed<br><span class="type-halftone">ML engineering.</span><br>Production inference.</h1>
+      <p class="hero-type-summary">Native desktop apps for work and play.</p>
     </div>
   </div>
 </header>
@@ -145,8 +145,8 @@
   <div class="wrap profile">
     <div class="profile-intro reveal">
       <span class="profile-label">A little about me</span>
-      <h2 id="profile-heading">I’m Kaushal.<br>I build ML for<br>the real world.</h2>
-      <p>I’m a forward-deployed ML engineer at WiredLeap. I work with customers, make inference faster, and look after what I ship. I also build native Mac apps for fun.</p>
+      <h2 id="profile-heading">ML in production.<br>Native apps for<br>everyday use.</h2>
+      <p>Forward-deployed ML engineer at WiredLeap, working across customer deployments, faster inference, and native Mac applications.</p>
     </div>
     <figure class="profile-board reveal" id="profile-board" tabindex="0" aria-label="Work highlights. Hover or focus to hold the current scene.">
       <div class="board-grid" aria-hidden="true">
@@ -261,12 +261,14 @@
     <div class="postal-heading reveal"><span class="postal-number">01</span><h2>Projects</h2></div>
     <div class="projx reveal">
       <div class="projx-list project-bento" aria-label="Projects">
-        <article class="prow project-card" tabindex="0" aria-labelledby="project-1" data-stamp="starfield" data-img="assets/projects/osmogrep-heron.webp">
+        <div class="project-featured">
+          <div class="project-column">
+            <article class="prow project-card" tabindex="0" aria-labelledby="project-1" data-stamp="starfield" data-img="assets/projects/osmogrep-heron.webp">
           <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="assets/projects/osmogrep-heron.webp" width="1000" height="1250" alt="Moonlit heron, vermilion observatory and gold constellations on bottle-green ink" loading="lazy" decoding="async"><div class="stamp-issue" aria-hidden="true"><span>01</span><span>26</span></div><div class="stamp-heading"><span class="stamp-label">A coding partner. In your terminal.</span><strong>OsmoGrep</strong></div></div></div>
           <button class="stamp-open" type="button" aria-label="Open OsmoGrep details">Details ↗</button>
           <div class="project-info">
           <div class="prow-head"><span class="project-detail project-mark"><img src="assets/projects/osmogrep-mark.svg" width="28" height="26" alt="" loading="lazy"></span><h3 id="project-1">OsmoGrep</h3></div>
-          <p>I built a Rust agent that reads, edits, and tests code in your terminal.</p><div class="prow-links"><a class="iconlink" href="https://osmogrep.com" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-external"/></svg><span>Visit website</span></a>
+          <p>A terminal-native coding agent that reads, edits, and tests code, with reviewable diffs.</p><div class="prow-links"><a class="iconlink" href="https://osmogrep.com" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-external"/></svg><span>Visit website</span></a>
             <a class="iconlink" href="https://github.com/kaushal07wick/OsmoGrep" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
           </div>
           <div class="project-detail project-terminal">
@@ -278,43 +280,47 @@
         <template class="project-demo-template"><section class="project-demo" aria-label="OsmoGrep demo"><figure><video controls playsinline preload="none" width="1920" height="1094" poster="assets/projects/osmogrep-cli-poster.jpg" aria-label="OsmoGrep terminal walkthrough"><source src="assets/projects/osmogrep-cli.mp4" type="video/mp4"><a href="assets/projects/osmogrep-cli.mp4">Open the terminal recording</a></video></figure></section></template>
         <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-rust"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/rust.svg#mark"/></svg><span>Rust</span></li><li class="tech-badge tech-nextjs"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/nextjs.svg#mark"/></svg><span>Next.js</span></li><li class="tech-badge tech-e2b"><img src="assets/tech/e2b.png" alt="" width="31" height="14" loading="lazy"><span class="visually-hidden">E2B</span></li></ul></template>
         </article>
-        <article class="prow project-card" tabindex="0" aria-labelledby="project-folio" data-stamp="folio" data-img="assets/projects/folio-paper-stamp.webp">
-          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="assets/projects/folio-paper-stamp.webp" width="1000" height="1250" alt="Ivory paper sheets unfolding into sculptural sails against an amber sun and charcoal ink" loading="lazy" decoding="async"><div class="stamp-issue" aria-hidden="true"><span>02</span><span>26</span></div><div class="stamp-heading"><span class="stamp-label">Give your ideas a stage.</span><strong>Folio</strong></div></div></div>
-          <button class="stamp-open" type="button" aria-label="Open Folio details">Details ↗</button>
-          <div class="project-info">
-            <div class="prow-head"><span class="project-detail project-mark"><img src="assets/projects/folio-icon.png" width="40" height="40" alt="" loading="lazy"></span><h3 id="project-folio">Folio</h3></div>
-            <p>I built a native presentation app for HTML and PowerPoint, with local AI editing.</p>
-            <div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/folio-releases" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-external"/></svg><span>Get Folio</span></a></div>
-          </div>
-          <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-rust"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/rust.svg#mark"/></svg><span>Rust</span></li><li class="tech-badge tech-tauri"><svg class="detail-icon" aria-hidden="true"><use href="#pd-window"/></svg><span>Tauri</span></li><li class="tech-badge tech-svelte"><svg class="detail-icon" aria-hidden="true"><use href="#pd-terminal"/></svg><span>Svelte</span></li></ul></template>
-        </article>
-        <article class="prow project-card" tabindex="0" aria-labelledby="project-2" data-stamp="edition" data-img="/assets/stamps/roman/coral.webp">
-          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="/assets/stamps/roman/coral.webp" width="1400" height="788" alt="Dithered Roman equestrian statue on coral sky" loading="lazy" decoding="async"><div class="stamp-heading"><span class="stamp-label">A workspace of my own.</span><strong>Antimatter</strong></div></div></div>
+            <article class="prow project-card" tabindex="0" aria-labelledby="project-2" data-stamp="edition" data-img="/assets/stamps/roman/coral.webp">
+          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="/assets/stamps/roman/coral.webp" width="1400" height="788" alt="Dithered Roman equestrian statue on coral sky" loading="lazy" decoding="async"><div class="stamp-heading"><span class="stamp-label">One workspace. Everything connected.</span><strong>Antimatter</strong></div></div></div>
           <button class="stamp-open" type="button" aria-label="Open Antimatter details">Details ↗</button>
           <div class="project-info">
           <div class="prow-head"><span class="project-detail project-mark"><img src="assets/projects/antimatter-icon.png" width="40" height="40" alt="" loading="lazy"></span><h3 id="project-2">Antimatter</h3></div>
-          <p>I’m building a native Mac workspace for terminals, code, browsing, and team chat.</p><div class="prow-links"><a class="iconlink" href="mailto:kaushalc64@gmail.com?subject=Antimatter"><svg class="detail-icon" aria-hidden="true"><use href="#pd-arrow"/></svg><span>Ask me about it</span></a></div>
+          <p>A native Mac workspace for terminals, code, browsing, and team chat.</p><div class="prow-links"><a class="iconlink" href="mailto:kaushalc64@gmail.com?subject=Antimatter"><svg class="detail-icon" aria-hidden="true"><use href="#pd-arrow"/></svg><span>Request access</span></a></div>
 
                   </div>
         <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-swift"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/swift.svg#mark"/></svg><span>Swift</span></li><li class="tech-badge tech-apple"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/apple.svg#mark"/></svg><span>AppKit</span></li><li class="tech-badge tech-ghostty"><svg class="detail-icon" aria-hidden="true"><use href="#pd-terminal"/></svg><span>Ghostty</span></li></ul></template>
         </article>
-        <article class="prow project-card" tabindex="0" aria-labelledby="project-3" data-stamp="noir" data-img="/assets/stamps/roman/midnight.webp">
+          </div>
+          <div class="project-column">
+            <article class="prow project-card" tabindex="0" aria-labelledby="project-folio" data-stamp="folio" data-img="assets/projects/folio-paper-stamp.webp">
+          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="assets/projects/folio-paper-stamp.webp" width="1000" height="1250" alt="Ivory paper sheets unfolding into sculptural sails against an amber sun and charcoal ink" loading="lazy" decoding="async"><div class="stamp-issue" aria-hidden="true"><span>02</span><span>26</span></div><div class="stamp-heading"><span class="stamp-label">Give your ideas a stage.</span><strong>Folio</strong></div></div></div>
+          <button class="stamp-open" type="button" aria-label="Open Folio details">Details ↗</button>
+          <div class="project-info">
+            <div class="prow-head"><span class="project-detail project-mark"><img src="assets/projects/folio-icon.png" width="40" height="40" alt="" loading="lazy"></span><h3 id="project-folio">Folio</h3></div>
+            <p>A native presentation app for HTML and PowerPoint, with local AI editing.</p>
+            <div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/folio-releases" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-external"/></svg><span>Get Folio</span></a></div>
+          </div>
+          <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-rust"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/rust.svg#mark"/></svg><span>Rust</span></li><li class="tech-badge tech-tauri"><svg class="detail-icon" aria-hidden="true"><use href="#pd-window"/></svg><span>Tauri</span></li><li class="tech-badge tech-svelte"><svg class="detail-icon" aria-hidden="true"><use href="#pd-terminal"/></svg><span>Svelte</span></li></ul></template>
+        </article>
+            <article class="prow project-card" tabindex="0" aria-labelledby="project-3" data-stamp="noir" data-img="/assets/stamps/roman/midnight.webp">
           <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="/assets/stamps/roman/midnight.webp" width="1400" height="788" alt="Roman columns under a blue starry night sky" loading="lazy" decoding="async"><div class="stamp-heading"><span class="stamp-label">Small notch. Big picture.</span><strong>Vibe Notch</strong></div></div></div>
           <button class="stamp-open" type="button" aria-label="Open Vibe Notch details">Details ↗</button>
           <div class="project-info">
           <div class="prow-head"><span class="project-detail project-mark"><img src="assets/projects/vibe-notch-icon.png" width="40" height="40" alt="" loading="lazy"></span><h3 id="project-3">Vibe Notch</h3></div>
-          <p>I put coding-agent sessions, diffs, and approvals in your Mac’s notch.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/Vibe-Notch" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
+          <p>Coding-agent sessions, diffs, and approvals in the Mac’s notch.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/Vibe-Notch" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
           </div>
 
                   </div>
         <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-swift"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/swift.svg#mark"/></svg><span>Swift</span></li><li class="tech-badge tech-swift"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/swift.svg#mark"/></svg><span>SwiftUI</span></li><li class="tech-badge tech-apple"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/apple.svg#mark"/></svg><span>macOS</span></li></ul></template>
         </article>
+          </div>
+        </div>
         <article class="prow project-card" tabindex="0" aria-labelledby="project-4" data-stamp="eagle" data-stamp-label="Give every video a voice." data-stamp-side="PYTHON" data-img="assets/projects/captions-lantern.webp" data-alt="An amber paper lantern and swallows beneath autumn maple leaves">
           <div class="prow-media" data-stamp="eagle"><div class="stamp-face"><div class="stamp-heading"><span class="stamp-label">Give every video a voice.</span><strong>Captions</strong></div><div class="projx-camera"><img src="assets/projects/captions-lantern.webp" width="1000" height="1250" alt="An amber paper lantern and swallows beneath autumn maple leaves" loading="lazy" decoding="async"></div></div></div>
           <button class="stamp-open" type="button" aria-label="Open Captions details">Details ↗</button>
           <div class="project-info">
           <div class="prow-head"><span class="project-detail project-mark"><svg class="detail-icon" aria-hidden="true"><use href="#pd-window"/></svg></span><h3 id="project-4">Captions</h3></div>
-          <p>I turn raw videos into clear, readable captions.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/Captions" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
+          <p>A video-to-caption workflow for clear, readable subtitles.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/Captions" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
           </div>
 
                   </div>
@@ -325,7 +331,7 @@
           <button class="stamp-open" type="button" aria-label="Open StreamSSN details">Details ↗</button>
           <div class="project-info">
           <div class="prow-head"><span class="project-detail project-mark"><svg class="detail-icon" aria-hidden="true"><use href="#pd-audio"/></svg></span><h3 id="project-5">StreamSSN</h3></div>
-          <p>I built live Whisper transcription, tuned for speed and accuracy.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/StreamSSN" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
+          <p>Low-latency speech-to-text with live Whisper transcription.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/StreamSSN" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
           </div>
 
                   </div>
@@ -336,7 +342,7 @@
           <button class="stamp-open" type="button" aria-label="Open LiteLLM Aggregator details">Details ↗</button>
           <div class="project-info">
           <div class="prow-head"><span class="project-detail project-mark"><svg class="detail-icon" aria-hidden="true"><use href="#pd-chart"/></svg></span><h3 id="project-6">LiteLLM Aggregator</h3></div>
-          <p>I track LLM API costs with async telemetry and live metrics.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/litellm-aggregator" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
+          <p>Async LLM API cost tracking with PostgreSQL storage and Prometheus metrics.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/litellm-aggregator" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
           </div>
 
                   </div>
@@ -350,31 +356,30 @@
 <!-- EXPERIENCE -->
 <section class="sec" id="experience">
   <div class="wrap">
-    <div class="postal-heading reveal"><span class="postal-number">02</span><h2>Experience</h2></div>
     <div class="experience-intro reveal">
-      <div><h3>From the first conversation<br>to the system running live.</h3><p>I work with customers, build around the real problem, and stay with the software after launch. My work spans model training, distributed systems, edge deployment, and the frontend and backend that tie it together.</p></div>
-      <figure class="experience-art" aria-hidden="true"><div class="experience-art-window postage-edge"><img src="assets/stamps/roman/bridge.webp" width="1400" height="788" alt="" loading="lazy" decoding="async"></div></figure>
+      <div class="experience-intro-copy"><div class="postal-heading"><span class="postal-number">02</span><h2>Experience</h2></div><h3>From the first conversation<br>to the system running live.</h3><p>Customer-facing engineering across model training, distributed systems, edge deployment, and the interfaces that connect them. From the first deployment through daily operation.</p></div>
+      <figure class="experience-art"><div class="experience-art-window postage-edge"><img src="assets/experience/coastal-ruins-selected.webp" width="1600" height="900" alt="Dithered coastal ruins above a blue sea beneath a peach-colored sky" loading="lazy" decoding="async"></div></figure>
     </div>
     <div class="work-history">
       <article class="work-role reveal" data-company="wiredleap" aria-labelledby="work-role-1">
         <div class="work-company"><a class="company-stamp postage-edge" href="https://www.wiredleap.ai" data-preview data-preview-title="WiredLeap" target="_blank" rel="noopener"><span class="company-stamp-top"><span class="work-index">01</span><span class="work-current">Current</span></span><span class="company-emblem"><span>WL</span></span><strong>WiredLeap</strong><span class="company-stamp-bottom"><span>2026</span><span aria-hidden="true">↗</span></span></a><p class="work-dates">Jan 2026 — present</p><p class="work-location">Bengaluru · On-site</p></div>
-        <div class="work-details"><h3 id="work-role-1">Forward-deployed ML Engineer</h3><p class="work-summary">I work with customers to bring computer vision and VLMs into live security, safety, and surveillance systems.</p><ul><li>Rebuilt production inference in Python and Rust: <strong>2 GB → 190 MB</strong> of memory, while holding <strong>70 FPS</strong> at ~150 ms latency.</li><li>Built a distributed runtime for <strong>24+ concurrent streams</strong> across <strong>6 edge nodes</strong>, with latency below <strong>90 ms</strong>.</li><li>Own the path from requirements and model pipelines to edge deployment, monitoring, and ongoing maintenance.</li></ul></div>
+        <div class="work-details"><h3 id="work-role-1">Forward-deployed ML Engineer</h3><p class="work-summary">Computer vision and VLM deployments for live security, safety, and surveillance systems.</p><ul><li>Rebuilt production inference in Python and Rust: <strong>2 GB → 190 MB</strong> of memory, while holding <strong>70 FPS</strong> at ~150 ms latency.</li><li>Built a distributed runtime for <strong>24+ concurrent streams</strong> across <strong>6 edge nodes</strong>, with latency below <strong>90 ms</strong>.</li><li>Own the path from requirements and model pipelines to edge deployment, monitoring, and ongoing maintenance.</li></ul></div>
       </article>
       <article class="work-role reveal" data-company="smallest" aria-labelledby="work-role-2">
         <div class="work-company"><a class="company-stamp postage-edge" href="https://smallest.ai" data-preview data-preview-title="smallest.ai" target="_blank" rel="noopener"><span class="company-stamp-top"><span class="work-index">02</span></span><span class="company-emblem"><img src="assets/companies/smallest.webp" width="48" height="48" alt="" loading="lazy" decoding="async"></span><strong>smallest.ai</strong><span class="company-stamp-bottom"><span>2025</span><span aria-hidden="true">↗</span></span></a><p class="work-dates">2025 · 6-month contract</p><p class="work-location">Remote</p></div>
-        <div class="work-details"><h3 id="work-role-2">Technical Writer</h3><p class="work-summary">I made voice-AI features easier for developers to understand, integrate, and ship.</p><ul><li>Wrote technical blogs, API tutorials, how-to guides, and release notes for <strong>Waves</strong>, their text-to-speech API with ~<strong>100 ms</strong> latency.</li><li>Documented TTS, speech-to-text, voice cloning, and real-time agents across <strong>30+ languages</strong>.</li><li>Built <strong>waves-voicebot</strong>, a working text-and-PDF-to-speech demo that also served as tutorial material.</li></ul></div>
+        <div class="work-details"><h3 id="work-role-2">Technical Writer</h3><p class="work-summary">Developer documentation, integration guides, and working examples for voice-AI APIs.</p><ul><li>Wrote technical blogs, API tutorials, how-to guides, and release notes for <strong>Waves</strong>, their text-to-speech API with ~<strong>100 ms</strong> latency.</li><li>Documented TTS, speech-to-text, voice cloning, and real-time agents across <strong>30+ languages</strong>.</li><li>Built <strong>waves-voicebot</strong>, a working text-and-PDF-to-speech demo that also served as tutorial material.</li></ul></div>
       </article>
       <article class="work-role reveal" data-company="quartermaster" aria-labelledby="work-role-3">
         <div class="work-company"><div class="company-stamp postage-edge"><span class="company-stamp-top"><span class="work-index">03</span></span><span class="company-emblem"><span>QL</span></span><strong>Quartermaster Labs</strong><span class="company-stamp-bottom"><span>2025</span><span aria-hidden="true">✳</span></span></div><p class="work-dates">Jul 2025 — Dec 2025</p><p class="work-location">Remote</p></div>
-        <div class="work-details"><h3 id="work-role-3">Data Analyst</h3><p class="work-summary">I worked on market-data pipelines and the analysis that depended on them.</p><ul><li>Built a real-time <strong>Rust + SQL</strong> pipeline for Hyperliquid DEX data, processing <strong>5M+ on-chain events a day</strong> for intraday volume and liquidity analysis.</li><li>Identified statistically significant shifts in <strong>CPI, PPI, and PIR</strong> datasets using explicit baselines and deltas.</li><li>Operated data nodes and Rust watchers; reduced ingestion drops by <strong>30%+</strong> under peak load.</li></ul></div>
+        <div class="work-details"><h3 id="work-role-3">Data Analyst</h3><p class="work-summary">Real-time market-data pipelines and quantitative analysis for trading research.</p><ul><li>Built a real-time <strong>Rust + SQL</strong> pipeline for Hyperliquid DEX data, processing <strong>5M+ on-chain events a day</strong> for intraday volume and liquidity analysis.</li><li>Identified statistically significant shifts in <strong>CPI, PPI, and PIR</strong> datasets using explicit baselines and deltas.</li><li>Operated data nodes and Rust watchers; reduced ingestion drops by <strong>30%+</strong> under peak load.</li></ul></div>
       </article>
       <article class="work-role reveal" data-company="lancedb" aria-labelledby="work-role-4">
         <div class="work-company"><a class="company-stamp postage-edge" href="https://lancedb.com" data-preview data-preview-title="LanceDB" target="_blank" rel="noopener"><span class="company-stamp-top"><span class="work-index">04</span></span><span class="company-emblem"><img src="assets/companies/lancedb.webp" width="48" height="48" alt="" loading="lazy" decoding="async"></span><strong>LanceDB</strong><span class="company-stamp-bottom"><span>2024–25</span><span aria-hidden="true">↗</span></span></a><p class="work-dates">Oct 2024 — Jul 2025</p><p class="work-location">SF Bay Area · Hybrid</p></div>
-        <div class="work-details"><h3 id="work-role-4">ML Consultant</h3><p class="work-summary">I helped make product analytics reliable enough to guide engineering and business decisions.</p><ul><li>Instrumented Python and SQL analytics across SDKs, tracking latency percentiles, errors, and active usage for <strong>1K+ developers</strong>.</li><li>Audited tables and reports, fixing broken joins and metric drift that affected executive dashboards.</li><li>Built <strong>Tableau</strong> dashboards for weekly adoption funnels and performance regressions.</li></ul><span class="work-yc">YC W22</span></div>
+        <div class="work-details"><h3 id="work-role-4">ML Consultant</h3><p class="work-summary">Product analytics and reporting for engineering performance and business decisions.</p><ul><li>Instrumented Python and SQL analytics across SDKs, tracking latency percentiles, errors, and active usage for <strong>1K+ developers</strong>.</li><li>Audited tables and reports, fixing broken joins and metric drift that affected executive dashboards.</li><li>Built <strong>Tableau</strong> dashboards for weekly adoption funnels and performance regressions.</li></ul><span class="work-yc">YC W22</span></div>
       </article>
       <article class="work-role reveal" data-company="fisclouds" aria-labelledby="work-role-5">
         <div class="work-company"><a class="company-stamp postage-edge" href="https://www.fisclouds.com" data-preview data-preview-title="FISClouds" target="_blank" rel="noopener"><span class="company-stamp-top"><span class="work-index">05</span></span><span class="company-emblem"><span>FC</span></span><strong>FISClouds</strong><span class="company-stamp-bottom"><span>2023–24</span><span aria-hidden="true">↗</span></span></a><p class="work-dates">May 2023 — Oct 2024</p><p class="work-location">Hyderabad · On-site</p></div>
-        <div class="work-details"><h3 id="work-role-5">ML Engineer</h3><p class="work-summary">I built recommendation workflows, from data preparation through training and production monitoring.</p><ul><li>Processed <strong>10M+ user-interaction logs</strong> in Python and Pandas to build a recommendation system.</li><li>Owned missing-value handling, outlier detection, hypothesis testing, and data preparation before training.</li><li>Migrated pipelines to <strong>Google Vertex AI</strong> with monitoring that surfaced model drift in <strong>days rather than weeks</strong>.</li></ul></div>
+        <div class="work-details"><h3 id="work-role-5">ML Engineer</h3><p class="work-summary">Recommendation systems spanning data preparation, model training, and production monitoring.</p><ul><li>Processed <strong>10M+ user-interaction logs</strong> in Python and Pandas to build a recommendation system.</li><li>Owned missing-value handling, outlier detection, hypothesis testing, and data preparation before training.</li><li>Migrated pipelines to <strong>Google Vertex AI</strong> with monitoring that surfaced model drift in <strong>days rather than weeks</strong>.</li></ul></div>
       </article>
     </div>
     <div class="work-earlier"><h3>Earlier, in research &amp; robotics</h3><div class="research-grid">
@@ -383,7 +388,7 @@
       <article class="research-stamp postage-edge reveal"><span class="research-number" aria-hidden="true">08</span><div><a href="https://uohyd.ac.in" data-preview data-preview-title="University of Hyderabad" target="_blank" rel="noopener">University of Hyderabad<span aria-hidden="true"> ↗</span></a><p class="research-dates">Jun 2022 — Aug 2022</p><h4>Summer Research Fellow · IASc–INSA–NASI</h4><p>Scene-text recognition for self-driving navigation.</p></div></article>
       <article class="research-stamp postage-edge reveal"><span class="research-number" aria-hidden="true">09</span><div><a href="https://www.technocolabs.com" data-preview data-preview-title="Technocolabs" target="_blank" rel="noopener">Technocolabs<span aria-hidden="true"> ↗</span></a><p class="research-dates">May 2022 — Jun 2022</p><h4>Data Analyst Intern</h4><p>Trained LightGBM on 1M+ flight records and led a team of six.</p></div></article>
     </div></div>
-    <ul class="work-skills reveal" aria-label="Capabilities"><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-stack"/></svg><div><strong>Full-stack</strong><span>Frontend / backend</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-network"/></svg><div><strong>Distributed systems</strong><span>Scale / reliability</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-chip"/></svg><div><strong>ML engineering</strong><span>Training / serving</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-edge"/></svg><div><strong>Edge deployment</strong><span>On-device inference</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-pulse"/></svg><div><strong>Monitoring</strong><span>Live maintenance</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-shield"/></svg><div><strong>Security</strong><span>Vulnerability testing</span></div></li></ul>
+    <ul class="work-skills reveal" aria-label="Capabilities"><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-stack"/></svg><div><strong>Product engineering</strong><span>Interfaces · APIs · data</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-network"/></svg><div><strong>Distributed systems</strong><span>Concurrency · reliability</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-chip"/></svg><div><strong>ML engineering</strong><span>Training · inference</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-edge"/></svg><div><strong>Edge systems</strong><span>On-device runtimes</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-pulse"/></svg><div><strong>Observability</strong><span>Latency · logs · metrics</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-shield"/></svg><div><strong>Security</strong><span>Vulnerability testing</span></div></li></ul>
   </div>
 </section>
 
@@ -392,32 +397,32 @@
   <div class="wrap">
     <div class="postal-heading reveal"><span class="postal-number">03</span><h2>Open Source</h2></div>
     <div class="repository-grid">
-      <article class="repository-card reveal" data-color="blue">
-        <a class="repository-main" href="https://github.com/kaushal07wick/nanocodex" target="_blank" rel="noopener" aria-label="View nanocodex on GitHub" data-preview-title="nanocodex" data-preview-image="/assets/repo-previews/nanocodex.svg">
-          <span class="repository-mark"><svg class="collection-icon" aria-hidden="true"><use href="#pd-terminal"/></svg></span><div class="repository-copy"><h3>nanocodex</h3><p>I built a coding agent in one Python file, with read, write, glob, grep, and shell tools — plus conversation history.</p></div><span class="repository-arrow" aria-hidden="true">↗</span>
+      <article class="repository-card reveal postage-edge" data-color="blue">
+        <a class="repository-main" href="https://github.com/kaushal07wick/nanocodex" target="_blank" rel="noopener" aria-label="View nanocodex on GitHub" data-preview-title="nanocodex">
+          <span class="repository-art" aria-hidden="true"><img src="assets/repo-previews/nanocodex.svg" width="480" height="640" alt="" loading="lazy" decoding="async"></span><div class="repository-copy"><h3>nanocodex</h3><p>A coding agent in one Python file, with file editing, code search, shell tools, and conversation history.</p></div><span class="repository-arrow" aria-hidden="true">↗</span>
         </a>
         <div class="repository-meta"><span class="repository-language"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/tech/python.svg#mark"/></svg>Python</span><span>Zero dependencies · ~266 lines</span></div>
       </article>
-      <article class="repository-card reveal" data-color="amber">
-        <a class="repository-main" href="https://github.com/kaushal07wick/FinSight" target="_blank" rel="noopener" aria-label="View FinSight on GitHub" data-preview-title="FinSight" data-preview-image="/assets/repo-previews/finsight.svg">
-          <span class="repository-mark"><svg class="collection-icon" aria-hidden="true"><use href="#pd-chart"/></svg></span><div class="repository-copy"><h3>FinSight</h3><p>I turned JPMorgan earnings calls into searchable research: FinBERT sentiment, Qdrant vector search, and a Streamlit dashboard.</p></div><span class="repository-arrow" aria-hidden="true">↗</span>
+      <article class="repository-card reveal postage-edge" data-color="amber">
+        <a class="repository-main" href="https://github.com/kaushal07wick/FinSight" target="_blank" rel="noopener" aria-label="View FinSight on GitHub" data-preview-title="FinSight">
+          <span class="repository-art" aria-hidden="true"><img src="assets/repo-previews/finsight.svg" width="480" height="640" alt="" loading="lazy" decoding="async"></span><div class="repository-copy"><h3>FinSight</h3><p>Searchable JPMorgan earnings-call research with sentiment analysis, vector search, and an interactive dashboard.</p></div><span class="repository-arrow" aria-hidden="true">↗</span>
         </a>
-        <div class="repository-meta"><span class="repository-language"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/tech/python.svg#mark"/></svg>Python</span><span>Airflow · FinBERT · Qdrant</span><a href="https://finsight-data.streamlit.app/" target="_blank" rel="noopener" data-preview-title="FinSight demo" data-preview-image="/assets/repo-previews/finsight.svg">Live demo ↗</a></div>
+        <div class="repository-meta"><span class="repository-language"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/tech/python.svg#mark"/></svg>Python</span><span>Airflow · FinBERT · Qdrant</span><a href="https://finsight-data.streamlit.app/" target="_blank" rel="noopener" data-preview-title="FinSight demo">Live demo ↗</a></div>
       </article>
-      <article class="repository-card reveal" data-color="green">
-        <a class="repository-main" href="https://github.com/kaushal07wick/FamAgent" target="_blank" rel="noopener" aria-label="View FamAgent on GitHub" data-preview-title="FamAgent" data-preview-image="/assets/repo-previews/famagent.svg">
-          <span class="repository-mark"><svg class="collection-icon" aria-hidden="true"><use href="#cx-search"/></svg></span><div class="repository-copy"><h3>FamAgent</h3><p>Local-model research with web, Wikipedia, and arXiv retrieval, automatic RAG, and structured Pydantic JSON answers through Streamlit.</p></div><span class="repository-arrow" aria-hidden="true">↗</span>
+      <article class="repository-card reveal postage-edge" data-color="green">
+        <a class="repository-main" href="https://github.com/kaushal07wick/FamAgent" target="_blank" rel="noopener" aria-label="View FamAgent on GitHub" data-preview-title="FamAgent">
+          <span class="repository-art" aria-hidden="true"><img src="assets/repo-previews/famagent.svg" width="480" height="640" alt="" loading="lazy" decoding="async"></span><div class="repository-copy"><h3>FamAgent</h3><p>Local-model research across the web, Wikipedia, and arXiv, with retrieved context and structured JSON answers.</p></div><span class="repository-arrow" aria-hidden="true">↗</span>
         </a>
         <div class="repository-meta"><span class="repository-language"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/tech/python.svg#mark"/></svg>Python</span><span>LangChain · Ollama · FAISS</span></div>
       </article>
-      <article class="repository-card reveal" data-color="violet">
-        <a class="repository-main" href="https://github.com/kaushal07wick/waves-voicebot" target="_blank" rel="noopener" aria-label="View waves-voicebot on GitHub" data-preview-title="waves-voicebot" data-preview-image="/assets/repo-previews/waves-voicebot.svg">
-          <span class="repository-mark"><svg class="collection-icon" aria-hidden="true"><use href="#pd-audio"/></svg></span><div class="repository-copy"><h3>waves-voicebot</h3><p>I turned text and PDFs into speech, with document retrieval, selectable voices, and a Streamlit interface.</p></div><span class="repository-arrow" aria-hidden="true">↗</span>
+      <article class="repository-card reveal postage-edge" data-color="violet">
+        <a class="repository-main" href="https://github.com/kaushal07wick/waves-voicebot" target="_blank" rel="noopener" aria-label="View waves-voicebot on GitHub" data-preview-title="waves-voicebot">
+          <span class="repository-art" aria-hidden="true"><img src="assets/repo-previews/waves-voicebot.svg" width="480" height="640" alt="" loading="lazy" decoding="async"></span><div class="repository-copy"><h3>waves-voicebot</h3><p>Text and PDFs to speech, with document retrieval, selectable voices, and a Streamlit interface.</p></div><span class="repository-arrow" aria-hidden="true">↗</span>
         </a>
         <div class="repository-meta"><span class="repository-language"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/tech/python.svg#mark"/></svg>Python</span><span>Waves API · LangChain · Streamlit</span></div>
       </article>
     </div>
-    <div class="repository-more reveal"><p>Context, mem0-analytics, and more on my profile.</p><a class="iconlink" href="https://github.com/kaushal07wick" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-github"/></svg>More on GitHub <span aria-hidden="true">↗</span></a></div>
+    <div class="repository-more reveal"><a class="iconlink" href="https://github.com/kaushal07wick" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-github"/></svg>More on GitHub <span aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 
@@ -444,7 +449,7 @@
     </a>
     <!-- POSTS:END -->
     </div>
-    <p class="more-blogs reveal"><a class="iconlink" href="https://medium.com/@kaushalc64" data-preview-skip title="Medium · Kaushal Choudhary" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-medium"/></svg><span>More writing on Medium ↗</span></a></p>
+    <p class="more-blogs reveal"><a class="iconlink" href="https://medium.com/@kaushalc64" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-medium"/></svg><span>More writing on Medium ↗</span></a></p>
   </div>
 </section>
 
@@ -459,12 +464,12 @@
       <div class="footer-eyebrow"><span>05</span><h2 id="footer-contact-title">Contact</h2></div>
       <h3>Let’s talk.</h3>
       <div class="footer-actions">
-        <a class="footer-email" href="mailto:kaushalc64@gmail.com"><span>kaushalc64@gmail.com</span><svg class="collection-icon" aria-hidden="true"><use href="#pd-arrow"/></svg></a>
+        <a class="footer-email postage-edge" href="mailto:kaushalc64@gmail.com"><span class="footer-email-art" aria-hidden="true"><img src="assets/experience/tree-email-selected.webp" width="360" height="481" alt="" loading="lazy" decoding="async"></span><span class="footer-email-copy">kaushalc64@gmail.com</span><span class="footer-email-arrow" aria-hidden="true"><svg class="collection-icon"><use href="#pd-arrow"/></svg></span></a>
         <div class="footer-socials">
-          <a href="https://github.com/kaushal07wick" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#ic-github"/></svg></a>
-          <a href="https://linkedin.com/in/11kaushalkumar" data-preview-skip title="LinkedIn · Kaushal Choudhary" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#ic-linkedin"/></svg></a>
-          <a href="https://twitter.com/ofcboogeyman" target="_blank" rel="noopener" aria-label="X"><svg class="ico" aria-hidden="true"><use href="#ic-x"/></svg></a>
-          <a href="https://medium.com/@kaushalc64" data-preview-skip title="Medium · Kaushal Choudhary" target="_blank" rel="noopener" aria-label="Medium"><svg class="ico" aria-hidden="true"><use href="#ic-medium"/></svg></a>
+          <a href="https://github.com/kaushal07wick" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+          <a href="https://linkedin.com/in/11kaushalkumar" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zM7.119 20.452H3.555V9h3.564v11.452z"/></svg></a>
+          <a href="https://twitter.com/ofcboogeyman" target="_blank" rel="noopener" aria-label="X"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://medium.com/@kaushalc64" target="_blank" rel="noopener" aria-label="Medium"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg></a>
         </div>
       </div>
     </div>
@@ -475,13 +480,13 @@
   <button class="stamp-dialog-close" type="button" aria-label="Close project details" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
   <div class="stamp-dialog-layout"><div class="stamp-dialog-visual"><div class="stamp-dialog-art" aria-hidden="true"></div><div class="stamp-dialog-stack"></div></div><div class="stamp-dialog-content"><div class="stamp-dialog-copy"></div><div class="stamp-dialog-demo"></div></div></div>
 </dialog>
-<script src="/assets/project-grid.js?v=6490450283" defer></script>
-<script src="/assets/site-fx.js?v=9" defer></script>
-<script src="/assets/profile-board.js?v=8" defer></script>
-<script src="/assets/logo-brand.js?v=3" defer></script>
+<script src="/assets/project-grid.js?v=6c53aec6eb" defer></script>
+<script src="/assets/site-fx.js?v=9a1738024b" defer></script>
+<script src="/assets/profile-board.js?v=fae4a1b16a" defer></script>
+<script src="/assets/logo-brand.js?v=dc1ba3fbb6" defer></script>
 <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js" defer></script>
-<script src="/assets/site-motion.js?v=1" defer></script>
-<script type="module" src="/assets/footer-scene.js?v=2fe1a22e99"></script>
+<script src="/assets/site-motion.js?v=8564e1dd22" defer></script>
+<script type="module" src="/assets/footer-scene.js?v=8b1230c487"></script>
 
 </body>
 </html>

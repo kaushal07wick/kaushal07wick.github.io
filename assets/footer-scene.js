@@ -233,8 +233,8 @@ import { createSandBed } from './footer-sand.mjs';
     schedule();
   }
   function sync(){running=visible&&!document.hidden&&!reduce.matches;footer.dataset.sceneRunning=String(running);if(!running)stop();else if(initialize()){dirty=true;schedule();}}
-  footer.addEventListener('pointermove',event=>{
-    if(!running||event.pointerType==='touch'||!initialize())return;
+  function rake(event){
+    if(!running||event.target?.closest('a,button')||!initialize())return;
     const rect=footer.getBoundingClientRect();if(!rect.width||!rect.height)return;
     const u=(event.clientX-rect.left)/rect.width,screenY=(.5-(event.clientY-rect.top)/rect.height)*2*rect.height/rect.width;
     const depth=3*rect.height/rect.width;
@@ -257,7 +257,11 @@ import { createSandBed } from './footer-sand.mjs';
       }
     }
     lastStroke=[x,y];if(changed){dirty=true;schedule();}
-  },{passive:true});
+  }
+  footer.addEventListener('pointermove',rake,{passive:true});
+  footer.addEventListener('pointerdown',rake,{passive:true});
+  footer.addEventListener('pointerup',()=>lastStroke=null);
+  footer.addEventListener('pointercancel',()=>lastStroke=null);
   footer.addEventListener('pointerleave',()=>lastStroke=null);
   new Set([day,night]).forEach(image=>image.addEventListener('load',()=>{if(ready){stop();release();}sync();}));
   night.addEventListener('transitionrun',event=>{if(event.propertyName==='opacity'){dirty=true;schedule();}});
