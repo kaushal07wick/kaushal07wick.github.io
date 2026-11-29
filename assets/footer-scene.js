@@ -1,49 +1,229 @@
+import { createSandBed } from './footer-sand.mjs';
+
 (() => {
   const footer = document.querySelector('[data-footer-interactive]');
   if (!footer) return;
+  const canvas = footer.querySelector('.footer-sand-canvas');
+  const day = footer.querySelector('.footer-art .hero-day') || footer.querySelector('.footer-art img');
+  const night = footer.querySelector('.footer-art .hero-night') || day;
+  if (!canvas || !day) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = typeof IntersectionObserver !== 'function';
-  let running = false, frame = 0, x = 0, y = 0, targetX = 0, targetY = 0;
-  function draw() {
-    frame = 0;
-    if (!running) return;
-    x += (targetX - x) * .14;
-    y += (targetY - y) * .14;
-    if (Math.abs(targetX - x) < .03) x = targetX;
-    if (Math.abs(targetY - y) < .03) y = targetY;
-    footer.style.setProperty('--sand-x', x.toFixed(2) + 'px');
-    footer.style.setProperty('--sand-y', y.toFixed(2) + 'px');
-    if (x !== targetX || y !== targetY) frame = requestAnimationFrame(draw);
-  }
-  function schedule() {
-    if (running && !frame) frame = requestAnimationFrame(draw);
-  }
-  function sync() {
-    running = visible && !document.hidden && !reduce.matches;
-    footer.dataset.sceneRunning = String(running);
-    if (!running) {
-      cancelAnimationFrame(frame); frame = 0;
-      x = y = targetX = targetY = 0;
-      footer.style.setProperty('--sand-x', '0px');
-      footer.style.setProperty('--sand-y', '0px');
+  let visible = typeof IntersectionObserver !== 'function', running = false;
+  let gl, program, buffer, indices, grainBuffer, indexCount, uniforms, bed, ready = false, failed = false, frame = 0;
+  let dirty = true, lastStroke = null, fadeUntil = 0, lastTime = 0;
+  const grains = [], grainData = new Float32Array(1200 * 4);
+  const textures = [];
+  const vertexSource = `
+    #ifdef GL_ES
+    precision highp float;
+    varying mediump vec2 v_uv;
+    varying mediump vec3 v_world;
+    varying mediump float v_life;
+    #else
+    varying vec2 v_uv;
+    varying vec3 v_world;
+    varying float v_life;
+    #endif
+    attribute vec2 a_position;
+    attribute vec4 a_grain;
+    uniform float u_grains,u_dpr;
+    uniform sampler2D u_bed;
+    uniform float u_viewH,u_depth;
+    float surface(vec2 uv) {
+      float x=(uv.x-.5)*2.0,z=(.70-uv.y*.82)*u_depth;
+      return .012*sin(x*5.0+z*4.0)+.007*sin(z*22.0-x*3.0)+(texture2D(u_bed,uv).r*255.0-128.0)/64.0*.025;
     }
+    void main() {
+      vec2 uv=u_grains>.5?a_grain.xy:a_position;
+      vec3 p=vec3((uv.x-.5)*2.0,surface(uv),(.70-uv.y*.82)*u_depth);
+      if(u_grains>.5)p.y+=a_grain.z;
+      v_life=a_grain.w;
+      gl_PointSize=1.5*u_dpr;
+      gl_Position=vec4(p.x,(p.y*.76-p.z*.65)*2.0/u_viewH,-(p.y*.65+p.z*.76)*.7/max(1.0,u_depth),1.0);
+      v_uv=uv;v_world=p;
+    }
+  `;
+  const fragmentSource = `
+    #ifdef GL_ES
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
+    precision mediump float;
+    #endif
+    varying mediump vec2 v_uv;
+    varying mediump vec3 v_world;
+    varying mediump float v_life;
+    #else
+    varying vec2 v_uv;
+    varying vec3 v_world;
+    varying float v_life;
+    #endif
+    uniform sampler2D u_bed;
+    uniform vec2 u_cell;
+    uniform float u_nightMix,u_grains,u_depth;
+    float surface(vec2 uv) {
+      float x=(uv.x-.5)*2.0,z=(.70-uv.y*.82)*u_depth;
+      return .012*sin(x*5.0+z*4.0)+.007*sin(z*22.0-x*3.0)+(texture2D(u_bed,uv).r*255.0-128.0)/64.0*.025;
+    }
+    float bayer2(vec2 p){p=mod(floor(p),2.0);return mod(p.x*2.0+p.y*3.0,4.0);}
+    float grain(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+    void main(){
+      float dither=(bayer2(gl_FragCoord.xy)*4.0+bayer2(gl_FragCoord.xy/2.0)+.5)/16.0;
+      if(u_grains>.5){
+        if(length(gl_PointCoord-.5)>.5||v_life<dither)discard;
+        gl_FragColor=vec4(mix(vec3(.85,.55,.29),vec3(.53,.59,.70),u_nightMix),1.0);return;
+      }
+      float distanceFade=smoothstep(-.12,.015,v_world.z/u_depth);
+      if(distanceFade<dither)discard;
+      float left=surface(v_uv-vec2(u_cell.x,0.0)),right=surface(v_uv+vec2(u_cell.x,0.0));
+      float down=surface(v_uv-vec2(0.0,u_cell.y)),up=surface(v_uv+vec2(0.0,u_cell.y));
+      vec3 normal=normalize(vec3((left-right)/(4.0*u_cell.x),1.0,(up-down)/(1.64*u_cell.y*u_depth)));
+      float speck=grain(floor(v_world.xz*650.0));
+      normal=normalize(normal+vec3((speck-.5)*.12,0.0,(grain(floor(v_world.zx*830.0))-.5)*.12));
+      float ripple=sin(v_world.z*300.0+sin(v_world.x*13.0)*2.0+sin(v_world.z*31.0+v_world.x*5.0));
+      normal=normalize(normal+vec3(.025*cos(v_world.x*13.0)*ripple,0.0,ripple*.09));
+      float diffuse=.40+.60*max(0.0,dot(normal,normalize(vec3(.7,1.0,-.6))));
+      float depression=(texture2D(u_bed,v_uv).r*255.0-128.0)/64.0;
+      float occlusion=1.0+min(0.0,depression)*.22;
+      vec3 warm=mix(vec3(.55,.27,.11),vec3(.82,.48,.24),.35+speck*.55);
+      vec3 cool=mix(vec3(.14,.17,.25),vec3(.40,.46,.60),.3+speck*.55);
+      vec3 pigment=mix(warm,cool,u_nightMix)*diffuse*occlusion;
+      float z=v_world.z/u_depth,center=.76+.13*sin(z*10.0+.8),width=.014+.018*smoothstep(-.12,.5,z);
+      float road=1.0-smoothstep(width,width+.004,abs(v_uv.x-center));
+      pigment=mix(pigment,mix(vec3(.91,.76,.51),vec3(.77,.72,.58),u_nightMix)*diffuse,road);
+      float copyShade=smoothstep(.27,.54,v_uv.x);
+      pigment=mix(pigment*.16,pigment,copyShade);
+      pigment=floor(pigment*20.0+dither)/20.0;
+      gl_FragColor=vec4(pigment,1.0);
+    }
+  `;
+  function release() {
+    if (!gl) return;
+    textures.forEach(texture=>gl.deleteTexture(texture)); textures.length=0;
+    if(buffer) gl.deleteBuffer(buffer);
+    if(indices) gl.deleteBuffer(indices);
+    if(grainBuffer) gl.deleteBuffer(grainBuffer);
+    if(program) gl.deleteProgram(program);
+    program=buffer=indices=grainBuffer=null;ready=false;
   }
-  footer.addEventListener('pointermove', event => {
-    if (!running || event.pointerType === 'touch') return;
-    const rect = footer.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    targetX = Math.max(-.5, Math.min(.5, (event.clientX - rect.left) / rect.width - .5)) * -64;
-    targetY = Math.max(-.5, Math.min(.5, (event.clientY - rect.top) / rect.height - .5)) * -32;
-    schedule();
-  }, { passive: true });
-  footer.addEventListener('pointerleave', () => { targetX = targetY = 0; schedule(); });
-  if (typeof IntersectionObserver === 'function') {
-    new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
-      sync();
-    }, { threshold: 0 }).observe(footer);
+  function compile(type,source) {
+    const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){const message=gl.getShaderInfoLog(shader);gl.deleteShader(shader);throw new Error(message);}
+    return shader;
   }
-  document.addEventListener('visibilitychange', sync);
-  reduce.addEventListener('change', sync);
-  sync();
+  function makeBed(){
+    const width=512,height=224,mask=new Uint8Array(width*height);
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      const u=x/(width-1),z=.70-y/(height-1)*.82,center=.76+.13*Math.sin(z*10+.8),road=.014+.018*Math.max(0,Math.min(1,(z+.12)/.62));
+      mask[y*width+x]=u>.40&&Math.abs(u-center)>road*1.2?1:0;
+    }
+    return createSandBed(width,height,mask);
+  }
+  function mesh(){
+    const width=320,height=192,uv=new Float32Array(width*height*2),faces=new Uint16Array((width-1)*(height-1)*6);
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){const i=(y*width+x)*2;uv[i]=x/(width-1);uv[i+1]=y/(height-1);}
+    let n=0;for(let y=0;y<height-1;y++)for(let x=0;x<width-1;x++){const a=y*width+x,b=a+1,c=a+width,d=c+1;faces.set([a,c,b,b,c,d],n);n+=6;}
+    return {uv,faces};
+  }
+  function surface(u,v,depth){
+    const x=(u-.5)*2,z=(.70-v*.82)*depth;
+    const gx=Math.max(0,Math.min(bed.width-1,u*(bed.width-1))),gy=Math.max(0,Math.min(bed.height-1,v*(bed.height-1)));
+    const ix=Math.floor(gx),iy=Math.floor(gy),fx=gx-ix,fy=gy-iy;
+    const at=(xx,yy)=>bed.levels[Math.min(bed.height-1,yy)*bed.width+Math.min(bed.width-1,xx)];
+    const h=(at(ix,iy)*(1-fx)+at(ix+1,iy)*fx)*(1-fy)+(at(ix,iy+1)*(1-fx)+at(ix+1,iy+1)*fx)*fy;
+    return .012*Math.sin(x*5+z*4)+.007*Math.sin(z*22-x*3)+h*.025;
+  }
+  function initialize() {
+    if(ready)return true;
+    if(!running||failed||!day.complete||!night.complete||!day.naturalWidth||!night.naturalWidth)return false;
+    try{
+      gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:true,antialias:false,depth:true,stencil:false});
+      if(!gl||gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS)<1){failed=true;footer.dataset.sandEffect='static';return false;}
+      const vertex=compile(gl.VERTEX_SHADER,vertexSource);let fragment;
+      try{fragment=compile(gl.FRAGMENT_SHADER,fragmentSource);}catch(error){gl.deleteShader(vertex);throw error;}
+      program=gl.createProgram();gl.attachShader(program,vertex);gl.attachShader(program,fragment);gl.linkProgram(program);gl.deleteShader(vertex);gl.deleteShader(fragment);
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
+      gl.useProgram(program);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+      const geometry=mesh();indexCount=geometry.faces.length;
+      gl.bufferData(gl.ARRAY_BUFFER,geometry.uv,gl.STATIC_DRAW);
+      indices=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,geometry.faces,gl.STATIC_DRAW);
+      const position=gl.getAttribLocation(program,'a_position');gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+      grainBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,grainBuffer);gl.bufferData(gl.ARRAY_BUFFER,Math.max(grainData.byteLength,320*192*16),gl.DYNAMIC_DRAW);
+      const grain=gl.getAttribLocation(program,'a_grain');gl.enableVertexAttribArray(grain);gl.vertexAttribPointer(grain,4,gl.FLOAT,false,0,0);
+      if(!bed)bed=makeBed();
+      const texture=gl.createTexture();textures.push(texture);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,bed.width,bed.height,0,gl.RGBA,gl.UNSIGNED_BYTE,bed.pack());gl.uniform1i(gl.getUniformLocation(program,'u_bed'),0);gl.enable(gl.DEPTH_TEST);
+      uniforms={};['u_viewH','u_cell','u_nightMix','u_grains','u_dpr','u_depth'].forEach(name=>uniforms[name]=gl.getUniformLocation(program,name));
+      gl.clearColor(0,0,0,0);ready=true;dirty=true;footer.dataset.sandEffect='ready';canvas.style.visibility='';return true;
+    }catch(error){release();failed=true;canvas.style.visibility='hidden';footer.dataset.sandEffect='static';console.warn('Footer sand effect unavailable:',error.message);return false;}
+  }
+  function stop(){cancelAnimationFrame(frame);frame=0;lastStroke=null;lastTime=0;}
+  function schedule(){if(running&&!frame)frame=requestAnimationFrame(draw);}
+  function draw(){
+    frame=0;if(!running||!initialize())return;
+    const now=performance.now(),dt=lastTime?Math.min((now-lastTime)/1000,.035):.016;
+    lastTime=now;
+    const settling=bed.settle(),hadGrains=grains.length>0;
+    for(let i=grains.length-1;i>=0;i--){
+      const g=grains[i];g.life-=dt*2.4;g.u+=g.du*dt;g.v+=g.dv*dt;g.height+=g.rise*dt;g.rise-=.35*dt;
+      if(g.height<0){g.height=0;g.du*=.6;g.dv*=.6;g.rise=Math.max(0,-g.rise*.2);g.life-=dt*4;}
+      if(g.life<=0||g.u<0||g.u>1||g.v<0||g.v>1)grains.splice(i,1);
+    }
+    const rect=footer.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,1.5);
+    const width=Math.max(1,Math.round(rect.width*ratio)),height=Math.max(1,Math.round(rect.height*ratio));
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;dirty=true;}
+    if(dirty||settling||hadGrains||now<fadeUntil){
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,textures[0]);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+      gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,bed.width,bed.height,gl.RGBA,gl.UNSIGNED_BYTE,bed.pack());
+      gl.viewport(0,0,width,height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      const aspect=rect.width/Math.max(rect.height,1);
+      gl.uniform1f(uniforms.u_viewH,2/aspect);gl.uniform1f(uniforms.u_depth,3/aspect);gl.uniform2f(uniforms.u_cell,1/bed.width,1/bed.height);
+      gl.uniform1f(uniforms.u_nightMix,night===day?0:parseFloat(getComputedStyle(night).opacity)||0);
+      gl.uniform1f(uniforms.u_grains,0);gl.uniform1f(uniforms.u_dpr,ratio);
+      gl.drawElements(gl.TRIANGLES,indexCount,gl.UNSIGNED_SHORT,0);
+      if(grains.length){
+        grains.forEach((g,i)=>grainData.set([g.u,g.v,g.height,g.life],i*4));
+        gl.bindBuffer(gl.ARRAY_BUFFER,grainBuffer);gl.bufferSubData(gl.ARRAY_BUFFER,0,grainData.subarray(0,grains.length*4));
+        gl.uniform1f(uniforms.u_grains,1);gl.drawArrays(gl.POINTS,0,grains.length);
+      }
+      dirty=false;
+    }
+    if(settling||grains.length||now<fadeUntil)schedule();
+  }
+  function sync(){running=visible&&!document.hidden&&!reduce.matches;footer.dataset.sceneRunning=String(running);if(!running)stop();else if(initialize()){dirty=true;schedule();}}
+  footer.addEventListener('pointermove',event=>{
+    if(!running||event.pointerType==='touch'||!initialize())return;
+    const rect=footer.getBoundingClientRect();if(!rect.width||!rect.height)return;
+    const u=(event.clientX-rect.left)/rect.width,screenY=(.5-(event.clientY-rect.top)/rect.height)*2*rect.height/rect.width;
+    const depth=3*rect.height/rect.width;
+    let z=-screenY/.65,v=(.70-z/depth)/.82;
+    for(let i=0;i<4;i++){z=(surface(u,v,depth)*.76-screenY)/.65;v=(.70-z/depth)/.82;}
+    if(v<0||v>1){lastStroke=null;return;}
+    const x=u*bed.width,y=v*bed.height;
+    const radius=Math.max(2,Math.min(10,12*bed.width/rect.width));
+    const previous=lastStroke||[x,y],dx=x-previous[0],dy=y-previous[1],distance=Math.hypot(dx,dy);
+    if(lastStroke&&distance<.3)return;
+    const steps=Math.min(64,Math.max(1,Math.ceil(distance/(radius*.4))));let changed=false;
+    for(let i=1;i<=steps;i++){
+      const cx=previous[0]+dx*i/steps,cy=previous[1]+dy*i/steps;
+      if(!bed.carve(cx,cy,radius,.11,dx,dy))continue;
+      changed=true;
+      if(bed.levels[Math.min(bed.height-1,Math.floor(cy))*bed.width+Math.min(bed.width-1,Math.floor(cx))]>=0)continue;
+      for(let n=0;n<5&&grains.length<1200;n++){
+        const angle=Math.atan2(dy,dx)+Math.PI/2+(Math.random()-.5)*.8+(n%2?Math.PI:0),sx=Math.cos(angle),sy=Math.sin(angle);
+        grains.push({u:(cx+sx*radius)/bed.width,v:(cy+sy*radius)/bed.height,height:.001,du:sx*(.025+Math.random()*.035),dv:sy*(.055+Math.random()*.05),rise:.035+Math.random()*.045,life:.6+Math.random()*.4});
+      }
+    }
+    lastStroke=[x,y];if(changed){dirty=true;schedule();}
+  },{passive:true});
+  footer.addEventListener('pointerleave',()=>lastStroke=null);
+  new Set([day,night]).forEach(image=>image.addEventListener('load',()=>{if(ready){stop();release();}sync();}));
+  night.addEventListener('transitionrun',event=>{if(event.propertyName==='opacity'){fadeUntil=performance.now()+1100;dirty=true;schedule();}});
+  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();ready=false;stop();program=buffer=indices=grainBuffer=null;textures.length=0;canvas.style.visibility='hidden';});
+  canvas.addEventListener('webglcontextrestored',()=>{failed=false;sync();});
+  if(typeof IntersectionObserver==='function')new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);sync();},{threshold:0}).observe(footer);
+  window.addEventListener('resize',()=>{dirty=true;lastStroke=null;schedule();},{passive:true});
+  window.addEventListener('pagehide',()=>{stop();release();});
+  document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);sync();
 })();
