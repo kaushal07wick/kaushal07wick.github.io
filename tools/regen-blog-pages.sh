@@ -89,7 +89,7 @@ for i, fname in enumerate(files):
         continue   # drafts get a page (for preview) but stay off the homepage list
 
     cards.append(
-        f'    <a class="col reveal" href="/blog/{slug}/">\n'
+        f'    <a class="col reveal postage-edge" href="/blog/{slug}/">\n'
         f'      <span class="cn">{len(cards)+1:02d}</span>\n'
         f'      <div class="cmid"><h3>{esc(title)}</h3><p>{esc(blurb)}</p></div>\n'
         f'      <span class="cr"><span class="writing-year">{year}</span><span class="writing-arrow" aria-hidden="true">↗</span></span>\n'

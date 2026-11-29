@@ -28,24 +28,32 @@
       "iiit.ac.in": "IIIT Hyderabad", "grenerobotics.com": "Grene Robotics", "uohyd.ac.in": "University of Hyderabad", "technocolabs.com": "Technocolabs"
     };
     const companyLogos = { "smallest.ai": "/assets/companies/smallest.webp", "lancedb.com": "/assets/companies/lancedb.webp" };
-    let openT;
+    const profiles = {
+      "github.com/kaushal07wick": { image: "/assets/link-previews/social/github.webp", name: "Kaushal on GitHub" },
+      "twitter.com/ofcboogeyman": { image: "/assets/link-previews/social/x.webp", name: "Kaushal on X" },
+      "x.com/ofcboogeyman": { image: "/assets/link-previews/social/x.webp", name: "Kaushal on X" }
+    };
+    let openT, previewId = 0;
     card.setAttribute("aria-hidden", "true");
-    function hide() { clearTimeout(openT); card.classList.remove("show"); }
+    function hide() { clearTimeout(openT); previewId++; card.classList.remove("show"); }
     addEventListener("scroll", hide, { passive: true });
     addEventListener("resize", hide);
     addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
 
     function render(a, url) {
-      const host = new URL(url, location.href).hostname.replace(/^www\./, "");
+      const target = new URL(url, location.href);
+      const host = target.hostname.replace(/^www\./, "");
+      const profile = profiles[host + target.pathname.replace(/\/$/, "")];
       const project = a.closest(".project-card");
       const src = a.dataset.previewImage || (project && (project.dataset.poster || project.dataset.img)) ||
-        (snapshots[host] ? `/assets/link-previews/${snapshots[host]}.webp` : "");
+        (profile && profile.image) || (snapshots[host] ? `/assets/link-previews/${snapshots[host]}.webp` : "");
+      if (!src) { hide(); return; }
+      const id = ++previewId;
+      card.classList.remove("show");
       card.replaceChildren();
       card.dataset.site = host;
-      const mark = document.createElement("span"); mark.className = "lc-mark"; mark.textContent = "↗";
       const meta = document.createElement("span"); meta.className = "lc-meta"; meta.textContent = host;
-      card.append(mark);
-      const name = a.dataset.previewTitle || companyNames[host];
+      const name = a.dataset.previewTitle || (profile && profile.name) || companyNames[host];
       if (name) {
         const title = document.createElement("span"); title.className = "lc-title"; title.textContent = name;
         card.append(title);
@@ -58,14 +66,15 @@
       }
       if (src) {
         const img = document.createElement("img"); img.className = "lc-img"; img.alt = "";
-        img.addEventListener("error", () => img.remove(), { once: true });
+        img.addEventListener("load", () => { if (id === previewId) card.classList.add("show"); }, { once: true });
+        img.addEventListener("error", () => { img.remove(); if (id === previewId) hide(); }, { once: true });
         img.src = src; card.prepend(img);
+        if (img.complete && img.naturalWidth > 0) card.classList.add("show");
       }
       const r = a.getBoundingClientRect(), W = 300, CH = 190, gap = 12;
       const left = Math.max(12, Math.min(r.left, document.documentElement.clientWidth - W - 12));
       const top = Math.max(12, Math.min(r.top > CH + gap ? r.top - CH - gap : r.bottom + gap, innerHeight - CH - 12));
       card.style.left = left + "px"; card.style.top = top + "px";
-      card.classList.add("show");
     }
     function attach(a) {
       if (a.__fxPrev) return; a.__fxPrev = true;
@@ -82,7 +91,7 @@
       try { return new URL(href, location.href).host !== location.host; } catch (e) { return false; }
     }
     const targets = (root) => [...(root || document).querySelectorAll("a[href]")]
-      .filter(a => a.hasAttribute("data-preview") || isExternal(a));
+      .filter(a => !a.hasAttribute("data-preview-skip") && (a.hasAttribute("data-preview") || isExternal(a)));
 
     window.fxPreview = function (root) {
       targets(root).forEach(attach);

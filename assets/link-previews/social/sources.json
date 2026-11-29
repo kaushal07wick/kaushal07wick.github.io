@@ -1,0 +1,24 @@
+{
+  "captured": "2026-11-29",
+  "method": "Public page screenshot fetched from the existing /api/shot endpoint; usable results inspected and cached locally as WebP.",
+  "profiles": [
+    {
+      "url": "https://github.com/kaushal07wick",
+      "asset": "github.webp"
+    },
+    {
+      "url": "https://twitter.com/ofcboogeyman",
+      "asset": "x.webp"
+    }
+  ],
+  "unavailable": [
+    {
+      "url": "https://linkedin.com/in/11kaushalkumar",
+      "reason": "Capture returned the LinkedIn sign-in screen. Use the native link label."
+    },
+    {
+      "url": "https://medium.com/@kaushalc64",
+      "reason": "Capture returned a security verification screen. Use the native link label."
+    }
+  ]
+}
