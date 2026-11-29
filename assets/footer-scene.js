@@ -10,7 +10,7 @@ import { createSandBed } from './footer-sand.mjs';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = typeof IntersectionObserver !== 'function', running = false;
   let gl, program, buffer, indices, grainBuffer, indexCount, uniforms, bed, ready = false, failed = false, frame = 0;
-  let dirty = true, lastStroke = null, fadeUntil = 0, lastTime = 0;
+  let dirty = true, lastStroke = null, lastTime = 0, lastPaint = -Infinity, sceneTime = 0, settling = false;
   const grains = [], grainData = new Float32Array(1200 * 4);
   const textures = [];
   const vertexSource = `
@@ -59,14 +59,36 @@ import { createSandBed } from './footer-sand.mjs';
     varying float v_life;
     #endif
     uniform sampler2D u_bed;
-    uniform vec2 u_cell;
-    uniform float u_nightMix,u_grains,u_depth;
+    uniform vec2 u_cell,u_cover,u_resolution;
+    uniform sampler2D u_day,u_night;
+    uniform float u_time;
+    uniform float u_nightMix,u_grains,u_depth,u_dpr;
     float surface(vec2 uv) {
       float x=(uv.x-.5)*2.0,z=(.70-uv.y*.82)*u_depth;
       return .012*sin(x*5.0+z*4.0)+.007*sin(z*22.0-x*3.0)+(texture2D(u_bed,uv).r*255.0-128.0)/64.0*.025;
     }
     float bayer2(vec2 p){p=mod(floor(p),2.0);return mod(p.x*2.0+p.y*3.0,4.0);}
     float grain(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+    vec3 ink(float band){
+      vec3 dark=mix(vec3(.10,.075,.065),vec3(.035,.065,.09),u_nightMix);
+      vec3 clay=mix(vec3(.56,.22,.13),vec3(.17,.29,.33),u_nightMix);
+      vec3 coral=mix(vec3(.88,.49,.31),vec3(.45,.57,.58),u_nightMix);
+      vec3 paper=mix(vec3(.96,.88,.72),vec3(.82,.85,.79),u_nightMix);
+      return band<1.0?dark:band<2.0?clay:band<3.0?coral:paper;
+    }
+    vec3 halftone(vec3 pigment,vec2 pixel,float tide){
+      float tone=clamp(dot(pigment,vec3(.25,.60,.15))*1.65+tide-.08,0.0,.999)*3.0;
+      float band=floor(tone),coverage=1.0-fract(tone);
+      vec2 screen=mat2(.966,-.259,.259,.966)*(pixel/u_dpr)/3.4;
+      float radius=sqrt(coverage)*.70;
+      float dots=1.0-smoothstep(radius-.13,radius+.13,length(fract(screen)-.5));
+      dots=mix(dots,1.0,smoothstep(.94,1.0,coverage));
+      return mix(ink(band+1.0),ink(band),dots);
+    }
+    vec3 backdrop(vec2 uv){
+      vec2 p=(uv-.5)*u_cover+.5;
+      return mix(texture2D(u_day,p).rgb,texture2D(u_night,p).rgb,u_nightMix);
+    }
     void main(){
       float dither=(bayer2(gl_FragCoord.xy)*4.0+bayer2(gl_FragCoord.xy/2.0)+.5)/16.0;
       if(u_grains>.5){
@@ -74,26 +96,30 @@ import { createSandBed } from './footer-sand.mjs';
         gl_FragColor=vec4(mix(vec3(.85,.55,.29),vec3(.53,.59,.70),u_nightMix),1.0);return;
       }
       float distanceFade=smoothstep(-.12,.015,v_world.z/u_depth);
-      if(distanceFade<dither)discard;
+      vec2 screenUV=gl_FragCoord.xy/u_resolution;
+      float wind=sin(screenUV.x*8.0+sin(screenUV.y*6.0-u_time*.12))*sin(screenUV.y*5.0+u_time*.10);
+      if(distanceFade<dither){
+        gl_FragColor=vec4(halftone(backdrop(screenUV),gl_FragCoord.xy,wind*.035),1.0);return;
+      }
       float left=surface(v_uv-vec2(u_cell.x,0.0)),right=surface(v_uv+vec2(u_cell.x,0.0));
       float down=surface(v_uv-vec2(0.0,u_cell.y)),up=surface(v_uv+vec2(0.0,u_cell.y));
       vec3 normal=normalize(vec3((left-right)/(4.0*u_cell.x),1.0,(up-down)/(1.64*u_cell.y*u_depth)));
       float speck=grain(floor(v_world.xz*650.0));
-      normal=normalize(normal+vec3((speck-.5)*.12,0.0,(grain(floor(v_world.zx*830.0))-.5)*.12));
+      normal=normalize(normal+vec3((speck-.5)*.045,0.0,(grain(floor(v_world.zx*830.0))-.5)*.045));
       float ripple=sin(v_world.z*300.0+sin(v_world.x*13.0)*2.0+sin(v_world.z*31.0+v_world.x*5.0));
       normal=normalize(normal+vec3(.025*cos(v_world.x*13.0)*ripple,0.0,ripple*.09));
       float diffuse=.40+.60*max(0.0,dot(normal,normalize(vec3(.7,1.0,-.6))));
       float depression=(texture2D(u_bed,v_uv).r*255.0-128.0)/64.0;
       float occlusion=1.0+min(0.0,depression)*.22;
-      vec3 warm=mix(vec3(.55,.27,.11),vec3(.82,.48,.24),.35+speck*.55);
-      vec3 cool=mix(vec3(.14,.17,.25),vec3(.40,.46,.60),.3+speck*.55);
+      vec3 warm=mix(vec3(.61,.31,.17),vec3(.79,.45,.25),.5+speck*.12);
+      vec3 cool=mix(vec3(.24,.34,.37),vec3(.46,.55,.54),.4+speck*.12);
       vec3 pigment=mix(warm,cool,u_nightMix)*diffuse*occlusion;
       float z=v_world.z/u_depth,center=.76+.13*sin(z*10.0+.8),width=.014+.018*smoothstep(-.12,.5,z);
       float road=1.0-smoothstep(width,width+.004,abs(v_uv.x-center));
       pigment=mix(pigment,mix(vec3(.91,.76,.51),vec3(.77,.72,.58),u_nightMix)*diffuse,road);
       float copyShade=smoothstep(.27,.54,v_uv.x);
       pigment=mix(pigment*.16,pigment,copyShade);
-      pigment=floor(pigment*20.0+dither)/20.0;
+      pigment=halftone(pigment,gl_FragCoord.xy,wind*.12*copyShade*(1.0-road));
       gl_FragColor=vec4(pigment,1.0);
     }
   `;
@@ -121,7 +147,7 @@ import { createSandBed } from './footer-sand.mjs';
   }
   function mesh(){
     const width=320,height=192,uv=new Float32Array(width*height*2),faces=new Uint16Array((width-1)*(height-1)*6);
-    for(let y=0;y<height;y++)for(let x=0;x<width;x++){const i=(y*width+x)*2;uv[i]=x/(width-1);uv[i+1]=y/(height-1);}
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){const i=(y*width+x)*2;uv[i]=x/(width-1);const v=y/(height-1);uv[i+1]=v<.9?v/.9:1.0+(v-.9)*13.0;}
     let n=0;for(let y=0;y<height-1;y++)for(let x=0;x<width-1;x++){const a=y*width+x,b=a+1,c=a+width,d=c+1;faces.set([a,c,b,b,c,d],n);n+=6;}
     return {uv,faces};
   }
@@ -154,17 +180,28 @@ import { createSandBed } from './footer-sand.mjs';
       const texture=gl.createTexture();textures.push(texture);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,bed.width,bed.height,0,gl.RGBA,gl.UNSIGNED_BYTE,bed.pack());gl.uniform1i(gl.getUniformLocation(program,'u_bed'),0);gl.enable(gl.DEPTH_TEST);
-      uniforms={};['u_viewH','u_cell','u_nightMix','u_grains','u_dpr','u_depth'].forEach(name=>uniforms[name]=gl.getUniformLocation(program,name));
+      // The sky stays registered to screen coordinates; only the foreground mesh is displaced.
+      [day,night].forEach((image,i)=>{
+        const plateCanvas=document.createElement('canvas');plateCanvas.width=480;plateCanvas.height=Math.round(480*image.naturalHeight/image.naturalWidth);
+        const context=plateCanvas.getContext('2d');context.imageSmoothingQuality='high';context.drawImage(image,0,0,plateCanvas.width,plateCanvas.height);
+        const plate=gl.createTexture();textures.push(plate);gl.activeTexture(gl.TEXTURE0+i+1);gl.bindTexture(gl.TEXTURE_2D,plate);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,plateCanvas);
+        gl.uniform1i(gl.getUniformLocation(program,i?'u_night':'u_day'),i+1);
+      });
+      uniforms={};['u_viewH','u_cell','u_nightMix','u_grains','u_dpr','u_depth','u_cover','u_resolution','u_time'].forEach(name=>uniforms[name]=gl.getUniformLocation(program,name));
       gl.clearColor(0,0,0,0);ready=true;dirty=true;footer.dataset.sandEffect='ready';canvas.style.visibility='';return true;
     }catch(error){release();failed=true;canvas.style.visibility='hidden';footer.dataset.sandEffect='static';console.warn('Footer sand effect unavailable:',error.message);return false;}
   }
-  function stop(){cancelAnimationFrame(frame);frame=0;lastStroke=null;lastTime=0;}
+  function stop(){cancelAnimationFrame(frame);frame=0;lastStroke=null;lastTime=0;lastPaint=-Infinity;}
   function schedule(){if(running&&!frame)frame=requestAnimationFrame(draw);}
   function draw(){
     frame=0;if(!running||!initialize())return;
     const now=performance.now(),dt=lastTime?Math.min((now-lastTime)/1000,.035):.016;
     lastTime=now;
-    const settling=bed.settle(),hadGrains=grains.length>0;
+    sceneTime+=dt;
+    const upload=dirty||settling,hadGrains=grains.length>0;
+    if(upload)settling=bed.settle();
     for(let i=grains.length-1;i>=0;i--){
       const g=grains[i];g.life-=dt*2.4;g.u+=g.du*dt;g.v+=g.dv*dt;g.height+=g.rise*dt;g.rise-=.35*dt;
       if(g.height<0){g.height=0;g.du*=.6;g.dv*=.6;g.rise=Math.max(0,-g.rise*.2);g.life-=dt*4;}
@@ -173,12 +210,16 @@ import { createSandBed } from './footer-sand.mjs';
     const rect=footer.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,1.5);
     const width=Math.max(1,Math.round(rect.width*ratio)),height=Math.max(1,Math.round(rect.height*ratio));
     if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;dirty=true;}
-    if(dirty||settling||hadGrains||now<fadeUntil){
+    if(upload||hadGrains||now-lastPaint>=1000/30){
+      lastPaint=now-(Number.isFinite(lastPaint)?(now-lastPaint)%(1000/30):0);
       gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,textures[0]);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-      gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,bed.width,bed.height,gl.RGBA,gl.UNSIGNED_BYTE,bed.pack());
+      if(upload)gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,bed.width,bed.height,gl.RGBA,gl.UNSIGNED_BYTE,bed.pack());
       gl.viewport(0,0,width,height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       const aspect=rect.width/Math.max(rect.height,1);
       gl.uniform1f(uniforms.u_viewH,2/aspect);gl.uniform1f(uniforms.u_depth,3/aspect);gl.uniform2f(uniforms.u_cell,1/bed.width,1/bed.height);
+      const imageAspect=day.naturalWidth/day.naturalHeight;
+      gl.uniform2f(uniforms.u_cover,Math.min(1,aspect/imageAspect),Math.min(1,imageAspect/aspect));
+      gl.uniform2f(uniforms.u_resolution,width,height);gl.uniform1f(uniforms.u_time,sceneTime);
       gl.uniform1f(uniforms.u_nightMix,night===day?0:parseFloat(getComputedStyle(night).opacity)||0);
       gl.uniform1f(uniforms.u_grains,0);gl.uniform1f(uniforms.u_dpr,ratio);
       gl.drawElements(gl.TRIANGLES,indexCount,gl.UNSIGNED_SHORT,0);
@@ -189,7 +230,7 @@ import { createSandBed } from './footer-sand.mjs';
       }
       dirty=false;
     }
-    if(settling||grains.length||now<fadeUntil)schedule();
+    schedule();
   }
   function sync(){running=visible&&!document.hidden&&!reduce.matches;footer.dataset.sceneRunning=String(running);if(!running)stop();else if(initialize()){dirty=true;schedule();}}
   footer.addEventListener('pointermove',event=>{
@@ -219,11 +260,12 @@ import { createSandBed } from './footer-sand.mjs';
   },{passive:true});
   footer.addEventListener('pointerleave',()=>lastStroke=null);
   new Set([day,night]).forEach(image=>image.addEventListener('load',()=>{if(ready){stop();release();}sync();}));
-  night.addEventListener('transitionrun',event=>{if(event.propertyName==='opacity'){fadeUntil=performance.now()+1100;dirty=true;schedule();}});
+  night.addEventListener('transitionrun',event=>{if(event.propertyName==='opacity'){dirty=true;schedule();}});
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();ready=false;stop();program=buffer=indices=grainBuffer=null;textures.length=0;canvas.style.visibility='hidden';});
   canvas.addEventListener('webglcontextrestored',()=>{failed=false;sync();});
   if(typeof IntersectionObserver==='function')new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);sync();},{threshold:0}).observe(footer);
   window.addEventListener('resize',()=>{dirty=true;lastStroke=null;schedule();},{passive:true});
-  window.addEventListener('pagehide',()=>{stop();release();});
+  window.addEventListener('pagehide',()=>{running=false;stop();release();});
+  window.addEventListener('pageshow',sync);
   document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);sync();
 })();

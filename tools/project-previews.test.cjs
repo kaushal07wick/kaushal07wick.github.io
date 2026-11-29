@@ -157,10 +157,10 @@ test('only the backdrop dismisses on click; reduced motion prevents or cancels f
   assert.doesNotThrow(() => runInNewContext(script, { document: { getElementById: () => null } }));
 });
 
-test('all six project cards have labeled detail buttons, real local art, and unique headings', () => {
+test('all seven project cards have labeled detail buttons, real local art, and unique headings', () => {
   const html = readFileSync(resolve(root, 'index.html'), 'utf8');
   const cards = html.match(/<article class="prow project-card"[\s\S]*?<\/article>/g);
-  assert.equal(cards.length, 6);
+  assert.equal(cards.length, 7);
   const ids = new Set();
   for (const card of cards) {
     const id = card.match(/aria-labelledby="([^"]+)"/)[1];
@@ -180,7 +180,7 @@ test('all six project cards have labeled detail buttons, real local art, and uni
   assert.match(html, /class="postal-number">01<\/span><h2>Projects<\/h2>/);
   assert.doesNotMatch(html, /Portfolio post|Selected works|postal-heading-dot/);
   assert.doesNotMatch(html, /class="(?:stamp-dialog-masthead|project-edition|project-eyebrow|project-capabilities)"/);
-  for (const asset of ['osmogrep-mark.svg', 'antimatter-icon.png', 'vibe-notch-icon.png']) assert.ok(html.includes('assets/projects/' + asset));
+  for (const asset of ['osmogrep-mark.svg', 'antimatter-icon.png', 'vibe-notch-icon.png', 'folio-icon.png']) assert.ok(html.includes('assets/projects/' + asset));
 });
 
 
@@ -193,4 +193,16 @@ test('Enter and Space open a focused stamp without hijacking keys on nested link
   assert.equal(prevented, 2);
   p.card.emit('keydown', { target: p.button, key: 'Enter' });
   assert.equal(p.dialog.open, false);
+});
+
+test('Folio joins the main stamps with its own art, real mark, public link and complete detail template',()=>{
+  const html=readFileSync(resolve(root,'index.html'),'utf8');
+  const cards=html.match(/<article class="prow project-card"[\s\S]*?<\/article>/g);
+  assert.match(cards[0],/>OsmoGrep</);assert.match(cards[1],/id="project-folio"/);
+  assert.match(cards[1],/assets\/projects\/folio-paper-stamp.webp/);
+  assert.match(cards[1],/assets\/projects\/folio-icon.png/);
+  assert.match(cards[1],/HTML and PowerPoint, with local AI editing/);
+  assert.match(cards[1],/href="https:\/\/github.com\/kaushal07wick\/folio-releases"/);
+  assert.doesNotMatch(cards[1],/github.com\/kaushal07wick\/folio["/]/);
+  for(const tech of ['Rust','Tauri','Svelte'])assert.match(cards[1],new RegExp('<span>'+tech+'<'));
 });

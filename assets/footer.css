@@ -4,6 +4,7 @@
 .footer-art img{position:absolute;left:0;bottom:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center center;transform-origin:50% 50%}
 .footer-sand-canvas{position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;pointer-events:none}
 .footer-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#060b0c70,transparent 75%);pointer-events:none}
+.site-footer[data-sand-effect="ready"] .footer-dither{opacity:0}
 .footer-dither{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.26;mix-blend-mode:soft-light;background-image:repeating-conic-gradient(#030b0d 0 25%,#f7eed2 0 50%);background-size:3px 3px}
 .site-footer>.wrap{max-width:1280px;padding-inline:clamp(24px,5vw,64px)}
 .footer-layout{position:relative;display:flex;align-items:center;min-height:320px;padding-block:38px}
