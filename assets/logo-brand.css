@@ -1,0 +1,8 @@
+.fold-mark{position:relative;display:block;width:40px;height:40px;flex:none;transform-origin:center;filter:brightness(0) invert(1)}
+#nav-brand-mark{width:28px;height:28px}
+.fold-part{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;transform-origin:center}
+.fold-part:nth-child(1){clip-path:polygon(0 0,50% 0,50% 50%,0 50%)}
+.fold-part:nth-child(2){clip-path:polygon(50% 0,100% 0,100% 50%,50% 50%)}
+.fold-part:nth-child(3){clip-path:polygon(0 50%,50% 50%,50% 100%,0 100%)}
+.fold-part:nth-child(4){clip-path:polygon(50% 50%,100% 50%,100% 100%,50% 100%)}
+@media(max-width:380px){#nav-brand-mark{width:24px;height:24px}}

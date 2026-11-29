@@ -1,0 +1,58 @@
+{
+  "starfield": {
+    "source": "/var/folders/tq/d0zgg_9n56n75b8t4n0dkvb00000gn/T/TemporaryItems/NSIRD_screencaptureui_zpUJnr/Screenshot 2026-11-29 at 6.30.55\u202fPM.png",
+    "asset": "assets/stamps/starfield-reference.png",
+    "usage": "Unmodified supplied reference; artwork framed with inline SVG in index.html."
+  },
+  "sheep": {
+    "source": "/var/folders/tq/d0zgg_9n56n75b8t4n0dkvb00000gn/T/TemporaryItems/NSIRD_screencaptureui_HvTwW1/Screenshot 2026-11-29 at 6.31.05\u202fPM.png",
+    "asset": "assets/stamps/sheep-reference.png",
+    "usage": "Saved for future Experience or Contact stamp designs."
+  },
+  "engraved": {
+    "source": "/var/folders/tq/d0zgg_9n56n75b8t4n0dkvb00000gn/T/TemporaryItems/NSIRD_screencaptureui_hwmQd5/Screenshot 2026-11-29 at 6.31.15\u202fPM.png",
+    "asset": "assets/stamps/engraved-reference.png",
+    "usage": "Saved for the Experience and Contact stamp designs."
+  },
+  "flowers": {
+    "source": "/var/folders/tq/d0zgg_9n56n75b8t4n0dkvb00000gn/T/TemporaryItems/NSIRD_screencaptureui_fw6rMa/Screenshot 2026-11-29 at 6.31.27\u202fPM.png",
+    "asset": "assets/stamps/flowers-reference.png",
+    "usage": "Saved for the Experience and Contact stamp designs."
+  },
+  "stars": {
+    "source": "/var/folders/tq/d0zgg_9n56n75b8t4n0dkvb00000gn/T/TemporaryItems/NSIRD_screencaptureui_qXcHyH/Screenshot 2026-11-29 at 6.32.08\u202fPM.png",
+    "asset": "assets/stamps/stars-reference.png",
+    "usage": "Original preserved. Customized artwork: assets/stamps/vibe-notch-print-v2.webp."
+  },
+  "fuji": {
+    "source": "/var/folders/tq/d0zgg_9n56n75b8t4n0dkvb00000gn/T/TemporaryItems/NSIRD_screencaptureui_57JBlr/Screenshot 2026-11-29 at 6.32.23\u202fPM.png",
+    "asset": "assets/stamps/fuji-reference.png",
+    "usage": "Original preserved. Customized artwork: assets/stamps/antimatter-print-v2.webp."
+  },
+  "collection": {
+    "source": "/var/folders/tq/d0zgg_9n56n75b8t4n0dkvb00000gn/T/TemporaryItems/NSIRD_screencaptureui_YuuxiQ/Screenshot 2026-11-29 at 6.32.40\u202fPM.png",
+    "asset": "assets/stamps/collection-reference.png",
+    "usage": "Saved for the Experience and Contact stamp designs."
+  },
+  "daigoji": {
+    "source": "/var/folders/tq/d0zgg_9n56n75b8t4n0dkvb00000gn/T/TemporaryItems/NSIRD_screencaptureui_G8feNk/Screenshot 2026-11-29 at 6.57.44\u202fPM.png",
+    "asset": "assets/stamps/daigoji-temple-reference.png",
+    "usage": "OsmoGrep temple stamp. Original unchanged; inline SVG frames the artwork and HTML supplies project title and small issue numbers."
+  },
+  "ivy": {
+    "asset": "assets/stamps/ivy-reference.png",
+    "usage": "Full original stamp option for OsmoGrep. Original pixels are embedded unchanged in the framing SVG."
+  },
+  "red-flowers": {
+    "asset": "assets/stamps/red-flowers-reference.png",
+    "usage": "Full original stamp option for OsmoGrep. Original pixels are embedded unchanged in the framing SVG."
+  },
+  "cavalry": {
+    "asset": "assets/stamps/cavalry-reference.png",
+    "usage": "Full original stamp option for OsmoGrep. Original pixels are embedded unchanged in the framing SVG."
+  },
+  "halftone": {
+    "asset": "assets/stamps/halftone-sheet-reference.png",
+    "usage": "Full first stamp from the original sheet, for TabMate. Original pixels are embedded unchanged in the framing SVG."
+  }
+}

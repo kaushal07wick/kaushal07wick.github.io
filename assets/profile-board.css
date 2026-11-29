@@ -1,0 +1,26 @@
+.profile-board{min-width:0;width:100%;max-width:540px;justify-self:center;margin:0;padding:18px 18px 24px;background:#100c08;color:#fff6e8;border:1px solid #302823;border-radius:10px;box-shadow:0 14px 32px #100c0814}
+.board-grid{display:grid;grid-template-columns:repeat(var(--mosaic-cols,12),minmax(0,1fr));grid-template-rows:repeat(var(--mosaic-rows,8),minmax(0,1fr));gap:3px;aspect-ratio:1.5;padding-block:8px;isolation:isolate;perspective:800px}
+.board-cell{min-width:0;min-height:0;border-radius:2px;background:linear-gradient(var(--tile-top) 49%,var(--tile-bottom) 51%);transition:background .4s;backface-visibility:hidden;overflow:hidden}
+.board-cell[data-ink="a"]{--tile-top:#ff9408;--tile-bottom:#f58b00}
+.board-cell[data-ink="b"]{--tile-top:#ca3f16;--tile-bottom:#be3712}
+.board-cell[data-ink="c"]{--tile-top:#95122c;--tile-bottom:#861127}
+.board-cell[data-ink="d"]{--tile-top:#30262a;--tile-bottom:#292125}
+.board-cell[data-ink="e"]{--tile-top:#100c08;--tile-bottom:#100c08}
+.board-cell[data-ink="f"]{--tile-top:#f4f4f5;--tile-bottom:#dbe0e1}
+.board-cell[data-ink="g"]{--tile-top:#e8bc82;--tile-bottom:#dbac73}
+.board-cell[data-ink="h"]{--tile-top:#b7714e;--tile-bottom:#aa6645}
+.board-cell[data-ink="i"]{--tile-top:#79505c;--tile-bottom:#6d4652}
+.board-cell[data-ink="j"]{--tile-top:#4e3745;--tile-bottom:#432e3b}
+.board-cell[data-ink="k"]{--tile-top:#b98762;--tile-bottom:#aa7956}
+.board-cell[data-ink="l"]{--tile-top:#d9bfa7;--tile-bottom:#cdb099}
+.board-grid[data-detailed="true"]{gap:2px}
+.board-grid[data-detailed="true"] .board-cell{border-radius:1px}
+@keyframes mosaic-glint{from{opacity:.65}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.board-grid[data-running="true"] .board-cell[data-glow="true"]{animation:mosaic-glint 2.8s ease-in-out infinite alternate;animation-delay:var(--glow-delay,0s)}}
+.board-story{padding-top:22px}
+.board-story h3{font:600 clamp(19px,1.9vw,25px)/1.3 var(--profile-font);letter-spacing:-.055em;color:#fff6e8;text-wrap:balance}
+.board-story p{margin-top:12px;max-width:42ch;min-height:3.5em;font:400 11px/1.75 var(--profile-font);color:#dbe0e1}
+.profile-board:focus-visible{outline:2px solid #ff9408;outline-offset:5px}
+:root[data-theme="dark"] .profile-board{box-shadow:none;border-color:transparent}
+@media(max-width:380px){.profile-board{padding-inline:12px}.board-grid{gap:2px}.board-story h3{font-size:19px}.board-story p{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.board-cell{transition:none}}

@@ -1,0 +1,23 @@
+.site-footer{position:relative;isolation:isolate;overflow:hidden;background:#101514;color:#f5f0e6;font-family:ProfileMono,monospace;scroll-margin-top:0}
+.footer-art{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
+/* Continue below Fuji into the foothills, with aligned day/night road panels. */
+.footer-art img{position:absolute;left:0;bottom:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.footer-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#060b0c70,transparent 75%);pointer-events:none}
+.site-footer>.wrap{max-width:1280px;padding-inline:clamp(24px,5vw,64px)}
+.footer-layout{position:relative;display:flex;align-items:center;min-height:320px;padding-block:38px}
+.footer-copy{width:100%;max-width:65%}
+.footer-eyebrow{display:flex;align-items:center;gap:12px;font:400 10px/1.5 ProfileMono,monospace;color:#d4c6b0}
+.footer-eyebrow>span{color:#dcb87a}.footer-eyebrow h2{font:500 10px/1.5 ProfileMono,monospace;letter-spacing:.04em}
+.footer-copy h3{margin-top:15px;font:500 clamp(32px,4vw,47px)/1.15 ProfileMono,monospace;letter-spacing:-.065em;color:#faf3e6}
+.footer-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:24px}
+.footer-email{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;max-width:100%;min-height:46px;padding:0 14px;border:1px solid #f5e6cb40;border-radius:7px;background:#f3e9d6;color:#29251e;text-decoration:none;font:500 11px/1.6 ProfileMono,monospace;transition:background .25s,transform .6s cubic-bezier(.16,1,.3,1)}
+.footer-email>span{min-width:0;overflow-wrap:anywhere}.footer-email .collection-icon{width:18px;height:18px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.footer-email:hover{background:#fff9ed;transform:translateY(-2px)}.footer-email:hover .collection-icon{transform:translateX(3px)}
+.site-footer a:focus-visible{outline:2px solid #e7c58a;outline-offset:4px}
+.footer-socials{display:flex;align-items:center;gap:3px}
+.footer-socials a{display:grid;place-items:center;width:40px;min-width:44px;min-height:44px;border-radius:7px;color:#f4e9d5;transition:background .25s,transform .4s cubic-bezier(.16,1,.3,1)}
+.footer-socials .ico{width:18px;height:18px}.footer-socials a:hover{background:#fff2d517;transform:translateY(-2px)}
+:root[data-theme="dark"] .site-footer{background:#03070e}:root[data-theme="dark"] .footer-eyebrow>span{color:#bacce7}
+@media(max-width:900px){.footer-copy{max-width:80%}}
+@media(max-width:640px){.footer-layout{min-height:340px;padding-block:32px}.footer-copy{max-width:100%}.footer-copy h3{font-size:36px}.footer-shade{background:linear-gradient(90deg,#060b0c85,#060b0c20)}.footer-actions{gap:12px 15px;margin-top:21px}.footer-email{font-size:11px}.footer-socials a{min-width:44px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.footer-email,.footer-email .collection-icon,.footer-socials a{transition:none;transform:none!important}.site-footer .reveal{opacity:1;transform:none;transition:none}}

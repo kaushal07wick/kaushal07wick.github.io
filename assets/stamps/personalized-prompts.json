@@ -1,0 +1,17 @@
+{
+  "tool": "Built-in image_gen",
+  "edits": [
+    {
+      "name": "antimatter",
+      "reference": "assets/stamps/fuji-reference.png",
+      "prompt": "Edit this supplied Fuji stamp reference into a refined artwork panel for a native Mac workspace called Antimatter. Preserve the distinctive large red sun, snow-covered mountain, cobalt blue sky, and vintage paper print texture. Remove the pink outer background, the stamp border and ALL typography/numbers (FUJI, JAPAN, 22). Recompose for a landscape 4:3 artwork panel: mountain occupying the lower half, its peak right of center, large red sun on the left behind it, generous clean cobalt sky above, exquisite snow engraving and subtle printed grain. Only the edge-to-edge illustration; no text, lettering, border, logos or UI.",
+      "asset": "assets/stamps/antimatter-print-v2.webp"
+    },
+    {
+      "name": "vibe-notch",
+      "reference": "assets/stamps/stars-reference.png",
+      "prompt": "Edit the supplied star-pattern postage reference into an artwork panel for Vibe Notch. Preserve those exact distinctive four-petal star silhouettes, their asymmetric scattered rhythm, and tactile printed paper grain. Recolor into a sophisticated monochrome palette: warm ivory petal-stars on soft charcoal-black ink ground. Remove the entire white typography/footer area, stamp perforations, outer black screenshot margins, all lettering and all numbers. Introduce one small crescent moon among the stars near the upper right, using the same flat paper-cut visual language. Wide landscape 4:3 artwork, edge to edge, no borders or typography, no blue, no gradients or fake 3D.",
+      "asset": "assets/stamps/vibe-notch-print-v2.webp"
+    }
+  ]
+}

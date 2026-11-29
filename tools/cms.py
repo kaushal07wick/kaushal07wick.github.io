@@ -57,7 +57,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         p = urlparse(self.path)
-        if p.path in ("/", "/cms", "/studio", "/studio/"):
+        if p.path in ("/cms", "/studio", "/studio/"):
             self.path = "/studio/index.html"
             return super().do_GET()
         if p.path == "/cms/list":
@@ -183,7 +183,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"\n  Blog CMS  →  http://127.0.0.1:{PORT}\n  local only · Ctrl-C to stop\n")
+    print(f"\n  Blog CMS  →  http://127.0.0.1:{PORT}/studio\n  local only · Ctrl-C to stop\n")
     try:
         ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,10 @@
+{
+  "tool": "Built-in image_gen",
+  "prompt": "Create an exceptional editorial landscape illustration for the full-width footer of a personal engineering portfolio. Ultra-wide panoramic composition, approximately 2.4:1 aspect ratio. An Indian Rajput-inspired armored warrior on a dark horse stands in quiet profile on a weathered basalt escarpment on the RIGHT third, looking across an immense valley with winding river, layered Deccan-like plateaus, and distant sandstone hill forts and small chhatri pavilions. A very large pale golden sun hangs low behind distant haze. The figure is dignified and contemplative, with a long upright spear and a subtle rust-red cloth banner; no battle, no action pose. An exquisitely detailed fine-art print: antique copperplate engraving meets Indian miniature landscape and contemporary grainy risograph. Intricate carved stone, very fine dry ink hatching, restrained ordered dithering in the shadows, tactile warm paper grain. Deep petrol teal / almost-black ink in the foreground, muted terracotta and burnt copper sky, sandstone and aged gold highlights. Rich atmospheric depth, sophisticated restrained colors, museum poster quality, beautiful silhouettes and scale. The LEFT 45 percent must remain a quiet continuous expanse of very dark petrol-teal haze and distant low hills, with little contrast and no foreground objects, intentionally suitable for white website text overlaid later in code. Landscape runs edge to edge. Horse and rider should be fully visible with coherent anatomy and small relative to the grand landscape, not a close-up portrait. Keep the main subject within the right 55-88 percent of the image width and the middle 25-85 percent vertically, making the composition safe for responsive horizontal cropping. No lettering, typography, signatures, watermarks, borders, mockup, UI, or postage perforations.",
+  "assets": [
+    "assets/footer/warrior-landscape.webp",
+    "assets/footer/warrior-landscape-small.webp"
+  ],
+  "source": "exec-4d2bf849-d250-48a2-9912-4f8fabc72fd2.png",
+  "processing": "WebP conversion and responsive resizing only; generated composition preserved."
+}

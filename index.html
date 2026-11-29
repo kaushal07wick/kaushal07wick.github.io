@@ -3,187 +3,68 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#faf9f5">
+<script src="/assets/theme.js?v=3"></script>
 <title>Kaushal Choudhary — ML Engineer</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fold1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/site-fx.css?v=2" />
+<link rel="stylesheet" href="/assets/site-fx.css?v=4" />
 <style>
   *{ margin:0; padding:0; box-sizing:border-box; }
   :root{
-    --paper:#efe7d6; --paper2:#f4efe4; --ink:#16130d; --ac:#ff5a3c; --navy:#182a54;
+    --paper:#ffffff; --paper2:#ffffff; --ink:#16130d; --ac:#ff5a3c; --navy:#182a54;
     --muted:#8a7c5e; --rule:rgba(22,19,13,.16);
     --disp:'Instrument Serif',serif; --grot:'Bricolage Grotesque',sans-serif; --mono:'Space Mono',monospace;
   }
   html{ scroll-behavior:smooth; }
   body{ font-family:var(--grot); background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; position:relative; overflow-x:hidden; }
-  body::after{ content:""; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.05; mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   a{ color:inherit; }
   .wrap{ max-width:1120px; margin:0 auto; padding:0 clamp(24px,6vw,80px); }
   .sec{ padding:clamp(64px,10vh,120px) 0; position:relative; z-index:2; }
 
   /* nav */
   nav{ position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
-    padding:15px clamp(24px,6vw,80px); color:var(--ink); background:transparent; border-bottom:1px solid transparent;
-    transition:background .3s, box-shadow .3s, border-color .3s; }
-  nav.scrolled{ background:rgba(239,231,214,.9); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-    border-bottom-color:var(--rule); box-shadow:0 1px 20px rgba(22,19,13,.07); }
-  nav .logo{ font-family:var(--grot); font-weight:800; font-size:19px; letter-spacing:-.01em; text-decoration:none; }
-  nav .links{ display:flex; gap:24px; font-family:var(--mono); font-size:12px; letter-spacing:.04em; }
-  nav .links a{ text-decoration:none; position:relative; }
+    padding:15px clamp(24px,6vw,80px); color:#fff; background:rgba(var(--nav-rgb,176,76,37),var(--nav-opacity,0));
+    transition:background .15s linear; }
+  nav .logo{ display:inline-flex; align-items:center; gap:9px; font-family:var(--grot); font-weight:650; font-size:17px; letter-spacing:-.02em; text-decoration:none; }
+  nav .logo sup{ align-self:flex-start; margin:5px 0 0 -5px; font:6px/1 var(--grot); opacity:.7; }
+  .nav-seal{ display:block; width:16px; height:16px; flex:none; opacity:.88; }
+  .logo .nav-seal{ width:24px; height:24px; opacity:1; }
+  nav .links{ display:flex; align-items:center; gap:30px; font-family:var(--mono); font-size:12px; letter-spacing:.04em; }
+  nav .links a{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:32px; min-height:44px; text-decoration:none; position:relative; }
+  nav a:focus-visible{ outline:2px solid #fff; outline-offset:6px; }
   nav .links a::after{ content:""; position:absolute; left:0; bottom:-3px; width:0; height:1.5px; background:currentColor; transition:width .32s cubic-bezier(.2,.8,.2,1); }
   nav .links a:hover::after{ width:100%; }
 
   /* cover */
-  .cover{ min-height:100vh; display:flex; flex-direction:column; position:relative; z-index:2;
-    padding:clamp(74px,11vh,120px) clamp(24px,6vw,80px) 30px; }
-  .mast{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid var(--ink); padding-bottom:14px; gap:20px; }
-  .mast .kick{ font-family:var(--mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--ac); display:block; margin-bottom:6px; }
-  .mast .kick b{ color:var(--ink); }
-  .mast .iss{ text-align:right; font-family:var(--mono); font-size:11px; line-height:1.8; letter-spacing:.08em; color:var(--muted); flex:none; }
-  .mast .iss b{ color:var(--ac); }
-  .feat{ flex:1; margin-top:16px; position:relative; background:var(--navy); min-height:340px; overflow:hidden; }
-  .featimg{ position:absolute; inset:0; background:center/cover; image-rendering:pixelated; }
-  .feat .head{ position:absolute; z-index:3; animation:fade 1s both cubic-bezier(.2,.8,.2,1);
-    left:clamp(18px,3vw,34px); bottom:clamp(20px,4vw,40px); right:clamp(18px,3vw,34px); animation-delay:.5s; }
-  .feat h1{ font-family:var(--disp); font-weight:400; font-size:clamp(34px,5.4vw,74px); line-height:1; letter-spacing:-.01em; color:#fff; text-shadow:0 6px 40px rgba(0,0,0,.5); max-width:15ch; }
-  .feat h1 em{ font-style:italic; color:#ffd9c2; }
-  .feat .who{ font-family:var(--mono); font-size:clamp(11px,1.3vw,14px); color:rgba(255,255,255,.82); margin-top:14px; letter-spacing:.04em; text-shadow:0 2px 12px rgba(0,0,0,.5); }
-  .feat .who b{ color:#fff; font-weight:600; }
-  .cover .scroll{ display:flex; justify-content:space-between; align-items:center; margin-top:16px; font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--muted); text-transform:uppercase; }
-  .cover .scroll .dn{ animation:bob 1.8s ease-in-out infinite; }
-
-  /* ticker */
-  .ticker{ overflow:hidden; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); background:var(--ink); color:var(--paper); position:relative; z-index:2; }
-  .ticker .track{ display:inline-flex; white-space:nowrap; animation:ticker 26s linear infinite; padding:11px 0;
-    font-family:var(--grot); font-weight:700; font-size:14px; letter-spacing:.03em; text-transform:uppercase; }
-  .ticker span{ padding:0 20px; } .ticker .dot{ color:var(--ac); }
-  .ticker:hover .track{ animation-play-state:paused; }
+  .cover{ min-height:100vh; min-height:100svh; display:flex; flex-direction:column; position:relative; z-index:2; padding:0; }
+  .feat{ flex:1; margin:0; position:relative; background:var(--navy); min-height:100vh; min-height:100svh; overflow:hidden; }
+  .featimg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 
   /* section header */
   .shead{ display:flex; align-items:baseline; gap:16px; border-top:2px solid var(--ink); padding-top:13px; margin-bottom:clamp(30px,4vw,54px); }
+  #work .shead,#experience .shead{position:relative;border-top:0;padding-top:30px;}
+  #work .shead::before,#experience .shead::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:radial-gradient(circle,var(--ink) .8px,transparent 1.1px) 0 0/3px 3px;mask-image:radial-gradient(ellipse at center,#000 12%,#0008 40%,transparent 72%);opacity:.5;pointer-events:none;}
   .shead .no{ font-family:var(--mono); font-size:12px; letter-spacing:.1em; color:var(--ac); }
   .shead h2{ font-family:var(--grot); font-weight:800; font-size:clamp(28px,4.2vw,52px); letter-spacing:-.025em; line-height:1; }
   .shead .rt{ margin-left:auto; font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--muted); }
 
-  /* contents + lede */
-  .contents{ display:grid; grid-template-columns:1fr 1.25fr; gap:clamp(30px,5vw,70px); align-items:start; }
-  .toc{ list-style:none; }
-  .toc li{ display:flex; align-items:baseline; gap:14px; padding:11px 0; border-bottom:1px solid var(--rule); font-family:var(--mono); font-size:13px; }
-  .toc li .n{ color:var(--ac); } .toc li .t{ font-family:var(--grot); font-weight:600; font-size:16px; }
-  .toc li .pg{ margin-left:auto; color:var(--muted); }
-  .lede{ display:grid; grid-template-columns:1.35fr .85fr; gap:clamp(32px,6vw,72px); align-items:center; }
-  .lede-kick{ display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11px; letter-spacing:.2em;
-    text-transform:uppercase; color:var(--ac); margin-bottom:20px; }
-  .lede-kick::before{ content:""; width:26px; height:2px; background:var(--ac); }
-  .lede .pull{ font-family:var(--disp); font-style:italic; font-weight:400; font-size:clamp(24px,3.4vw,42px); line-height:1.16; letter-spacing:-.01em; margin-bottom:22px; color:var(--ink); }
-  .lede .pull em{ font-style:italic; color:var(--ac); }
-  .lede p{ font-size:16px; line-height:1.7; color:#3a3327; max-width:52ch; }
-  .lede-text p + p{ margin-top:14px; }
-  .lede-art{ position:relative; margin:0; }
-  .lede-art img{ display:block; width:100%; height:auto; image-rendering:pixelated; mix-blend-mode:multiply;
-    border:1px solid var(--ink); box-shadow:9px 9px 0 rgba(24,42,84,.18); }
-  .lede-art .flapboard{ display:grid; grid-template-columns:repeat(12,1fr); grid-template-rows:repeat(6,1fr); gap:3px;
-    width:100%; aspect-ratio:5/4; padding:clamp(9px,3%,16px); border:1px solid var(--ink); background:#141109;
-    box-shadow:9px 9px 0 rgba(24,42,84,.18); }
-  .lede-art .flap{ position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden;
-    border-radius:1.5px; background:linear-gradient(180deg,#2a251c 0%,#211d15 49%,#161208 51%,#1b1710 100%); perspective:140px; }
-  .lede-art .flap::after{ content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:rgba(0,0,0,.6); }
-  .lede-art .flap-char{ font-family:var(--mono); font-weight:700; font-size:clamp(8px,1.5vw,15px); line-height:1;
-    color:#f2e9d7; transform-origin:center; backface-visibility:hidden; }
-  .lede-art figcaption{ font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:14px; text-align:right; }
-  @media(max-width:800px){ .lede{ grid-template-columns:1fr; gap:34px; } .lede-art{ order:-1; max-width:440px; } }
-
-  /* projects — hover-reveal split */
-  .projx{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,5vw,64px); align-items:start; }
-  .projx-list{ border-bottom:1px solid var(--rule); }
-  .prow{ padding:clamp(20px,2.6vw,32px) 0; border-top:1px solid var(--rule); transition:opacity .3s ease; }
-  .prow-media{ display:none; }
-  .prow-head{ display:flex; align-items:baseline; gap:14px; }
-  .prow-head h3{ font-family:var(--disp); font-weight:400; font-size:clamp(30px,3.8vw,50px); line-height:1; letter-spacing:-.01em; transition:color .3s cubic-bezier(.2,.8,.2,1); }
-  .ptag{ font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--ac); }
-  .prow p{ font-size:15px; line-height:1.62; color:#3a3327; max-width:46ch; margin:12px 0 14px; }
-  .prow-links{ display:flex; gap:18px; font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.03em; }
-  .prow-links a{ color:var(--ink); }
-  .prow-links a:hover{ color:var(--ac); }
-  .projx-list:hover .prow{ opacity:.36; }
-  .projx-list:hover .prow:hover{ opacity:1; }
-  .prow:hover .prow-head h3{ color:var(--ac); }
-  .projx-stage{ position:sticky; top:96px; aspect-ratio:4/3; overflow:hidden; }
-  .projx-img{ position:absolute; inset:0; background:center/cover; image-rendering:pixelated; mix-blend-mode:multiply;
-    transition:transform .6s cubic-bezier(.2,.8,.2,1); }
-  .projx:hover .projx-img{ transform:scale(1.03); }
-
-
-  /* experience */
-  .exp-intro{ max-width:60ch; }
-  .exp-intro p{ font-family:var(--grot); font-weight:400; font-size:clamp(18px,2vw,23px); line-height:1.56; color:#2b2416; letter-spacing:-.005em; }
-  .exp-list{ position:relative; margin-top:30px; padding-left:32px; border-top:1px solid var(--rule); }
-  .exp-list::before{ content:""; position:absolute; left:6px; top:0; bottom:14px; width:2px; background:linear-gradient(180deg, var(--rule), rgba(22,19,13,.04)); }
-  .role{ position:relative; display:grid; grid-template-columns:minmax(180px,250px) 1fr; gap:clamp(16px,4vw,48px); align-items:start; padding:30px 0; border-bottom:1px solid var(--rule); }
-  .role::before{ content:""; position:absolute; left:-32px; top:37px; width:13px; height:13px; border-radius:50%; background:var(--paper); border:2px solid var(--muted); box-sizing:border-box; transition:transform .3s, border-color .3s; }
-  .role:hover::before{ transform:scale(1.25); border-color:var(--ink); }
-  .role:first-child::before{ background:var(--ac); border-color:var(--ac); box-shadow:0 0 0 4px rgba(255,90,60,.14); }
-  .role .now{ font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ac); display:inline-flex; align-items:center; gap:8px; margin-bottom:12px; }
-  .role .now::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--ac); animation:ping 2.4s ease-out infinite; }
-  .role-co{ font-family:var(--disp); font-weight:400; font-size:clamp(27px,3vw,40px); line-height:1; }
-  .role-co .yc{ font-family:var(--mono); font-size:11px; color:var(--ac); vertical-align:middle; margin-left:8px; letter-spacing:.04em; }
-  .role-co a{ color:inherit; text-decoration:none; transition:color .25s; }
-  .role-co a::after{ content:"↗"; font-family:var(--mono); font-size:.4em; color:var(--ac); vertical-align:super;
-    margin-left:5px; display:inline-block; opacity:0; transform:translate(-3px,2px); transition:opacity .25s, transform .25s; }
-  .role-co a:hover{ color:var(--ac); }
-  .role-co a:hover::after{ opacity:1; transform:none; }
-  .erow .eco a{ color:inherit; text-decoration:none; border-bottom:1.5px solid transparent; transition:border-color .25s, color .25s; }
-  .erow .eco a:hover{ color:var(--ac); border-color:var(--ac); }
-  .role-meta{ font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.03em; margin-top:10px; line-height:1.7; }
-  .role-r h3{ font-family:var(--grot); font-weight:700; font-size:clamp(17px,1.9vw,22px); letter-spacing:-.01em; margin-bottom:14px; }
-  .role-r ul{ list-style:none; display:grid; gap:11px; }
-  .role-r li{ position:relative; padding-left:22px; font-size:15.5px; line-height:1.62; color:#3a3327; max-width:66ch; }
-  .role-r li::before{ content:""; position:absolute; left:2px; top:.62em; width:8px; height:1.5px; background:var(--ac); }
-  .role-r li b{ font-weight:700; color:var(--ink); }
-  .earlier{ padding:30px 0 4px; }
-  .earlier .elab{ font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
-  .erow{ display:grid; grid-template-columns:minmax(150px,220px) 1fr auto; gap:clamp(12px,3vw,40px); align-items:baseline; padding:15px 0; border-top:1px solid var(--rule); transition:background .3s; }
-  .erow:hover{ background:rgba(255,90,60,.05); }
-  .erow .eco{ font-family:var(--grot); font-weight:700; font-size:16px; }
-  .erow .ero{ font-size:14.5px; color:#3a3327; line-height:1.5; }
-  .erow .edt{ font-family:var(--mono); font-size:11px; color:var(--muted); white-space:nowrap; }
-  .caps{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); }
-  .cap{ background:var(--paper); padding:18px 20px; transition:background .3s; }
-  .cap:hover{ background:rgba(255,90,60,.07); }
-  .cap .ck{ display:block; font-family:var(--grot); font-weight:700; font-size:17px; margin-bottom:5px; }
-  .cap .cd{ font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:.03em; }
-  @keyframes ping{ 0%{ box-shadow:0 0 0 0 rgba(255,90,60,.45); } 70%,100%{ box-shadow:0 0 0 8px rgba(255,90,60,0); } }
-  /* experience — city-pop scene as a Bayer-dithered riso print (right): paper shows through the dots, ink dots multiply into it */
-  #experience{ overflow:hidden; }
-  .exp-head{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(24px,5vw,56px); align-items:center; }
-  .exp-burn{ display:block; width:100%; height:auto; margin:0; pointer-events:none; user-select:none;
-    mix-blend-mode:multiply; image-rendering:pixelated; }
-
-  /* writing */
-  .col{ position:relative; display:grid; grid-template-columns:auto 1fr auto; gap:clamp(16px,3vw,40px); align-items:baseline; padding:20px 6px; border-bottom:1px solid var(--rule); text-decoration:none;
-    transition:transform .4s cubic-bezier(.2,.8,.2,1); will-change:transform; }
-  .col:first-of-type{ border-top:1px solid var(--rule); }
-  .col::before{ content:""; position:absolute; left:-6px; top:20px; bottom:20px; width:3px; background:var(--ac); transform:scaleY(0); transform-origin:center; transition:transform .4s cubic-bezier(.2,.8,.2,1); }
-  .col:hover{ transform:translateX(16px); }
-  .col:hover::before{ transform:scaleY(1); }
-  .col:hover .cmid h4{ color:var(--ac); }
-  .col .cn{ font-family:var(--mono); font-size:12px; color:var(--ac); }
-  .col .cmid h4{ font-family:var(--disp); font-weight:400; font-size:clamp(22px,2.6vw,32px); line-height:1.05; transition:color .3s cubic-bezier(.2,.8,.2,1); }
-  .col .cmid p{ font-size:14px; color:#3a3327; margin-top:4px; max-width:56ch; }
-  .col .cr{ font-family:var(--mono); font-size:11px; color:var(--muted); text-align:right; white-space:nowrap; }
-
-  /* contact / colophon */
-  .end{ background:var(--ink); color:var(--paper); position:relative; z-index:2; overflow:hidden; }
-  .end-field{ position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0; }
-  .end .wrap{ position:relative; z-index:2; }
-  .end .cta{ font-family:var(--disp); font-weight:600; font-size:clamp(34px,6vw,84px); line-height:1.02; letter-spacing:-.03em; max-width:16ch; }
-  .end .cta em{ font-style:normal; color:var(--ac); }
-  .end .links{ display:flex; flex-wrap:wrap; gap:12px 26px; margin-top:34px; font-family:var(--mono); font-size:14px; }
-  .end .links a{ text-decoration:none; border-bottom:2px solid var(--ac); padding-bottom:2px; transition:color .2s, border-color .2s, transform .2s; }
-  .end .links a:hover{ color:var(--ac); transform:translateY(-2px); }
+  /* About */
+  @font-face{font-family:ProfileMono;src:url('/fonts/GeistMono.ttf') format('truetype');font-weight:100 900;font-display:swap;}
+  #about{scroll-margin-top:90px;--profile-font:ProfileMono,monospace;}
+  .profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,72px);align-items:center;}
+  .profile-label{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;font:500 10px/1.5 var(--profile-font);letter-spacing:.08em;text-transform:uppercase;color:var(--secondary);}
+  .profile-label::before{content:"";width:6px;height:6px;background:#ca3f16;}
+  .profile h2{margin:0 0 22px;font:650 clamp(30px,3.1vw,42px)/1.18 var(--profile-font);letter-spacing:-.07em;color:var(--ink);}
+  .profile-intro p{max-width:38ch;font:400 14px/1.8 var(--profile-font);color:var(--copy);}
+  .profile-links{display:flex;flex-wrap:wrap;gap:24px;margin-top:24px;}
+  .profile-links a{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:500 11px/1.5 var(--profile-font);text-decoration:none;text-underline-offset:5px;}
+  .profile-links a span{color:var(--ac);}
+  .profile-links a:hover{text-decoration:underline;}
+  .profile-links a:focus-visible{outline:2px solid currentColor;outline-offset:4px;}
+  @media(max-width:800px){.profile{grid-template-columns:1fr;gap:32px;}}
 
   /* hanko-seal link icons */
   .iconlink{ display:inline-flex; align-items:center; gap:.5em; text-decoration:none; }
@@ -191,54 +72,41 @@
   .iconlink:hover .ico, .iconlink:focus-visible .ico{ animation:stamp .42s cubic-bezier(.34,1.56,.5,1); }
   @keyframes stamp{ 0%{ transform:scale(1); } 35%{ transform:scale(.8); } 70%{ transform:scale(1.06); } 100%{ transform:scale(1); } }
 
-  /* open source */
-  .os{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); }
-  .os-item{ background:var(--paper); padding:24px clamp(20px,3vw,28px); display:flex; flex-direction:column; gap:9px; transition:background .3s; }
-  .os-item:hover{ background:rgba(255,90,60,.05); }
-  .os-top{ display:flex; align-items:baseline; gap:12px; }
-  .os-top h3{ font-family:var(--disp); font-weight:400; font-size:clamp(22px,2.4vw,30px); line-height:1; }
-  .os-top .lang{ margin-left:auto; font-family:var(--mono); font-size:10px; letter-spacing:.12em; color:var(--ac); text-transform:uppercase; white-space:nowrap; }
-  .os-item p{ font-size:14.5px; line-height:1.6; color:#3a3327; flex:1; }
-  .os-links{ display:flex; gap:18px; font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.03em; }
-  .os-links a{ color:var(--ink); }
-  .os-links a:hover{ color:var(--ac); }
-
-  /* medium footer */
-  .more-blogs{ margin-top:26px; font-family:var(--mono); font-size:12.5px; color:var(--muted); letter-spacing:.02em; }
-  .more-blogs a{ color:var(--ink); }
-  .more-blogs a:hover{ color:var(--ac); }
-
   /* animation keyframes + scroll reveal */
   @keyframes rise{ from{ transform:translateY(106%); } to{ transform:translateY(0); } }
   @keyframes fade{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
   @keyframes kb{ from{ transform:scale(1.06); } to{ transform:scale(1.16) translate(-1.5%,1%); } }
-  @keyframes ticker{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
   @keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(3px); } }
   @keyframes spin{ from{ transform:rotate(0); } to{ transform:rotate(360deg); } }
   .reveal{ opacity:0; transform:translateY(20px); transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
   .reveal.in{ opacity:1; transform:none; }
 
   @media(max-width:800px){
-    .projx{ grid-template-columns:1fr; } .projx-stage{ display:none; }
-    .projx-list:hover .prow{ opacity:1; }
-    .prow-media{ display:block; aspect-ratio:16/9; background:center/cover; image-rendering:pixelated; mix-blend-mode:multiply; margin-bottom:14px; }
-    .col{ grid-template-columns:auto 1fr; } .col .cr{ grid-column:2; text-align:left; }
-    .exp-head{ grid-template-columns:1fr; } .exp-burn{ max-width:460px; justify-self:center; }
-    .role{ grid-template-columns:1fr; } .caps{ grid-template-columns:1fr 1fr; }
-    .erow{ grid-template-columns:1fr; gap:3px; padding:16px 0; } .erow .edt{ order:-1; }
-    nav .links{ display:none; }
+    nav .links{ display:flex; gap:12px; }
+    nav .links .nav-label{ display:none; }
+    nav .logo{ font-size:16px; gap:9px; }
   }
+  @media(max-width:440px){ nav .logo{ font-size:13px; gap:8px; } nav .logo sup{ margin-left:-4px; } nav .links{ gap:8px; } }
   @media(prefers-reduced-motion:reduce){
     *{ animation:none !important; } .reveal{ opacity:1; transform:none; }
-    .mast .title .ln b{ transform:none; }
   }
 </style>
+<link rel="stylesheet" href="/assets/theme.css?v=5">
+<link rel="stylesheet" href="/assets/hero-type.css?v=6">
+<link rel="stylesheet" href="/assets/profile-board.css?v=6">
+<link rel="stylesheet" href="/assets/logo-brand.css?v=3">
+<link rel="stylesheet" href="/assets/experience.css?v=dc00312caf">
+<link rel="stylesheet" href="/assets/project-grid.css?v=5ad15473eb">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css">
+<link rel="stylesheet" href="/assets/site-motion.css?v=1">
+<link rel="stylesheet" href="/assets/footer.css?v=b6b1db8ef0">
+<link rel="stylesheet" href="/assets/collections.css?v=030b39d946">
 </head>
 <body>
 
 <nav>
-  <a class="logo" href="#top">Kaushal Choudhary</a>
-  <div class="links"><a href="#writing">Writing</a><a href="#contact">Contact</a></div>
+  <a class="logo" href="#top" aria-label="Kaushal Choudhary home"><span class="fold-mark" id="nav-brand-mark" aria-hidden="true"><img class="fold-part" src="assets/logo-options/fold.svg" width="40" height="40" alt=""><img class="fold-part" src="assets/logo-options/fold.svg" width="40" height="40" alt=""><img class="fold-part" src="assets/logo-options/fold.svg" width="40" height="40" alt=""><img class="fold-part" src="assets/logo-options/fold.svg" width="40" height="40" alt=""></span><span>Kaushal Choudhary</span><sup aria-hidden="true">™</sup></a>
+  <div class="links"><a href="#writing" aria-label="Writing"><img class="nav-seal" src="assets/icons/writing-seal.svg?v=2" width="16" height="16" alt=""><span class="nav-label">Writing</span></a><a href="#contact" aria-label="Contact"><img class="nav-seal" src="assets/icons/contact-seal.svg?v=2" width="16" height="16" alt=""><span class="nav-label">Contact</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="theme-moon" fill="currentColor" d="M20.7 14.1A8.8 8.8 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/><g class="theme-sun" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div>
 </nav>
 
 <!-- hanko-seal icon sprite (referenced via <use href="#ic-…">) -->
@@ -249,45 +117,228 @@
   <symbol id="ic-linkedin" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path transform="translate(12 12) scale(.62) translate(-12 -12)" fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zM7.119 20.452H3.555V9h3.564v11.452z"/></symbol>
   <symbol id="ic-medium" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path transform="translate(12 12) scale(.6) translate(-12 -12)" fill="currentColor" d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></symbol>
   <symbol id="ic-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3.5" stroke-width="1.6"/><path d="M8.8 15.2 15.2 8.8M10.6 8.8H15.2V13.4" stroke-width="1.7"/></g></symbol>
+<symbol id="pd-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></g></symbol>
+<symbol id="pd-terminal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></g></symbol>
+<symbol id="pd-window" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18m-14-2h.01M10 7h.01M7 13h4m-4 3h8"/></g></symbol>
+<symbol id="pd-audio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4m4-8v12m4-15v18m4-15v12m4-8v4"/></g></symbol>
+<symbol id="pd-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17M8 15l4-5 4 2 5-7"/></g></symbol>
+<symbol id="pd-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></g></symbol>
+<symbol id="cx-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18m-13 0v11m3-7h6m-6 3h4"/></g></symbol>
+<symbol id="cx-network" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></g></symbol>
+<symbol id="cx-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M10 10h4v4h-4zM9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></g></symbol>
+<symbol id="cx-edge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m13 7-4 6h5l-3 5M9 3h6"/></g></symbol>
+<symbol id="cx-pulse" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-8 4 16 3-8h5"/></g></symbol>
+<symbol id="cx-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/></g></symbol>
+<symbol id="cx-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></g></symbol>
 </svg>
 
 <!-- COVER -->
 <header class="cover" id="top">
-  <div class="mast">
-    <div><span class="kick">Forward-deployed ML engineer <b>· est. 2026</b></span></div>
-    <div class="iss">THE BUILD ISSUE<br><b>Full-stack · Edge · ML</b><br>Research → Production</div>
-  </div>
   <div class="feat">
-    <div class="featimg" style="background-image:url('assets/citypop/boulevard-sun-burn.png')"></div>
-    <div class="head">
-      <h1>Research to <em>production</em> — and everything after.</h1>
-      <div class="who">Kaushal Choudhary · Bengaluru — open to work</div>
+    <div class="hero-scenery">
+      <img class="featimg hero-day" src="assets/hero-options/04-copper-fuji-dither.webp" width="1672" height="941" alt="Dithered illustration of Mount Fuji"><img class="featimg hero-night" src="assets/hero-options/06-fuji-night-dither.webp" width="1672" height="941" alt="" aria-hidden="true" loading="eager">
+    </div>
+    <div class="hero-type-panel type-space">
+      <h1>I’m a forward-deployed<br><span class="type-halftone">ML engineer.</span><br>I optimize inference.</h1>
+      <p class="hero-type-summary">And I build desktop apps for fun.</p>
     </div>
   </div>
-  <div class="scroll"><span></span><span class="dn">Scroll ↓</span></div>
 </header>
 
-<!-- TICKER -->
-<div class="ticker" aria-hidden="true">
-  <div class="track">
-    <span>Open to work</span><span class="dot">◆</span><span>Full-stack ML Engineer</span><span class="dot">◆</span><span>Forward-deployed</span><span class="dot">◆</span><span>End-to-end ownership</span><span class="dot">◆</span><span>Edge deployment</span><span class="dot">◆</span><span>Distributed systems</span><span class="dot">◆</span>
-    <span>Open to work</span><span class="dot">◆</span><span>Full-stack ML Engineer</span><span class="dot">◆</span><span>Forward-deployed</span><span class="dot">◆</span><span>End-to-end ownership</span><span class="dot">◆</span><span>Edge deployment</span><span class="dot">◆</span><span>Distributed systems</span><span class="dot">◆</span>
-  </div>
-</div>
-
-<!-- CONTENTS + LEDE -->
-<section class="sec" id="about">
-  <div class="wrap">
-    <div class="lede reveal">
-      <div class="lede-text">
-        <span class="lede-kick">Profile — one idea, one owner</span>
-        <p class="pull">I own machine-learning products <em>end&nbsp;to&nbsp;end</em> — from the first customer conversation to the model running in <em>production</em>, and everything that keeps it <em>alive</em> after.</p>
-        <p>Full-stack: frontend, backend, distributed systems, model training, and deployment to the edge. As a forward-deployed engineer I sit with customers, turn their needs into curated software, ship it, and monitor and maintain it live. One idea, one owner — research to production.</p>
+<!-- ABOUT -->
+<section class="sec" id="about" aria-labelledby="profile-heading">
+  <div class="wrap profile">
+    <div class="profile-intro reveal">
+      <span class="profile-label">A little about me</span>
+      <h2 id="profile-heading">I build it.<br>I ship it.<br>I keep it running.</h2>
+      <p>I’m Kaushal, an ML engineer at WiredLeap. I make inference faster and build desktop apps for fun.</p>
+      <div class="profile-links"><a href="#work">My projects <span aria-hidden="true">↘</span></a><a href="#experience">My experience <span aria-hidden="true">↘</span></a></div>
+    </div>
+    <figure class="profile-board reveal" id="profile-board" tabindex="0" aria-label="Work highlights. Hover or focus to hold the current scene.">
+      <div class="board-grid" aria-hidden="true">
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="f"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="a"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="f"></span>
+        <span class="board-cell" data-ink="f"></span>
+        <span class="board-cell" data-ink="f"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="b"></span>
+        <span class="board-cell" data-ink="c"></span>
+        <span class="board-cell" data-ink="c"></span>
+        <span class="board-cell" data-ink="c"></span>
+        <span class="board-cell" data-ink="c"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="d"></span>
+        <span class="board-cell" data-ink="e"></span>
+        <span class="board-cell" data-ink="e"></span>
+        <span class="board-cell" data-ink="e"></span>
+        <span class="board-cell" data-ink="e"></span>
+        <span class="board-cell" data-ink="e"></span>
+        <span class="board-cell" data-ink="e"></span>
+        <span class="board-cell" data-ink="e"></span>
+        <span class="board-cell" data-ink="e"></span>
+        <span class="board-cell" data-ink="e"></span>
+        <span class="board-cell" data-ink="e"></span>
+        <span class="board-cell" data-ink="e"></span>
+        <span class="board-cell" data-ink="e"></span>
       </div>
-      <figure class="lede-art">
-        <div class="flapboard" id="flapboard" aria-hidden="true"></div>
-        <figcaption>Departures · now boarding</figcaption>
-      </figure>
+      <div class="board-story" aria-live="off">
+        <h3 data-board-heading>2 GB → 190 MB.</h3>
+        <p data-board-detail>Optimized production inference. Still running at 70 FPS.</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="postal-heading reveal"><span class="postal-number">01</span><h2>Projects</h2></div>
+    <div class="projx reveal">
+      <div class="projx-list project-bento" aria-label="Projects">
+        <article class="prow project-card" tabindex="0" aria-labelledby="project-1" data-stamp="starfield" data-img="assets/projects/osmogrep-heron.webp">
+          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="assets/projects/osmogrep-heron.webp" width="1000" height="1250" alt="Moonlit heron, vermilion observatory and gold constellations on bottle-green ink" loading="lazy" decoding="async"><div class="stamp-issue" aria-hidden="true"><span>01</span><span>26</span></div><div class="stamp-heading"><span class="stamp-label">A coding partner. In your terminal.</span><strong>OsmoGrep</strong></div></div></div>
+          <button class="stamp-open" type="button" aria-label="Open OsmoGrep details">Details ↗</button>
+          <div class="project-info">
+          <div class="prow-head"><span class="project-detail project-mark"><img src="assets/projects/osmogrep-mark.svg" width="28" height="26" alt="" loading="lazy"></span><h3 id="project-1">OsmoGrep</h3></div>
+          <p>I built a Rust agent that reads, edits, and tests code in your terminal.</p><div class="prow-links"><a class="iconlink" href="https://osmogrep.com" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-external"/></svg><span>Visit website</span></a>
+            <a class="iconlink" href="https://github.com/kaushal07wick/OsmoGrep" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
+          </div>
+          <div class="project-detail project-terminal">
+            <span class="terminal-prompt" aria-hidden="true">$</span><code data-install-command>npm install -g osmogrep</code>
+            <button type="button" data-copy-install aria-label="Copy OsmoGrep install command"><svg class="detail-icon" aria-hidden="true"><use href="#pd-copy"/></svg><span data-copy-label>Copy</span></button>
+            <span class="visually-hidden" data-copy-status role="status" aria-live="polite"></span>
+          </div>
+          </div>
+        <template class="project-demo-template"><section class="project-demo" aria-label="OsmoGrep demo"><figure><video controls playsinline preload="none" width="1920" height="1094" poster="assets/projects/osmogrep-cli-poster.jpg" aria-label="OsmoGrep terminal walkthrough"><source src="assets/projects/osmogrep-cli.mp4" type="video/mp4"><a href="assets/projects/osmogrep-cli.mp4">Open the terminal recording</a></video></figure></section></template>
+        <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-rust"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/rust.svg#mark"/></svg><span>Rust</span></li><li class="tech-badge tech-nextjs"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/nextjs.svg#mark"/></svg><span>Next.js</span></li><li class="tech-badge tech-e2b"><img src="assets/tech/e2b.png" alt="" width="31" height="14" loading="lazy"><span class="visually-hidden">E2B</span></li></ul></template>
+        </article>
+        <article class="prow project-card" tabindex="0" aria-labelledby="project-2" data-stamp="edition" data-img="/assets/stamps/roman/coral.webp">
+          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="/assets/stamps/roman/coral.webp" width="1400" height="788" alt="Dithered Roman equestrian statue on coral sky" loading="lazy" decoding="async"><div class="stamp-heading"><span class="stamp-label">A workspace of my own.</span><strong>Antimatter</strong></div></div></div>
+          <button class="stamp-open" type="button" aria-label="Open Antimatter details">Details ↗</button>
+          <div class="project-info">
+          <div class="prow-head"><span class="project-detail project-mark"><img src="assets/projects/antimatter-icon.png" width="40" height="40" alt="" loading="lazy"></span><h3 id="project-2">Antimatter</h3></div>
+          <p>I’m building a native Mac workspace for terminals, code, browsing, and team chat.</p><div class="prow-links"><a class="iconlink" href="mailto:kaushalc64@gmail.com?subject=Antimatter"><svg class="detail-icon" aria-hidden="true"><use href="#pd-arrow"/></svg><span>Ask me about it</span></a></div>
+
+                  </div>
+        <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-swift"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/swift.svg#mark"/></svg><span>Swift</span></li><li class="tech-badge tech-apple"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/apple.svg#mark"/></svg><span>AppKit</span></li><li class="tech-badge tech-ghostty"><svg class="detail-icon" aria-hidden="true"><use href="#pd-terminal"/></svg><span>Ghostty</span></li></ul></template>
+        </article>
+        <article class="prow project-card" tabindex="0" aria-labelledby="project-3" data-stamp="noir" data-img="/assets/stamps/roman/midnight.webp">
+          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="/assets/stamps/roman/midnight.webp" width="1400" height="788" alt="Roman columns under a blue starry night sky" loading="lazy" decoding="async"><div class="stamp-heading"><span class="stamp-label">Small notch. Big picture.</span><strong>Vibe Notch</strong></div></div></div>
+          <button class="stamp-open" type="button" aria-label="Open Vibe Notch details">Details ↗</button>
+          <div class="project-info">
+          <div class="prow-head"><span class="project-detail project-mark"><img src="assets/projects/vibe-notch-icon.png" width="40" height="40" alt="" loading="lazy"></span><h3 id="project-3">Vibe Notch</h3></div>
+          <p>I put coding-agent sessions, diffs, and approvals in your Mac’s notch.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/Vibe-Notch" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
+          </div>
+
+                  </div>
+        <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-swift"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/swift.svg#mark"/></svg><span>Swift</span></li><li class="tech-badge tech-swift"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/swift.svg#mark"/></svg><span>SwiftUI</span></li><li class="tech-badge tech-apple"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/apple.svg#mark"/></svg><span>macOS</span></li></ul></template>
+        </article>
+        <article class="prow project-card" tabindex="0" aria-labelledby="project-4" data-stamp="eagle" data-stamp-label="Give every video a voice." data-stamp-side="PYTHON" data-img="assets/projects/captions-lantern.webp" data-alt="An amber paper lantern and swallows beneath autumn maple leaves">
+          <div class="prow-media" data-stamp="eagle"><div class="stamp-face"><div class="stamp-heading"><span class="stamp-label">Give every video a voice.</span><strong>Captions</strong></div><div class="projx-camera"><img src="assets/projects/captions-lantern.webp" width="1000" height="1250" alt="An amber paper lantern and swallows beneath autumn maple leaves" loading="lazy" decoding="async"></div></div></div>
+          <button class="stamp-open" type="button" aria-label="Open Captions details">Details ↗</button>
+          <div class="project-info">
+          <div class="prow-head"><span class="project-detail project-mark"><svg class="detail-icon" aria-hidden="true"><use href="#pd-window"/></svg></span><h3 id="project-4">Captions</h3></div>
+          <p>I turn raw videos into clear, readable captions.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/Captions" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
+          </div>
+
+                  </div>
+        <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-python"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/python.svg#mark"/></svg><span>Python</span></li><li class="tech-badge tech-fastapi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/fastapi.svg#mark"/></svg><span>FastAPI</span></li><li class="tech-badge tech-whisper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/whisper.svg#mark"/></svg><span>Whisper</span></li><li class="tech-badge tech-ffmpeg"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/ffmpeg.svg#mark"/></svg><span>FFmpeg</span></li></ul></template>
+        </article>
+        <article class="prow project-card" tabindex="0" aria-labelledby="project-5" data-stamp="river" data-stamp-label="Speech, without the wait." data-stamp-side="TYPESCRIPT" data-img="assets/projects/streamssn-stamp.webp" data-alt="Illustrated cover: a flowing river beneath a mountain and red maple leaves">
+          <div class="prow-media" data-stamp="river"><div class="stamp-face"><div class="stamp-heading"><span class="stamp-label">Speech, without the wait.</span><strong>StreamSSN</strong></div><div class="projx-camera"><img src="assets/projects/streamssn-stamp.webp" width="900" height="1125" alt="Illustrated cover: a flowing river beneath a mountain and red maple leaves" loading="lazy" decoding="async"></div></div></div>
+          <button class="stamp-open" type="button" aria-label="Open StreamSSN details">Details ↗</button>
+          <div class="project-info">
+          <div class="prow-head"><span class="project-detail project-mark"><svg class="detail-icon" aria-hidden="true"><use href="#pd-audio"/></svg></span><h3 id="project-5">StreamSSN</h3></div>
+          <p>I built live Whisper transcription, tuned for speed and accuracy.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/StreamSSN" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
+          </div>
+
+                  </div>
+        <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-python"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/python.svg#mark"/></svg><span>Python</span></li><li class="tech-badge tech-nextjs"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/nextjs.svg#mark"/></svg><span>Next.js</span></li><li class="tech-badge tech-fastapi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/fastapi.svg#mark"/></svg><span>FastAPI</span></li><li class="tech-badge tech-whisper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/whisper.svg#mark"/></svg><span>Faster-Whisper</span></li></ul></template>
+        </article>
+        <article class="prow project-card" tabindex="0" aria-labelledby="project-6" data-stamp="tiger" data-stamp-label="Know where the tokens go." data-stamp-side="PYTHON" data-img="assets/projects/litellm-stamp.webp" data-alt="Illustrated cover: an amber tiger among peonies and midnight clouds">
+          <div class="prow-media" data-stamp="tiger"><div class="stamp-face"><div class="stamp-heading"><span class="stamp-label">Know where the tokens go.</span><strong>LiteLLM Aggregator</strong></div><div class="projx-camera"><img src="assets/projects/litellm-stamp.webp" width="900" height="1125" alt="Illustrated cover: an amber tiger among peonies and midnight clouds" loading="lazy" decoding="async"></div></div></div>
+          <button class="stamp-open" type="button" aria-label="Open LiteLLM Aggregator details">Details ↗</button>
+          <div class="project-info">
+          <div class="prow-head"><span class="project-detail project-mark"><svg class="detail-icon" aria-hidden="true"><use href="#pd-chart"/></svg></span><h3 id="project-6">LiteLLM Aggregator</h3></div>
+          <p>I track LLM API costs with async telemetry and live metrics.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/litellm-aggregator" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
+          </div>
+
+                  </div>
+        <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-python"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/python.svg#mark"/></svg><span>Python</span></li><li class="tech-badge tech-postgresql"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/postgresql.svg#mark"/></svg><span>PostgreSQL</span></li><li class="tech-badge tech-prometheus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/prometheus.svg#mark"/></svg><span>Prometheus</span></li></ul></template>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -295,252 +346,135 @@
 <!-- EXPERIENCE -->
 <section class="sec" id="experience">
   <div class="wrap">
-    <div class="shead reveal"><span class="no">01</span><h2>Experience</h2><span class="rt">Forward-deployed, end to end</span></div>
-
-    <div class="exp-head">
-      <div class="exp-intro reveal">
-        <p>I embed with customers, learn the real problem, and own the software end to end — research, build, ship to production (often on the edge), then monitor and maintain it live. Sales and customer needs on one side; distributed systems, model training, and deployment on the other.</p>
-      </div>
-      <img class="exp-burn reveal" src="assets/citypop/seaside-burn.png" alt="" aria-hidden="true" />
+    <div class="postal-heading reveal"><span class="postal-number">02</span><h2>Experience</h2></div>
+    <div class="experience-intro reveal">
+      <div><h3>From the first conversation<br>to the system running live.</h3><p>I work with customers, build around the real problem, and stay with the software after launch. My work spans model training, distributed systems, edge deployment, and the frontend and backend that tie it together.</p></div>
+      <figure class="experience-art" aria-hidden="true"><div class="experience-art-window postage-edge"><img src="assets/stamps/roman/bridge.webp" width="1400" height="788" alt="" loading="lazy" decoding="async"></div></figure>
     </div>
-
-    <div class="exp-list">
-      <article class="role reveal">
-        <div class="role-l">
-          <span class="now">Currently</span>
-          <div class="role-co"><a href="https://www.wiredleap.ai" data-preview target="_blank" rel="noopener">WiredLeap</a></div>
-          <div class="role-meta">Jan 2026 — present<br>Bengaluru · On-site</div>
-        </div>
-        <div class="role-r">
-          <h3>Forward Deployed ML Engineer</h3>
-          <ul>
-            <li>Computer vision &amp; VLMs for security, safety and surveillance — scalable ML pipelines wired into the live system for higher throughput.</li>
-            <li>Re-architected production inference in Python &amp; Rust — cut memory <b>2&nbsp;GB → 190&nbsp;MB</b> while holding <b>70&nbsp;FPS</b> at ~150&nbsp;ms latency.</li>
-            <li>Built a distributed inference runtime orchestrating <b>24+ concurrent streams</b> across <b>6 edge nodes</b> at &lt;90&nbsp;ms latency.</li>
-            <li>Own the runtime, deployment &amp; monitoring architecture for distributed AI in production — reliability and low latency first.</li>
-          </ul>
-        </div>
+    <div class="work-history">
+      <article class="work-role reveal" data-company="wiredleap" aria-labelledby="work-role-1">
+        <div class="work-company"><a class="company-stamp postage-edge" href="https://www.wiredleap.ai" data-preview data-preview-title="WiredLeap" target="_blank" rel="noopener"><span class="company-stamp-top"><span class="work-index">01</span><span class="work-current">Current</span></span><span class="company-emblem"><span>WL</span></span><strong>WiredLeap</strong><span class="company-stamp-bottom"><span>2026</span><span aria-hidden="true">↗</span></span></a><p class="work-dates">Jan 2026 — present</p><p class="work-location">Bengaluru · On-site</p></div>
+        <div class="work-details"><h3 id="work-role-1">Forward-deployed ML Engineer</h3><p class="work-summary">I work with customers to bring computer vision and VLMs into live security, safety, and surveillance systems.</p><ul><li>Rebuilt production inference in Python and Rust: <strong>2 GB → 190 MB</strong> of memory, while holding <strong>70 FPS</strong> at ~150 ms latency.</li><li>Built a distributed runtime for <strong>24+ concurrent streams</strong> across <strong>6 edge nodes</strong>, with latency below <strong>90 ms</strong>.</li><li>Own the path from requirements and model pipelines to edge deployment, monitoring, and ongoing maintenance.</li></ul></div>
       </article>
-
-      <article class="role reveal">
-        <div class="role-l">
-          <div class="role-co"><a href="https://smallest.ai" data-preview target="_blank" rel="noopener">smallest.ai</a></div>
-          <div class="role-meta">2025 · 6-month contract<br>Remote</div>
-        </div>
-        <div class="role-r">
-          <h3>Technical Writer</h3>
-          <ul>
-            <li>Wrote developer-facing content for <b>Waves</b>, their low-latency (~100&nbsp;ms) text-to-speech API — technical blogs, API tutorials, how-to guides and product-update notes.</li>
-            <li>Turned voice-AI features — TTS, speech-to-text, voice cloning and real-time voice agents across 30+ languages — into clear docs and walkthroughs for developers integrating the platform.</li>
-            <li>Built <b>waves-voicebot</b> as a hands-on demo of the Waves API (text &amp; PDF → speech), doubling as tutorial material.</li>
-          </ul>
-        </div>
+      <article class="work-role reveal" data-company="smallest" aria-labelledby="work-role-2">
+        <div class="work-company"><a class="company-stamp postage-edge" href="https://smallest.ai" data-preview data-preview-title="smallest.ai" target="_blank" rel="noopener"><span class="company-stamp-top"><span class="work-index">02</span></span><span class="company-emblem"><img src="assets/companies/smallest.webp" width="48" height="48" alt="" loading="lazy" decoding="async"></span><strong>smallest.ai</strong><span class="company-stamp-bottom"><span>2025</span><span aria-hidden="true">↗</span></span></a><p class="work-dates">2025 · 6-month contract</p><p class="work-location">Remote</p></div>
+        <div class="work-details"><h3 id="work-role-2">Technical Writer</h3><p class="work-summary">I made voice-AI features easier for developers to understand, integrate, and ship.</p><ul><li>Wrote technical blogs, API tutorials, how-to guides, and release notes for <strong>Waves</strong>, their text-to-speech API with ~<strong>100 ms</strong> latency.</li><li>Documented TTS, speech-to-text, voice cloning, and real-time agents across <strong>30+ languages</strong>.</li><li>Built <strong>waves-voicebot</strong>, a working text-and-PDF-to-speech demo that also served as tutorial material.</li></ul></div>
       </article>
-
-      <article class="role reveal">
-        <div class="role-l">
-          <div class="role-co">Quartermaster Labs</div>
-          <div class="role-meta">Jul 2025 — Dec 2025<br>Remote</div>
-        </div>
-        <div class="role-r">
-          <h3>Data Analyst</h3>
-          <ul>
-            <li>Built a real-time pipeline on Hyperliquid DEX data in Rust &amp; SQL — <b>5M+ on-chain events/day</b> for intraday volume and liquidity analysis.</li>
-            <li>Flagged statistically significant shifts across CPI, PPI &amp; PIR datasets with clear baselines and deltas.</li>
-            <li>Operated data nodes and Rust-based watchers — cut ingestion drops <b>30%+</b> under peak network load.</li>
-          </ul>
-        </div>
+      <article class="work-role reveal" data-company="quartermaster" aria-labelledby="work-role-3">
+        <div class="work-company"><div class="company-stamp postage-edge"><span class="company-stamp-top"><span class="work-index">03</span></span><span class="company-emblem"><span>QL</span></span><strong>Quartermaster Labs</strong><span class="company-stamp-bottom"><span>2025</span><span aria-hidden="true">✳</span></span></div><p class="work-dates">Jul 2025 — Dec 2025</p><p class="work-location">Remote</p></div>
+        <div class="work-details"><h3 id="work-role-3">Data Analyst</h3><p class="work-summary">I worked on market-data pipelines and the analysis that depended on them.</p><ul><li>Built a real-time <strong>Rust + SQL</strong> pipeline for Hyperliquid DEX data, processing <strong>5M+ on-chain events a day</strong> for intraday volume and liquidity analysis.</li><li>Identified statistically significant shifts in <strong>CPI, PPI, and PIR</strong> datasets using explicit baselines and deltas.</li><li>Operated data nodes and Rust watchers; reduced ingestion drops by <strong>30%+</strong> under peak load.</li></ul></div>
       </article>
-
-      <article class="role reveal">
-        <div class="role-l">
-          <div class="role-co"><a href="https://lancedb.com" data-preview target="_blank" rel="noopener">LanceDB</a> <span class="yc">YC W22</span></div>
-          <div class="role-meta">Oct 2024 — Jul 2025<br>SF Bay Area · Hybrid</div>
-        </div>
-        <div class="role-r">
-          <h3>ML Consultant</h3>
-          <ul>
-            <li>Instrumented product analytics across SDKs in Python &amp; SQL — latency percentiles, error rates and active usage for <b>1K+ developers</b>.</li>
-            <li>Audited analytics tables and reports, fixing broken joins and metric drift that reached executive dashboards.</li>
-            <li>Built internal Tableau dashboards tracking adoption funnels and performance regressions on a weekly cadence.</li>
-          </ul>
-        </div>
+      <article class="work-role reveal" data-company="lancedb" aria-labelledby="work-role-4">
+        <div class="work-company"><a class="company-stamp postage-edge" href="https://lancedb.com" data-preview data-preview-title="LanceDB" target="_blank" rel="noopener"><span class="company-stamp-top"><span class="work-index">04</span></span><span class="company-emblem"><img src="assets/companies/lancedb.webp" width="48" height="48" alt="" loading="lazy" decoding="async"></span><strong>LanceDB</strong><span class="company-stamp-bottom"><span>2024–25</span><span aria-hidden="true">↗</span></span></a><p class="work-dates">Oct 2024 — Jul 2025</p><p class="work-location">SF Bay Area · Hybrid</p></div>
+        <div class="work-details"><h3 id="work-role-4">ML Consultant</h3><p class="work-summary">I helped make product analytics reliable enough to guide engineering and business decisions.</p><ul><li>Instrumented Python and SQL analytics across SDKs, tracking latency percentiles, errors, and active usage for <strong>1K+ developers</strong>.</li><li>Audited tables and reports, fixing broken joins and metric drift that affected executive dashboards.</li><li>Built <strong>Tableau</strong> dashboards for weekly adoption funnels and performance regressions.</li></ul><span class="work-yc">YC W22</span></div>
       </article>
-
-      <article class="role reveal">
-        <div class="role-l">
-          <div class="role-co"><a href="https://www.fisclouds.com" data-preview target="_blank" rel="noopener">FISClouds</a></div>
-          <div class="role-meta">May 2023 — Oct 2024<br>Hyderabad · On-site</div>
-        </div>
-        <div class="role-r">
-          <h3>ML Engineer</h3>
-          <ul>
-            <li>Processed <b>10M+</b> user-interaction logs in Python &amp; Pandas to build a recommendation system.</li>
-            <li>Owned data prep and analysis — missing-value handling, outlier detection and hypothesis testing before training.</li>
-            <li>Migrated pipelines to Google Vertex AI with monitoring that surfaced model drift in days, not weeks.</li>
-          </ul>
-        </div>
+      <article class="work-role reveal" data-company="fisclouds" aria-labelledby="work-role-5">
+        <div class="work-company"><a class="company-stamp postage-edge" href="https://www.fisclouds.com" data-preview data-preview-title="FISClouds" target="_blank" rel="noopener"><span class="company-stamp-top"><span class="work-index">05</span></span><span class="company-emblem"><span>FC</span></span><strong>FISClouds</strong><span class="company-stamp-bottom"><span>2023–24</span><span aria-hidden="true">↗</span></span></a><p class="work-dates">May 2023 — Oct 2024</p><p class="work-location">Hyderabad · On-site</p></div>
+        <div class="work-details"><h3 id="work-role-5">ML Engineer</h3><p class="work-summary">I built recommendation workflows, from data preparation through training and production monitoring.</p><ul><li>Processed <strong>10M+ user-interaction logs</strong> in Python and Pandas to build a recommendation system.</li><li>Owned missing-value handling, outlier detection, hypothesis testing, and data preparation before training.</li><li>Migrated pipelines to <strong>Google Vertex AI</strong> with monitoring that surfaced model drift in <strong>days rather than weeks</strong>.</li></ul></div>
       </article>
     </div>
-
-    <div class="earlier reveal">
-      <div class="elab">Earlier — research &amp; robotics</div>
-      <div class="erow"><span class="eco"><a href="https://www.iiit.ac.in" data-preview target="_blank" rel="noopener">IIIT Hyderabad</a></span><span class="ero">Robotics Research Intern — safe-landing ML/CV for autonomous UAVs</span><span class="edt">Dec 2022 — May 2023</span></div>
-      <div class="erow"><span class="eco"><a href="https://grenerobotics.com" data-preview target="_blank" rel="noopener">Grene Robotics</a></span><span class="ero">Robotics Software Engineer — autonomous interceptor drone; path planning &amp; trajectory optimization</span><span class="edt">Oct 2022 — Mar 2023</span></div>
-      <div class="erow"><span class="eco"><a href="https://uohyd.ac.in" data-preview target="_blank" rel="noopener">University of Hyderabad</a></span><span class="ero">Summer Research Fellow (IASc-INSA-NASI) — scene-text recognition for self-driving navigation</span><span class="edt">Jun 2022 — Aug 2022</span></div>
-      <div class="erow"><span class="eco"><a href="https://www.technocolabs.com" data-preview target="_blank" rel="noopener">Technocolabs</a></span><span class="ero">Data Analyst Intern — LightGBM on 1M+ flight records; led a team of six</span><span class="edt">May 2022 — Jun 2022</span></div>
-    </div>
-
-    <div class="caps reveal">
-      <div class="cap"><span class="ck">Full-stack</span><span class="cd">frontend · backend</span></div>
-      <div class="cap"><span class="ck">Distributed systems</span><span class="cd">scale &amp; reliability</span></div>
-      <div class="cap"><span class="ck">ML engineering</span><span class="cd">training → serving</span></div>
-      <div class="cap"><span class="ck">Edge deployment</span><span class="cd">on-device inference</span></div>
-      <div class="cap"><span class="ck">Monitoring</span><span class="cd">live maintenance</span></div>
-      <div class="cap"><span class="ck">Security</span><span class="cd">vulnerability testing</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="sec" id="work">
-  <div class="wrap">
-    <div class="shead reveal"><span class="no">02</span><h2>Projects</h2><span class="rt">Built end to end</span></div>
-
-    <div class="projx reveal">
-      <div class="projx-list">
-        <article class="prow" data-img="assets/citypop/endless-blocks-burn.png">
-          <div class="prow-media" style="background-image:url('assets/citypop/endless-blocks-burn.png')"></div>
-          <div class="prow-head"><h3>OsmoGrep</h3><span class="ptag">Rust</span></div>
-          <p>An execution engine for autonomous debugging and test generation — plans, runs, and verifies fixes end to end.</p>
-          <div class="prow-links">
-            <a class="iconlink" href="https://osmogrep.com" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-external"/></svg><span>osmogrep.com</span></a>
-            <a class="iconlink" href="https://github.com/kaushal07wick/OsmoGrep" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>GitHub</span></a>
-          </div>
-        </article>
-        <article class="prow" data-img="assets/citypop/pyramid-cloud-burn.png">
-          <div class="prow-media" style="background-image:url('assets/citypop/pyramid-cloud-burn.png')"></div>
-          <div class="prow-head"><h3>Captions</h3><span class="ptag">Python</span></div>
-          <p>Generates captions for YouTube shorts and raw video — upload, auto-transcribe, and burn in styled subtitles. Deployed and live.</p>
-          <div class="prow-links">
-            <a class="iconlink" href="https://github.com/kaushal07wick/Captions" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>GitHub</span></a>
-          </div>
-        </article>
-        <article class="prow" data-img="assets/citypop/beach-towers-burn.png">
-          <div class="prow-media" style="background-image:url('assets/citypop/beach-towers-burn.png')"></div>
-          <div class="prow-head"><h3>StreamSSN</h3><span class="ptag">TypeScript</span></div>
-          <p>Real-time Whisper speech recognition tuned for streaming — adaptive chunking trades latency against accuracy on the fly.</p>
-          <div class="prow-links">
-            <a class="iconlink" href="https://github.com/kaushal07wick/StreamSSN" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>GitHub</span></a>
-          </div>
-        </article>
-        <article class="prow" data-img="assets/citypop/moon-coast-burn.png">
-          <div class="prow-media" style="background-image:url('assets/citypop/moon-coast-burn.png')"></div>
-          <div class="prow-head"><h3>LiteLLM Aggregator</h3><span class="ptag">Python</span></div>
-          <p>Async-first telemetry that computes and monitors LLM API spend across millions of requests, backed by PostgreSQL and Prometheus.</p>
-          <div class="prow-links">
-            <a class="iconlink" href="https://github.com/kaushal07wick/litellm-aggregator" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>GitHub</span></a>
-          </div>
-        </article>
-      </div>
-      <div class="projx-stage" aria-hidden="true">
-        <div class="projx-img" id="projxImg" style="background-image:url('assets/citypop/endless-blocks-burn.png')"></div>
-      </div>
-    </div>
+    <div class="work-earlier"><h3>Earlier, in research &amp; robotics</h3><div class="research-grid">
+      <article class="research-stamp postage-edge reveal"><span class="research-number" aria-hidden="true">06</span><div><a href="https://www.iiit.ac.in" data-preview data-preview-title="IIIT Hyderabad" target="_blank" rel="noopener">IIIT Hyderabad<span aria-hidden="true"> ↗</span></a><p class="research-dates">Dec 2022 — May 2023</p><h4>Robotics Research Intern</h4><p>Safe-landing ML and computer vision for autonomous UAVs.</p></div></article>
+      <article class="research-stamp postage-edge reveal"><span class="research-number" aria-hidden="true">07</span><div><a href="https://grenerobotics.com" data-preview data-preview-title="Grene Robotics" target="_blank" rel="noopener">Grene Robotics<span aria-hidden="true"> ↗</span></a><p class="research-dates">Oct 2022 — Mar 2023</p><h4>Robotics Software Engineer</h4><p>Path planning and trajectory optimization for an autonomous interceptor drone.</p></div></article>
+      <article class="research-stamp postage-edge reveal"><span class="research-number" aria-hidden="true">08</span><div><a href="https://uohyd.ac.in" data-preview data-preview-title="University of Hyderabad" target="_blank" rel="noopener">University of Hyderabad<span aria-hidden="true"> ↗</span></a><p class="research-dates">Jun 2022 — Aug 2022</p><h4>Summer Research Fellow · IASc–INSA–NASI</h4><p>Scene-text recognition for self-driving navigation.</p></div></article>
+      <article class="research-stamp postage-edge reveal"><span class="research-number" aria-hidden="true">09</span><div><a href="https://www.technocolabs.com" data-preview data-preview-title="Technocolabs" target="_blank" rel="noopener">Technocolabs<span aria-hidden="true"> ↗</span></a><p class="research-dates">May 2022 — Jun 2022</p><h4>Data Analyst Intern</h4><p>Trained LightGBM on 1M+ flight records and led a team of six.</p></div></article>
+    </div></div>
+    <ul class="work-skills reveal" aria-label="Capabilities"><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-stack"/></svg><div><strong>Full-stack</strong><span>Frontend / backend</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-network"/></svg><div><strong>Distributed systems</strong><span>Scale / reliability</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-chip"/></svg><div><strong>ML engineering</strong><span>Training / serving</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-edge"/></svg><div><strong>Edge deployment</strong><span>On-device inference</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-pulse"/></svg><div><strong>Monitoring</strong><span>Live maintenance</span></div></li><li><svg class="collection-icon" aria-hidden="true"><use href="#cx-shield"/></svg><div><strong>Security</strong><span>Vulnerability testing</span></div></li></ul>
   </div>
 </section>
 
 <!-- OPEN SOURCE -->
 <section class="sec" id="opensource">
   <div class="wrap">
-    <div class="shead reveal"><span class="no">03</span><h2>Open Source</h2><span class="rt">Original repos</span></div>
-    <div class="os reveal">
-      <div class="os-item">
-        <div class="os-top"><h3>nanocodex</h3><span class="lang">Python</span></div>
-        <p>A single-file, zero-dependency Codex-CLI alternative — a full agentic loop over read/write/glob/grep/bash tools with conversation history, in ~266 lines.</p>
-        <div class="os-links"><a class="iconlink" href="https://github.com/kaushal07wick/nanocodex" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>GitHub</span></a></div>
-      </div>
-      <div class="os-item">
-        <div class="os-top"><h3>FinSight</h3><span class="lang">Python</span></div>
-        <p>Airflow-orchestrated pipeline that scrapes JPMorgan earnings-call transcripts, runs FinBERT sentiment, indexes them into Qdrant for vector search, and visualizes it in Streamlit.</p>
-        <div class="os-links"><a class="iconlink" href="https://finsight-data.streamlit.app/" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-external"/></svg><span>live</span></a><a class="iconlink" href="https://github.com/kaushal07wick/FinSight" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>GitHub</span></a></div>
-      </div>
-      <div class="os-item">
-        <div class="os-top"><h3>tabmate</h3><span class="lang">JavaScript</span></div>
-        <p>A Chrome extension to save, organize, and export open tabs into named folders — with a job-application workflow that pulls posting metadata and exports Markdown checklists.</p>
-        <div class="os-links"><a class="iconlink" href="https://github.com/kaushal07wick/tabmate" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>GitHub</span></a></div>
-      </div>
-      <div class="os-item">
-        <div class="os-top"><h3>FamAgent</h3><span class="lang">Python</span></div>
-        <p>A LangChain research assistant running local Ollama models with FAISS — multi-tool web/Wikipedia/arXiv retrieval and auto-RAG, returning structured Pydantic JSON via a Streamlit UI.</p>
-        <div class="os-links"><a class="iconlink" href="https://github.com/kaushal07wick/FamAgent" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>GitHub</span></a></div>
-      </div>
-      <div class="os-item">
-        <div class="os-top"><h3>waves-voicebot</h3><span class="lang">Python</span></div>
-        <p>Turns typed text or uploaded PDFs into AI speech via the Waves API — LangChain-backed document retrieval with selectable voice profiles, in a Streamlit app.</p>
-        <div class="os-links"><a class="iconlink" href="https://github.com/kaushal07wick/waves-voicebot" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>GitHub</span></a></div>
-      </div>
-      <div class="os-item">
-        <div class="os-top"><h3>More on GitHub</h3><span class="lang">↗</span></div>
-        <p>Context (Rust CLI for agent system-context), mem0-analytics, and the rest of the catalogue live on the profile.</p>
-        <div class="os-links"><a class="iconlink" href="https://github.com/kaushal07wick" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>@kaushal07wick</span></a></div>
-      </div>
+    <div class="postal-heading reveal"><span class="postal-number">03</span><h2>Open Source</h2></div>
+    <div class="repository-grid">
+      <article class="repository-card reveal" data-color="blue">
+        <a class="repository-main" href="https://github.com/kaushal07wick/nanocodex" target="_blank" rel="noopener" aria-label="View nanocodex on GitHub" data-preview-title="nanocodex" data-preview-image="/assets/repo-previews/nanocodex.svg">
+          <span class="repository-mark"><svg class="collection-icon" aria-hidden="true"><use href="#pd-terminal"/></svg></span><div class="repository-copy"><h3>nanocodex</h3><p>I built a coding agent in one Python file, with read, write, glob, grep, and shell tools — plus conversation history.</p></div><span class="repository-arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="repository-meta"><span class="repository-language"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/tech/python.svg#mark"/></svg>Python</span><span>Zero dependencies · ~266 lines</span></div>
+      </article>
+      <article class="repository-card reveal" data-color="amber">
+        <a class="repository-main" href="https://github.com/kaushal07wick/FinSight" target="_blank" rel="noopener" aria-label="View FinSight on GitHub" data-preview-title="FinSight" data-preview-image="/assets/repo-previews/finsight.svg">
+          <span class="repository-mark"><svg class="collection-icon" aria-hidden="true"><use href="#pd-chart"/></svg></span><div class="repository-copy"><h3>FinSight</h3><p>I turned JPMorgan earnings calls into searchable research: FinBERT sentiment, Qdrant vector search, and a Streamlit dashboard.</p></div><span class="repository-arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="repository-meta"><span class="repository-language"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/tech/python.svg#mark"/></svg>Python</span><span>Airflow · FinBERT · Qdrant</span><a href="https://finsight-data.streamlit.app/" target="_blank" rel="noopener" data-preview-title="FinSight demo" data-preview-image="/assets/repo-previews/finsight.svg">Live demo ↗</a></div>
+      </article>
+      <article class="repository-card reveal" data-color="green">
+        <a class="repository-main" href="https://github.com/kaushal07wick/FamAgent" target="_blank" rel="noopener" aria-label="View FamAgent on GitHub" data-preview-title="FamAgent" data-preview-image="/assets/repo-previews/famagent.svg">
+          <span class="repository-mark"><svg class="collection-icon" aria-hidden="true"><use href="#cx-search"/></svg></span><div class="repository-copy"><h3>FamAgent</h3><p>Local-model research with web, Wikipedia, and arXiv retrieval, automatic RAG, and structured Pydantic JSON answers through Streamlit.</p></div><span class="repository-arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="repository-meta"><span class="repository-language"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/tech/python.svg#mark"/></svg>Python</span><span>LangChain · Ollama · FAISS</span></div>
+      </article>
+      <article class="repository-card reveal" data-color="violet">
+        <a class="repository-main" href="https://github.com/kaushal07wick/waves-voicebot" target="_blank" rel="noopener" aria-label="View waves-voicebot on GitHub" data-preview-title="waves-voicebot" data-preview-image="/assets/repo-previews/waves-voicebot.svg">
+          <span class="repository-mark"><svg class="collection-icon" aria-hidden="true"><use href="#pd-audio"/></svg></span><div class="repository-copy"><h3>waves-voicebot</h3><p>I turned text and PDFs into speech, with document retrieval, selectable voices, and a Streamlit interface.</p></div><span class="repository-arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="repository-meta"><span class="repository-language"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/tech/python.svg#mark"/></svg>Python</span><span>Waves API · LangChain · Streamlit</span></div>
+      </article>
     </div>
+    <div class="repository-more reveal"><p>Context, mem0-analytics, and more on my profile.</p><a class="iconlink" href="https://github.com/kaushal07wick" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-github"/></svg>More on GitHub <span aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 
 <!-- WRITING -->
 <section class="sec" id="writing">
   <div class="wrap">
-    <div class="shead reveal"><span class="no">04</span><h2>Writing</h2></div>
+    <div class="postal-heading reveal"><span class="postal-number">04</span><h2>Writing</h2></div>
+    <div class="writing-list">
     <!-- POSTS:START (auto-generated by tools/regen-blog-pages.sh — edit posts/ + index.json, not here) -->
     <a class="col reveal" href="/blog/cctv-face-recognition/">
       <span class="cn">01</span>
-      <div class="cmid"><h4>AI Demos Are Easy. Real CCTV Feeds Are Not.</h4><p>Deploying face recognition across 6,500 cameras at one of India's largest universities.</p></div>
-      <span class="cr">2026<br>read ↗</span>
+      <div class="cmid"><h3>AI Demos Are Easy. Real CCTV Feeds Are Not.</h3><p>Deploying face recognition across 6,500 cameras at one of India's largest universities.</p></div>
+      <span class="cr"><span class="writing-year">2026</span><span class="writing-arrow" aria-hidden="true">↗</span></span>
     </a>
     <a class="col reveal" href="/blog/osmogrep/">
       <span class="cn">02</span>
-      <div class="cmid"><h4>OsmoGrep</h4><p>Building a TUI-based, self-healing terminal agent.</p></div>
-      <span class="cr">2026<br>read ↗</span>
+      <div class="cmid"><h3>OsmoGrep</h3><p>Building a TUI-based, self-healing terminal agent.</p></div>
+      <span class="cr"><span class="writing-year">2026</span><span class="writing-arrow" aria-hidden="true">↗</span></span>
     </a>
     <a class="col reveal" href="/blog/image-scraping/">
       <span class="cn">03</span>
-      <div class="cmid"><h4>Image Scraping</h4><p>AI-driven image scraping with Firecrawl.</p></div>
-      <span class="cr">2026<br>read ↗</span>
+      <div class="cmid"><h3>Image Scraping</h3><p>AI-driven image scraping with Firecrawl.</p></div>
+      <span class="cr"><span class="writing-year">2026</span><span class="writing-arrow" aria-hidden="true">↗</span></span>
     </a>
     <!-- POSTS:END -->
+    </div>
     <p class="more-blogs reveal"><a class="iconlink" href="https://medium.com/@kaushalc64" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-medium"/></svg><span>More writing on Medium ↗</span></a></p>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="sec end" id="contact">
-  <canvas class="end-field" id="endField" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="shead reveal" style="border-color:var(--paper)"><span class="no">05</span><h2 style="color:var(--paper)">Contact</h2></div>
-    <div class="cta reveal">Hiring, or building something hard? <em>Let's talk.</em></div>
-    <div class="links reveal">
-      <a class="iconlink" href="mailto:kaushalc64@gmail.com"><svg class="ico"><use href="#ic-email"/></svg><span>Email</span></a>
-      <a class="iconlink" href="https://github.com/kaushal07wick" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>GitHub</span></a>
-      <a class="iconlink" href="https://medium.com/@kaushalc64" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-medium"/></svg><span>Medium</span></a>
-      <a class="iconlink" href="https://twitter.com/ofcboogeyman" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-x"/></svg><span>X / Twitter</span></a>
-      <a class="iconlink" href="https://linkedin.com/in/11kaushalkumar" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-linkedin"/></svg><span>LinkedIn</span></a>
+<footer class="site-footer" id="contact" aria-labelledby="footer-contact-title">
+  <div class="footer-art" aria-hidden="true"><img class="footer-fuji hero-day" src="assets/footer/foothill-road-day.webp" srcset="assets/footer/foothill-road-day-small.webp 960w, assets/footer/foothill-road-day.webp 1920w" sizes="100vw" width="1920" height="640" alt="" loading="lazy" decoding="async"><img class="footer-fuji hero-night" src="assets/footer/foothill-road-night.webp" srcset="assets/footer/foothill-road-night-small.webp 960w, assets/footer/foothill-road-night.webp 1920w" sizes="100vw" width="1920" height="640" alt="" loading="lazy" decoding="async"></div>
+  <div class="footer-shade" aria-hidden="true"></div>
+  <div class="wrap footer-layout">
+    <div class="footer-copy reveal">
+      <div class="footer-eyebrow"><span>05</span><h2 id="footer-contact-title">Contact</h2></div>
+      <h3>Let’s talk.</h3>
+      <div class="footer-actions">
+        <a class="footer-email" href="mailto:kaushalc64@gmail.com"><span>kaushalc64@gmail.com</span><svg class="collection-icon" aria-hidden="true"><use href="#pd-arrow"/></svg></a>
+        <div class="footer-socials">
+          <a href="https://github.com/kaushal07wick" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#ic-github"/></svg></a>
+          <a href="https://linkedin.com/in/11kaushalkumar" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#ic-linkedin"/></svg></a>
+          <a href="https://twitter.com/ofcboogeyman" target="_blank" rel="noopener" aria-label="X"><svg class="ico" aria-hidden="true"><use href="#ic-x"/></svg></a>
+          <a href="https://medium.com/@kaushalc64" target="_blank" rel="noopener" aria-label="Medium"><svg class="ico" aria-hidden="true"><use href="#ic-medium"/></svg></a>
+        </div>
+      </div>
     </div>
   </div>
-</section>
+</footer>
 
-<script src="/assets/site-fx.js?v=3" defer></script>
-<script>
-  // projects: swap the sticky preview image to the hovered/focused row
-  const projxImg = document.getElementById('projxImg');
-  if (projxImg) {
-    document.querySelectorAll('.prow').forEach(row => {
-      const set = () => { projxImg.style.backgroundImage = `url('${row.dataset.img}')`; };
-      row.addEventListener('mouseenter', set);
-      row.addEventListener('focusin', set);
-    });
-  }
-</script>
+<dialog class="stamp-dialog" id="projectDialog" aria-labelledby="projectDialogTitle" data-lenis-prevent>
+  <button class="stamp-dialog-close" type="button" aria-label="Close project details" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+  <div class="stamp-dialog-layout"><div class="stamp-dialog-visual"><div class="stamp-dialog-art" aria-hidden="true"></div><div class="stamp-dialog-stack"></div></div><div class="stamp-dialog-content"><div class="stamp-dialog-copy"></div><div class="stamp-dialog-demo"></div></div></div>
+</dialog>
+<script src="/assets/project-grid.js?v=6490450283" defer></script>
+<script src="/assets/site-fx.js?v=8" defer></script>
+<script src="/assets/profile-board.js?v=8" defer></script>
+<script src="/assets/logo-brand.js?v=3" defer></script>
+<script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js" defer></script>
+<script src="/assets/site-motion.js?v=1" defer></script>
+
 </body>
 </html>

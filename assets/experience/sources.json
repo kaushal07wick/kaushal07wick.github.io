@@ -1,0 +1,34 @@
+{
+  "artwork": {
+    "file": "assets/stamps/roman/bridge.webp",
+    "source": "Downloads/HYCuMC9awAE7jBd.jpg",
+    "note": "Existing downloaded engraved bridge panorama; full original composition displayed horizontally without cropping."
+  },
+  "company_logos": {
+    "smallest.webp": "https://framerusercontent.com/images/8aGg1mfHwnBJJYiECyUmneAyRVA.png",
+    "lancedb.webp": "https://cdn.prod.website-files.com/69a866b324926425eccc4cf5/69c7084d292e7ccbe0914e87_favicon%20-%20256x256.png"
+  },
+  "preview": "https://framerusercontent.com/assets/sihOGhSptgTYptVAL5XaE6rAWI.png",
+  "company_colors": {
+    "wiredleap": {
+      "paper": "#f2c32f",
+      "source": "Existing cached official website preview: assets/link-previews/wiredleap.webp"
+    },
+    "smallest": {
+      "paper": "#054d41",
+      "source": "Official company logo: assets/companies/smallest.webp"
+    },
+    "lancedb": {
+      "paper": "#ff5c2b",
+      "source": "Official website color in https://lancedb.com"
+    },
+    "fisclouds": {
+      "paper": "#1254ff",
+      "source": "Existing cached FISClouds website preview: assets/link-previews/fisclouds.webp"
+    },
+    "quartermaster": {
+      "paper": "#27282b",
+      "source": "Neutral charcoal fallback; company brand palette not verified."
+    }
+  }
+}

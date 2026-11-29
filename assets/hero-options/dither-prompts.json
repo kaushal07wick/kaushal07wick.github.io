@@ -1,0 +1,15 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "mode": "edit",
+  "day": {
+    "source": "04-copper-fuji.png",
+    "output": "04-copper-fuji-dither.webp",
+    "prompt": "Use case: style-transfer. Edit target: the supplied copper-orange Mount Fuji landscape. Create a wide website hero illustration in a refined retro computer dither / Japanese printed-poster style. Preserve EXACTLY the original landscape composition, Fuji position and silhouette at the right, snowcap details, layered foreground ridges, large empty sky, warm copper orange sky and charcoal mountains. Change only the rendering: replace fibrous paper texture and smooth tonal gradients with clearly visible fine ordered-dither pixels and dense stippled halftone transitions, limited warm orange/ochre/cream/charcoal palette, tasteful precision, crisp small pixel clusters, beautiful highly detailed printed finish. Dither must be visibly part of tones, not a transparent regular dot overlay. Maintain original brightness and contrast, wide 16:9 framing. No text, no borders, no added objects, no sun, no typography. Keep the open left sky usable for white website text."
+  },
+  "night": {
+    "source": "06-fuji-night.png",
+    "style_reference": "04-copper-fuji-dither.webp",
+    "output": "06-fuji-night-dither.webp",
+    "prompt": "Use case: style-transfer. Input image 1 is the EDIT TARGET: existing starry night Mount Fuji landscape. Input image 2 is ONLY a reference for fine printed dither texture, never its orange colors. Transform image 1 into a refined retro computer dither / Japanese printed-poster illustration matching the pixel and stipple rendering of image 2. Preserve EXACTLY image 1's nighttime composition, mountain position and silhouette on right, snowcap detail, layered ridges, expansive dark sky, subtle diagonal Milky Way and stars. Keep the midnight navy / near-black / cool slate-blue / silver palette and original overall darkness. Replace fibrous paper and smooth gradients with visibly fine ordered-dither pixels and stippled halftone tonal transitions, a restrained limited ink palette with crisp small pixel clusters. Dither is integrated into all tones, not just an overlay. Elegant, intricate but quiet. No orange, no new objects, no moon, no text, no border. Preserve wide 16:9 framing, generous negative space for white website copy on left."
+  }
+}

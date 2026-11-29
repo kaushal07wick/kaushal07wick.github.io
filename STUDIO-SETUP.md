@@ -71,8 +71,8 @@ hit **Publish**. The card shows "committed ✓ — live in ~1 min". Reload the p
 
 - **New post:** the "＋ New post" option (default). Fill title/subtitle/blurb, write Markdown.
 - **Edit a post:** pick it from the dropdown, change, Publish (same slug overwrites).
-- **Images/video:** the 🖼 button lists everything in `/images`. To add new media, drop files
-  in `images/` and push (image upload from the browser isn't wired yet — ask if you want it).
+- **Images/video:** use the media picker to upload or reuse files, or paste/drop an image into the editor.
+- **Preview:** updates in place while you type. On a small screen, switch between Write and Preview.
 
 ## Security notes
 
@@ -84,4 +84,6 @@ hit **Publish**. The card shows "committed ✓ — live in ~1 min". Reload the p
 ## Local development
 
 `python3 tools/cms.py` → `http://127.0.0.1:4321/studio`. Publishing writes files locally and runs
-`regen`; then `git push`. No token or Access needed locally.
+`regen`; then `git push`. No token or Access needed locally. The portfolio remains at `/`.
+Opening Studio on a plain static server lets you write, preview, and export; use the CMS server
+for local publishing, uploads, and the media library.

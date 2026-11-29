@@ -44,20 +44,15 @@ button:active, .btn:active, .tool:active, .copy-btn:active{ transform:scale(.93)
   .fx-rise{ opacity:1 !important; transform:none !important; }
 }
 
-/* ---------- link hover preview card ---------- */
-#linkcard{ position:absolute; z-index:80; width:300px; background:var(--paper,#efe7d6); border:1.5px solid var(--ink,#16130d);
-  box-shadow:7px 7px 0 rgba(22,19,13,.16); opacity:0; transform:translateY(8px) scale(.97); transform-origin:top left;
-  pointer-events:none; transition:opacity .2s ease, transform .28s cubic-bezier(.34,1.56,.5,1); overflow:hidden; }
-#linkcard.show{ opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
-#linkcard .lc-img{ display:block; width:100%; height:168px; background:var(--code,#e9dfc7) center/cover no-repeat;
-  border-bottom:1px solid var(--ink,#16130d); }
-#linkcard .lc-img.loading{ background:linear-gradient(100deg, var(--code,#e9dfc7) 30%, #f2ead8 50%, var(--code,#e9dfc7) 70%);
-  background-size:220% 100%; animation:lcshimmer 1.1s linear infinite; }
-#linkcard .lc-img.fadein{ animation:lcfade .35s ease both; }
-@keyframes lcshimmer{ from{ background-position:180% 0; } to{ background-position:-80% 0; } }
-@keyframes lcfade{ from{ opacity:.2; } to{ opacity:1; } }
-#linkcard .lc-meta{ display:flex; align-items:center; gap:8px; padding:9px 13px; font-family:var(--mono),monospace;
-  font-size:11px; letter-spacing:.03em; color:var(--muted,#8a7c5e); }
-#linkcard .lc-fav{ width:15px; height:15px; flex:none; }
-#linkcard .lc-dom{ color:var(--ink,#16130d); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-@media(max-width:640px){ #linkcard{ display:none !important; } }
+/* ---------- instant, full-bleed link preview ---------- */
+#linkcard{position:fixed;z-index:80;width:300px;height:190px;overflow:hidden;isolation:isolate;border:0;border-radius:18px;background:radial-gradient(ellipse at 90% 0,#ca3f16,transparent 70%),#291721;color:#fff8ed;box-shadow:0 16px 44px #100c0833;opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;transition:opacity .18s,transform .35s cubic-bezier(.16,1,.3,1)}
+#linkcard.show{opacity:1;transform:none}
+#linkcard::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#08080cda);z-index:1;pointer-events:none}
+#linkcard .lc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:0}
+#linkcard .lc-mark{position:absolute;right:20px;top:8px;font:400 100px/1 monospace;opacity:.4}
+#linkcard .lc-meta{position:absolute;bottom:17px;left:18px;right:18px;z-index:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 11px/1.5 var(--mono,monospace);letter-spacing:.02em;text-shadow:0 1px 8px #000}
+#linkcard .lc-title{position:absolute;bottom:39px;left:18px;right:18px;z-index:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 17px/1.3 ProfileMono,var(--mono,monospace);letter-spacing:-.045em;color:#fff;text-shadow:0 1px 12px #000}
+#linkcard .lc-logo{position:absolute;top:14px;left:14px;z-index:3;display:block;width:32px;height:32px;padding:3px;border-radius:8px;background:#fff;object-fit:contain;box-shadow:0 2px 8px #0002}
+#linkcard[data-site="wiredleap.ai"]{background:#252314}#linkcard[data-site="smallest.ai"]{background:#073f38}#linkcard[data-site="lancedb.com"]{background:#663b46}#linkcard[data-site="fisclouds.com"]{background:#1c385f}
+@media(max-width:640px){#linkcard{display:none!important}}
+@media(prefers-reduced-motion:reduce){#linkcard{transition:none;transform:none}}

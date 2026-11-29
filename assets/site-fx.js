@@ -15,42 +15,66 @@
   };
   window.fxObserve();
 
-  // ---------- link hover preview (runtime screenshot, edge-cached via /api/shot) ----------
+  // ---------- link hover preview (local artwork; no screenshot-service wait) ----------
   (function () {
     let card = document.getElementById("linkcard");
     if (!card) { card = document.createElement("div"); card.id = "linkcard"; document.body.appendChild(card); }
-    const LOCAL = /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
-    const shotUrl = (u) => `${LOCAL ? "/cms/shot" : "/api/shot"}?url=${encodeURIComponent(u)}`;
-    const loaded = new Set();               // urls whose screenshot is in cache → instant
-    let openT, hideT;
-    card.addEventListener("mouseenter", () => clearTimeout(hideT));
-    card.addEventListener("mouseleave", () => card.classList.remove("show"));
+    const snapshots = {
+      "wiredleap.ai": "wiredleap", "smallest.ai": "smallest", "lancedb.com": "lancedb", "fisclouds.com": "fisclouds",
+      "iiit.ac.in": "iiit", "grenerobotics.com": "grene", "uohyd.ac.in": "uoh", "technocolabs.com": "technocolabs"
+    };
+    const companyNames = {
+      "wiredleap.ai": "WiredLeap", "smallest.ai": "smallest.ai", "lancedb.com": "LanceDB", "fisclouds.com": "FISClouds",
+      "iiit.ac.in": "IIIT Hyderabad", "grenerobotics.com": "Grene Robotics", "uohyd.ac.in": "University of Hyderabad", "technocolabs.com": "Technocolabs"
+    };
+    const companyLogos = { "smallest.ai": "/assets/companies/smallest.webp", "lancedb.com": "/assets/companies/lancedb.webp" };
+    let openT;
+    card.setAttribute("aria-hidden", "true");
+    function hide() { clearTimeout(openT); card.classList.remove("show"); }
+    addEventListener("scroll", hide, { passive: true });
+    addEventListener("resize", hide);
+    addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
 
     function render(a, url) {
-      let host = ""; try { host = new URL(url, location.href).hostname.replace(/^www\./, ""); } catch (e) {}
-      const src = shotUrl(url), done = loaded.has(url);
-      card.innerHTML =
-        `<span class="lc-img${done ? "" : " loading"}"${done ? ` style="background-image:url('${src}')"` : ""}></span>` +
-        `<div class="lc-meta"><img class="lc-fav" src="https://www.google.com/s2/favicons?domain=${host}&sz=64" alt="">` +
-        `<span class="lc-dom">${host || "link"}</span></div>`;
-      if (!done) {
-        const img = card.querySelector(".lc-img");
-        const pre = new Image();
-        pre.onload = () => { loaded.add(url); img.classList.remove("loading"); img.classList.add("fadein"); img.style.backgroundImage = `url('${src}')`; };
-        pre.onerror = () => img.classList.remove("loading");   // favicon + domain remain
-        pre.src = src;
+      const host = new URL(url, location.href).hostname.replace(/^www\./, "");
+      const project = a.closest(".project-card");
+      const src = a.dataset.previewImage || (project && (project.dataset.poster || project.dataset.img)) ||
+        (snapshots[host] ? `/assets/link-previews/${snapshots[host]}.webp` : "");
+      card.replaceChildren();
+      card.dataset.site = host;
+      const mark = document.createElement("span"); mark.className = "lc-mark"; mark.textContent = "↗";
+      const meta = document.createElement("span"); meta.className = "lc-meta"; meta.textContent = host;
+      card.append(mark);
+      const name = a.dataset.previewTitle || companyNames[host];
+      if (name) {
+        const title = document.createElement("span"); title.className = "lc-title"; title.textContent = name;
+        card.append(title);
       }
-      const r = a.getBoundingClientRect(), W = 300, CH = 210, gap = 10;
-      const left = Math.max(scrollX + 12, Math.min(scrollX + r.left, scrollX + document.documentElement.clientWidth - W - 12));
-      const top  = (r.top > CH + 20) ? scrollY + r.top - CH - gap : scrollY + r.bottom + gap;
+      card.append(meta);
+      if (companyLogos[host]) {
+        const logo = document.createElement("img"); logo.className = "lc-logo"; logo.alt = "";
+        logo.addEventListener("error", () => logo.remove(), { once: true });
+        logo.src = companyLogos[host]; card.prepend(logo);
+      }
+      if (src) {
+        const img = document.createElement("img"); img.className = "lc-img"; img.alt = "";
+        img.addEventListener("error", () => img.remove(), { once: true });
+        img.src = src; card.prepend(img);
+      }
+      const r = a.getBoundingClientRect(), W = 300, CH = 190, gap = 12;
+      const left = Math.max(12, Math.min(r.left, document.documentElement.clientWidth - W - 12));
+      const top = Math.max(12, Math.min(r.top > CH + gap ? r.top - CH - gap : r.bottom + gap, innerHeight - CH - 12));
       card.style.left = left + "px"; card.style.top = top + "px";
       card.classList.add("show");
     }
     function attach(a) {
       if (a.__fxPrev) return; a.__fxPrev = true;
-      const url = a.getAttribute("href"); if (!url) return;
-      a.addEventListener("mouseenter", () => { clearTimeout(hideT); openT = setTimeout(() => render(a, url), 80); });
-      a.addEventListener("mouseleave", () => { clearTimeout(openT); hideT = setTimeout(() => card.classList.remove("show"), 150); });
+      const url = a.getAttribute("href");
+      try { if (!/^https?:$/.test(new URL(url, location.href).protocol)) return; } catch (e) { return; }
+      a.addEventListener("mouseenter", () => { hide(); openT = setTimeout(() => render(a, url), 60); });
+      a.addEventListener("mouseleave", hide);
+      a.addEventListener("focus", () => { hide(); render(a, url); });
+      a.addEventListener("blur", hide);
     }
     function isExternal(a) {                  // any link that leaves this site
       const href = a.getAttribute("href") || "";
@@ -60,105 +84,10 @@
     const targets = (root) => [...(root || document).querySelectorAll("a[href]")]
       .filter(a => a.hasAttribute("data-preview") || isExternal(a));
 
-    function prewarm(list) {                  // warm cache so first hovers are instant; cap so we don't hammer the shot API
-      list.slice(0, 12).forEach(a => {
-        const u = a.getAttribute("href");
-        if (u && !loaded.has(u)) { const im = new Image(); im.onload = () => loaded.add(u); im.src = shotUrl(u); }
-      });
-    }
     window.fxPreview = function (root) {
-      const list = targets(root);
-      list.forEach(attach);
-      const warm = () => prewarm(list);
-      if ("requestIdleCallback" in window) requestIdleCallback(warm, { timeout: 3000 }); else setTimeout(warm, 1200);
+      targets(root).forEach(attach);
     };
     window.fxPreview();
-  })();
-
-  // ---------- split-flap departures board (profile art) ----------
-  (function () {
-    const board = document.getElementById("flapboard"); if (!board) return;
-    const FLAP = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·◆-";
-    const COLS = 12, ROWS = 6;
-    const FRAMES = [
-      ["DEPARTURES", "", "RESEARCH", "TO", "PRODUCTION", "BOARDING"],
-      ["NOW SHIPPING", "", "THE MODEL", "TO THE EDGE", "STATUS", "ON TIME"],
-      ["KAUSHAL", "CHOUDHARY", "", "ML ENGINEER", "FORWARD", "DEPLOYED"],
-      ["BUILT", "END TO END", "", "ONE IDEA", "ONE OWNER", "◆  ◆  ◆"],
-    ];
-    const center = (s) => {
-      s = (s || "").toUpperCase().slice(0, COLS);
-      const pad = COLS - s.length, l = Math.floor(pad / 2);
-      return " ".repeat(l) + s + " ".repeat(pad - l);
-    };
-    const target = (frame) => Array.from({ length: ROWS }, (_, r) => center(frame[r] || "")).join("");
-    const glyph = (c) => (c === " " ? " " : c);
-
-    const cells = [];
-    for (let i = 0; i < COLS * ROWS; i++) {
-      const flap = document.createElement("span"); flap.className = "flap";
-      const ch = document.createElement("span"); ch.className = "flap-char"; ch.textContent = " ";
-      flap.appendChild(ch); board.appendChild(flap);
-      cells.push({ ch, cur: " ", timer: null });
-    }
-    const setInstant = (t) => cells.forEach((c, i) => { c.cur = t[i]; c.ch.textContent = glyph(t[i]); });
-
-    const targets = FRAMES.map(target);
-    if (reduce.matches) { setInstant(targets[2]); return; }   // static name frame
-
-    function flipTo(t) {
-      cells.forEach((cell, i) => {
-        clearTimeout(cell.timer);
-        const goal = t[i]; if (cell.cur === goal) return;
-        let from = FLAP.indexOf(cell.cur); if (from < 0) from = 0;
-        let to = FLAP.indexOf(goal); if (to < 0) to = 0;
-        const steps = (to - from + FLAP.length) % FLAP.length;
-        const delay = ((i % COLS) + Math.floor(i / COLS)) * 26;   // diagonal cascade
-        let k = 0;
-        const tick = () => {
-          k++;
-          cell.ch.textContent = glyph(FLAP[(from + k) % FLAP.length]);
-          cell.ch.animate([{ transform: "rotateX(-88deg)" }, { transform: "rotateX(0deg)" }], { duration: 90, easing: "ease-out" });
-          if (k < steps) cell.timer = setTimeout(tick, 55);
-          else cell.cur = goal;
-        };
-        cell.timer = setTimeout(tick, delay);
-      });
-    }
-
-    setInstant(targets[0].replace(/[^ ]/g, " "));               // start blank, then flip in
-    flipTo(targets[0]);
-    let fi = 0;
-    setInterval(() => { fi = (fi + 1) % targets.length; flipTo(targets[fi]); }, 4400);
-  })();
-
-  // ---------- contact particle field (curl-flow + mouse repel) ----------
-  (function () {
-    const c = document.getElementById("endField"); if (!c || reduce.matches) return;
-    const x = c.getContext("2d"); let W, H, mx = -999, my = -999, ps = [];
-    function seed(){ const n = Math.min(900, Math.floor((W*H)/1700)); ps = Array.from({ length: n }, () => ({ x: Math.random()*W, y: Math.random()*H, vx: 0, vy: 0 })); }
-    function rs(){ W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; seed(); } rs();
-    addEventListener("resize", rs);
-    const sec = c.closest("section") || c.parentElement;
-    sec.addEventListener("mousemove", e => { const r = c.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-    sec.addEventListener("mouseleave", () => { mx = my = -9999; });
-    let running = false;
-    new IntersectionObserver(es => { const vis = es[0].isIntersecting; if (vis && !running){ running = true; draw(); } else if (!vis) running = false; }, { threshold: 0 }).observe(c);
-    function draw(){
-      x.fillStyle = "rgba(22,19,13,.18)"; x.fillRect(0, 0, W, H);   // fade trails into the ink panel
-      for (const p of ps){
-        const a = Math.sin(p.x*.0038) * Math.cos(p.y*.0038) * 6.283;
-        p.vx += Math.cos(a)*.06; p.vy += Math.sin(a)*.06;
-        const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
-        if (d < 150){ p.vx += dx/d*1.7; p.vy += dy/d*1.7; }
-        p.vx *= .9; p.vy *= .9; p.x += p.vx; p.y += p.vy;
-        if (p.x < 0) p.x = W; if (p.x > W) p.x = 0; if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
-        const hot = (Math.abs(p.vx) + Math.abs(p.vy)) > 2.2;
-        x.fillStyle = hot ? "rgba(255,90,60,.95)" : "rgba(239,231,214,.5)";
-        x.fillRect(p.x, p.y, 1.7, 1.7);
-      }
-      if (running) requestAnimationFrame(draw);
-    }
   })();
 
   // ---------- easter eggs ----------
@@ -196,11 +125,21 @@
     }
   })();
 
-  // ---------- nav gets a solid backdrop once you scroll off the top ----------
+  // ---------- fade the nav as the hero leaves; other pages use a solid backdrop ----------
   (function () {
     const nav = document.querySelector("nav"); if (!nav) return;
-    const onScroll = () => nav.classList.toggle("scrolled", scrollY > 20);
-    onScroll(); addEventListener("scroll", onScroll, { passive: true });
+    const cover = document.querySelector(".cover");
+    const onScroll = () => {
+      if (cover) {
+        const opacity = Math.max(0, Math.min(1, (nav.offsetHeight + 240 - cover.getBoundingClientRect().bottom) / 240));
+        nav.style.setProperty("--nav-opacity", opacity.toFixed(3));
+      } else {
+        nav.classList.toggle("scrolled", scrollY > 20);
+      }
+    };
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
   })();
 
   if (!fine.matches || reduce.matches) return;   // cursor only on fine pointers

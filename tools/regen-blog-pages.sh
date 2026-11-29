@@ -91,8 +91,8 @@ for i, fname in enumerate(files):
     cards.append(
         f'    <a class="col reveal" href="/blog/{slug}/">\n'
         f'      <span class="cn">{len(cards)+1:02d}</span>\n'
-        f'      <div class="cmid"><h4>{esc(title)}</h4><p>{esc(blurb)}</p></div>\n'
-        f'      <span class="cr">{year}<br>read ↗</span>\n'
+        f'      <div class="cmid"><h3>{esc(title)}</h3><p>{esc(blurb)}</p></div>\n'
+        f'      <span class="cr"><span class="writing-year">{year}</span><span class="writing-arrow" aria-hidden="true">↗</span></span>\n'
         f'    </a>'
     )
 
