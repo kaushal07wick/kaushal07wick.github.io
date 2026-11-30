@@ -223,7 +223,7 @@ test('Folio joins the main stamps with its own art, real mark, public link and c
   assert.match(folio,/assets\/projects\/folio-paper-stamp.webp/);
   assert.match(folio,/assets\/projects\/folio-icon.png/);
   assert.match(folio,/HTML and PowerPoint, with local AI editing/);
-  assert.match(folio,/href="https:\/\/github.com\/kaushal07wick\/folio-releases"/);
+  assert.match(folio,/href="https:\/\/folio\.frommybalcony\.com\/"/);
   assert.doesNotMatch(folio,/github.com\/kaushal07wick\/folio["/]/);
   for(const tech of ['Rust','Tauri','Svelte'])assert.match(folio,new RegExp('<span>'+tech+'<'));
 });
