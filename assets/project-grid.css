@@ -16,7 +16,9 @@
 [data-stamp="folio"]{--card-paper:#211c18;--card-ink:#fff5e3}
 [data-stamp="edition"]{--card-paper:#f2a18d;--card-ink:#432720}
 [data-stamp="noir"]{--card-paper:#102b52;--card-ink:#f6eed9}
-[data-stamp="eagle"]{--card-paper:#291117;--card-ink:#fff4df}
+[data-stamp="kingfisher"]{--card-paper:#18222c;--card-ink:#fff4df}
+#pinpoint{scroll-margin-top:100px}
+#pinpoint .project-info::before{content:"";position:absolute;inset:-52px -24px -56px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,#121c26de 56px,#121c2655)}
 [data-stamp="river"]{--card-paper:#173f4c;--card-ink:#fff2da}
 [data-stamp="tiger"]{--card-paper:#991d1c;--card-ink:#fff0cf}
 .prow-media,.stamp-face,.projx-camera{position:absolute;inset:0}
@@ -51,7 +53,7 @@ html:has(.stamp-dialog[open]){overflow:hidden}
 .stamp-dialog[data-stamp="folio"]{--detail-accent:#9a541f;--detail-tint:#f2e6d6}
 .stamp-dialog[data-stamp="edition"]{--detail-accent:#923e35;--detail-tint:#f2e5de}
 .stamp-dialog[data-stamp="noir"]{--detail-accent:#274c77;--detail-tint:#e5eaf0}
-.stamp-dialog[data-stamp="eagle"]{--detail-accent:#813c35;--detail-tint:#f1e4de}
+.stamp-dialog[data-stamp="kingfisher"]{--detail-accent:#ac3915;--detail-tint:#fae6da}
 .stamp-dialog[data-stamp="river"]{--detail-accent:#28616b;--detail-tint:#e5ece9}
 .stamp-dialog[data-stamp="tiger"]{--detail-accent:#943b2d;--detail-tint:#f1e5dc}
 .stamp-dialog::backdrop{background:#090b10bd;backdrop-filter:blur(14px)}
@@ -81,6 +83,7 @@ html.fx-on .stamp-dialog,html.fx-on .stamp-dialog *,.stamp-dialog::backdrop{curs
 .tech-tauri{--tech-ink:#30616c;--tech-paper:#e4eef0}.tech-svelte{--tech-ink:#a34c2a;--tech-paper:#fae9dd}
 .tech-swift{--tech-ink:#a13f23;--tech-paper:#fce7de}.tech-apple{--tech-ink:#56506a;--tech-paper:#eeebf4}.tech-ghostty{--tech-ink:#365f99;--tech-paper:#e7edf7}
 .tech-python,.tech-postgresql{--tech-ink:#2c5d85;--tech-paper:#e3edf5}.tech-fastapi{--tech-ink:#106b5e;--tech-paper:#e1f0e9}.tech-whisper{--tech-ink:#52663b;--tech-paper:#ecf0e1}.tech-ffmpeg{--tech-ink:#386c2a;--tech-paper:#e5efde}.tech-prometheus{--tech-ink:#9a462b;--tech-paper:#f9e8df}
+.tech-javascript{--tech-ink:#725714;--tech-paper:#f7edce}.tech-nodejs{--tech-ink:#38632d;--tech-paper:#e6efdf}.tech-vite{--tech-ink:#574494;--tech-paper:#ede7fa}
 .stamp-dialog[data-stamp="edition"] .stamp-dialog-content{align-self:stretch}
 .stamp-dialog[data-stamp="edition"] .stamp-dialog-copy{margin-block:auto}
 .stamp-dialog[data-stamp="edition"] .stamp-dialog-stack{margin-top:auto;padding-top:24px}
@@ -92,7 +95,7 @@ html.fx-on .stamp-dialog,html.fx-on .stamp-dialog *,.stamp-dialog::backdrop{curs
 .project-terminal button .detail-icon{width:15px;height:15px}.project-terminal button:hover{background:#ffffff0a}.project-terminal button:disabled{opacity:.6}
 .stamp-dialog .project-terminal button:focus-visible{outline-color:#bce7ce;outline-offset:-2px}
 .stamp-dialog-demo:empty{display:none}.project-demo{margin-top:24px}.project-demo figure{margin:0;min-width:0}
-.project-demo video{display:block;width:100%;height:auto;aspect-ratio:1920/1094;background:#09090b;border-radius:9px;border:1px solid #24251f28}
+.project-demo video{display:block;width:100%;height:auto;background:#09090b;border-radius:9px;border:1px solid #24251f28}
 @media(min-width:651px){.stamp-dialog[open] .stamp-dialog-copy{animation:project-notes-in .6s cubic-bezier(.16,1,.3,1) both}@keyframes project-notes-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
 @media(max-width:1050px){
  .project-bento,.project-featured,.project-column{gap:20px}
@@ -105,6 +108,7 @@ html.fx-on .stamp-dialog,html.fx-on .stamp-dialog *,.stamp-dialog::backdrop{curs
 }
 @media(max-width:650px){
  .project-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stamp-dialog[data-stamp="kingfisher"] .tech-badge{padding-inline:6px;gap:4px}
  .project-featured{grid-template-columns:1fr}
  .project-card:is([data-stamp="edition"],[data-stamp="noir"]){flex:none;aspect-ratio:4/3}
  .stamp-dialog{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:58px 22px 28px}.stamp-dialog-close{top:10px;right:13px}.stamp-dialog-layout{grid-template-columns:1fr;gap:26px}.stamp-dialog-visual{position:relative;top:auto;width:min(100%,270px);margin:auto}.stamp-dialog-art{width:100%}.stamp-dialog-copy .prow-head h3{font-size:clamp(24px,6vw,32px)}.stamp-dialog-copy .project-info>p{font-size:13px}.project-terminal{padding-left:12px;gap:8px}.stamp-dialog .project-info .project-terminal code{font-size:11px}

@@ -100,7 +100,7 @@ ${c("└─ tip", "t-dim")}     type ${acc("'help'")} for full list · ${acc("'n
       })
 
       projectsIndex.forEach(p => {
-        vfs["/"].children.projects.children[p.name.toLowerCase()] = { type: "file", name:p.name, repo:p.repo }
+        vfs["/"].children.projects.children[p.name.toLowerCase()] = { type: "file", name:p.name, repo:p.repo || p.live }
       })
 
       vfsReady = true
@@ -193,7 +193,7 @@ ${grp("GAMES")}
         return location.href=`/blog/${t}/`
 
       const p = projectsIndex.find(x=>x.name.toLowerCase()===t)
-      if (p) return window.open(p.repo,"_blank")
+      if (p) return window.open(p.repo || p.live,"_blank")
 
       error("Not found: " + t)
     },
@@ -548,7 +548,7 @@ ${c("  side effect", "t-dim")}  ${["clarity", "focus", "anxiety", "shipping", "a
       if (p) {
         print(c("project · " + p.name, "t-cmd"))
         print(c("  intro", "t-dim") + "  " + p.intro.trim())
-        print(c("  repo",  "t-dim") + "  " + c(p.repo, "t-link"))
+        print(c(p.repo ? "  repo" : "  site", "t-dim") + "  " + c(p.repo || p.live, "t-link"))
         return
       }
       error("not found: " + t)

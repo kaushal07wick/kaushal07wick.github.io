@@ -66,9 +66,17 @@
             "image": "/assets/link-previews/pages/vibe-notch.webp",
             "name": "Vibe Notch"
       },
-      "github.com/kaushal07wick/Captions": {
-            "image": "/assets/link-previews/pages/captions.webp",
-            "name": "Captions"
+      "folio.frommybalcony.com": {
+            "image": "/assets/link-previews/pages/folio-site.webp",
+            "name": "Folio"
+      },
+      "vibenotch.frommybalcony.com": {
+            "image": "/assets/link-previews/pages/vibenotch-site.webp",
+            "name": "Vibe Notch"
+      },
+      "pinpoint.frommybalcony.com": {
+            "image": "/assets/link-previews/pages/pinpoint.webp",
+            "name": "Pinpoint"
       },
       "github.com/kaushal07wick/StreamSSN": {
             "image": "/assets/link-previews/pages/streamssn.webp",

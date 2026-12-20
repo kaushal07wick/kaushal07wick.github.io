@@ -130,11 +130,15 @@ test('the recording is mounted only on open, paused on close, and absent for pro
   assert.equal(p.video.pauses, 1);
 
   const html = readFileSync(resolve(root, 'index.html'), 'utf8');
-  const template = html.match(/<template class="project-demo-template">([\s\S]*?)<\/template>/)[1];
-  assert.match(template, /<video controls playsinline preload="none"/);
-  assert.doesNotMatch(template, /autoplay/);
-  assert.match(template, /assets\/projects\/osmogrep-cli.mp4/);
-  assert.equal((html.match(/<video\b/g) || []).length, 1);
+  const demos = [...html.matchAll(/<template class="project-demo-template">([\s\S]*?)<\/template>/g)];
+  assert.equal(demos.length, 2);
+  for (const [, template] of demos) {
+    assert.match(template, /<video controls playsinline preload="none"/);
+    assert.doesNotMatch(template, /autoplay/);
+  }
+  assert.match(demos[0][1], /assets\/projects\/osmogrep-cli.mp4/);
+  assert.match(demos[1][1], /assets\/projects\/pinpoint-scan.mp4/);
+  assert.equal((html.match(/<video\b/g) || []).length, demos.length);
   assert.match(html, /id="projectDialog"[^>]*data-lenis-prevent/);
 });
 
@@ -187,13 +191,20 @@ test('all seven project cards have labeled detail buttons, real local art, and u
     const id = card.match(/aria-labelledby="([^"]+)"/)[1];
     assert.match(card, new RegExp('<h3 id="' + id + '"')); assert.equal(ids.has(id), false); ids.add(id);
     assert.match(card, /class="stamp-open" type="button" aria-label="Open [^"]+ details"/);
-    for (const match of card.matchAll(/(?:src|href|data-img)="(\/?assets\/[^"]+)"/g)) {
+    for (const match of card.matchAll(/(?:src|href|poster|data-img)="(\/?assets\/[^"]+)"/g)) {
       assert.ok(existsSync(resolve(root, match[1].replace(/^\//, '').split(/[?#]/)[0])), match[1]);
     }
     assert.match(card, /<template class="project-stack-template">/);
     assert.doesNotMatch(card, /class="ptag"/);
   }
-  for (const name of ['osmogrep-heron', 'captions-lantern', 'streamssn-stamp', 'litellm-stamp']) assert.ok(html.includes('assets/projects/' + name + '.webp'));
+  for (const name of ['osmogrep-heron', 'pinpoint-kingfisher', 'streamssn-stamp', 'litellm-stamp']) assert.ok(html.includes('assets/projects/' + name + '.webp'));
+  const pinpoint = cards[4];
+  assert.match(pinpoint, /aria-label="Open Pinpoint details"/);
+  assert.match(pinpoint, /href="https:\/\/pinpoint\.frommybalcony\.com\/"/);
+  assert.match(pinpoint, /data-install-command>npx addfmb pinpoint</);
+  const projects = JSON.parse(readFileSync(resolve(root, 'projects/index.json'), 'utf8'));
+  assert.equal(projects.find(p => p.name === 'Pinpoint').live, 'https://pinpoint.frommybalcony.com/');
+  assert.doesNotMatch(cards.join(''), /Captions/);
   assert.doesNotMatch(html, /id="projectMotion"|data-project-video|data-animation=|data-shape=/);
   assert.doesNotMatch(html, /data-art-choice=|stamp-art-picker/);
   assert.ok(!html.includes('aria-label="Antimatter artwork options"'));
@@ -201,7 +212,7 @@ test('all seven project cards have labeled detail buttons, real local art, and u
   assert.match(html, /class="postal-number">01<\/span><h2>Projects<\/h2>/);
   assert.doesNotMatch(html, /Portfolio post|Selected works|postal-heading-dot/);
   assert.doesNotMatch(html, /class="(?:stamp-dialog-masthead|project-edition|project-eyebrow|project-capabilities)"/);
-  for (const asset of ['osmogrep-mark.svg', 'antimatter-icon.png', 'vibe-notch-icon.png', 'folio-icon.png']) assert.ok(html.includes('assets/projects/' + asset));
+  for (const asset of ['osmogrep-mark.svg', 'antimatter-icon.png', 'vibe-notch-icon.png', 'folio-icon.png', 'pinpoint.svg']) assert.ok(html.includes('assets/projects/' + asset));
 });
 
 

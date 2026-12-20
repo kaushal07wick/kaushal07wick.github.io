@@ -39,8 +39,22 @@
       "asset": "vibe-notch.webp"
     },
     {
-      "url": "https://github.com/kaushal07wick/Captions",
-      "asset": "captions.webp"
+      "url": "https://folio.frommybalcony.com/",
+      "asset": "folio-site.webp",
+      "captured": "2026-12-21",
+      "method": "Firefox screenshot of the live homepage with reduced motion enabled."
+    },
+    {
+      "url": "https://vibenotch.frommybalcony.com/",
+      "asset": "vibenotch-site.webp",
+      "captured": "2026-12-21",
+      "method": "Firefox screenshot of the live homepage with reduced motion enabled."
+    },
+    {
+      "url": "https://pinpoint.frommybalcony.com/",
+      "asset": "pinpoint.webp",
+      "captured": "2026-12-21",
+      "method": "Firefox screenshot of the live homepage with reduced motion enabled."
     },
     {
       "url": "https://github.com/kaushal07wick/StreamSSN",

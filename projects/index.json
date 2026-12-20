@@ -20,12 +20,13 @@
     "tags": ["agents", "testing", "tui", "execution"]
   },
   {
-    "name": "Captions",
-    "intro": "Automatic caption generation for YT shorts and raw videos.",
-    "repo": "https://github.com/kaushal07wick/Captions",
-    "lang": "python",
+    "name": "Pinpoint",
+    "intro": "Select an element in your app and tell your coding agent what to change.",
+    "live": "https://pinpoint.frommybalcony.com/",
+    "image": "https://pinpoint.frommybalcony.com/pinpoint-preview.jpg",
+    "lang": "javascript",
     "status": "active",
-    "tags": ["asr", "video", "whisper"]
+    "tags": ["ui", "agents", "vite", "developer-tools"]
   },
   {
     "name": "StreamSSN",

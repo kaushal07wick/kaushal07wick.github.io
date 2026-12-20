@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Pinpoint">
+  <rect x=".4" y=".4" width="47.2" height="47.2" rx="12" fill="#fffaf5" stroke="#eaddd2" stroke-width=".8"/>
+  <g transform="translate(8 8)">
+    <path fill="#f54b21" d="M2 31V13A12 12 0 1 1 25.8 15L10 9 16 24.8Q15 25 12 25Z"/>
+    <path fill="#211f1c" d="M15 14 31 20 24 23 21 30Z"/>
+  </g>
+</svg>

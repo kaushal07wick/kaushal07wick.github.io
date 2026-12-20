@@ -87,11 +87,11 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/theme.css?v=5">
-<link rel="stylesheet" href="/assets/hero-type.css?v=604fe4ca6f">
+<link rel="stylesheet" href="/assets/hero-type.css?v=03027f4fbb">
 <link rel="stylesheet" href="/assets/profile-board.css?v=9ce12b355a">
 <link rel="stylesheet" href="/assets/logo-brand.css?v=ddce7055e1">
 <link rel="stylesheet" href="/assets/experience.css?v=e64a5f5b63">
-<link rel="stylesheet" href="/assets/project-grid.css?v=50cac76cc2">
+<link rel="stylesheet" href="/assets/project-grid.css?v=b2ffde74df">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css">
 <link rel="stylesheet" href="/assets/site-motion.css?v=38da046753">
 <link rel="stylesheet" href="/assets/footer.css?v=9d74b1577c">
@@ -134,7 +134,7 @@
       <img class="featimg hero-day" src="assets/hero-options/04-copper-fuji-dither.webp" width="1672" height="941" alt="Dithered illustration of Mount Fuji"><img class="featimg hero-night" src="assets/hero-options/06-fuji-night-dither.webp" width="1672" height="941" alt="" aria-hidden="true" loading="eager">
     </div>
     <div class="hero-type-panel type-space">
-      <h1>Forward-deployed<br><span class="type-halftone">ML engineering.</span><br>Production inference.</h1>
+      <h1>Forward-deployed<br>ML engineering.<br>Production inference.</h1>
       <p class="hero-type-summary">Native desktop apps for work and play.</p>
     </div>
   </div>
@@ -315,16 +315,44 @@
         </article>
           </div>
         </div>
-        <article class="prow project-card" tabindex="0" aria-labelledby="project-4" data-stamp="eagle" data-stamp-label="Give every video a voice." data-stamp-side="PYTHON" data-img="assets/projects/captions-lantern.webp" data-alt="An amber paper lantern and swallows beneath autumn maple leaves">
-          <div class="prow-media" data-stamp="eagle"><div class="stamp-face"><div class="stamp-heading"><span class="stamp-label">Give every video a voice.</span><strong>Captions</strong></div><div class="projx-camera"><img src="assets/projects/captions-lantern.webp" width="1000" height="1250" alt="An amber paper lantern and swallows beneath autumn maple leaves" loading="lazy" decoding="async"></div></div></div>
-          <button class="stamp-open" type="button" aria-label="Open Captions details">Details ↗</button>
-          <div class="project-info">
-          <div class="prow-head"><span class="project-detail project-mark"><svg class="detail-icon" aria-hidden="true"><use href="#pd-window"/></svg></span><h3 id="project-4">Captions</h3></div>
-          <p>A video-to-caption workflow for clear, readable subtitles.</p><div class="prow-links"><a class="iconlink" href="https://github.com/kaushal07wick/Captions" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-github"/></svg><span>View source</span></a>
+        <article class="prow project-card" id="pinpoint" tabindex="0" aria-labelledby="project-4" data-stamp="kingfisher" data-img="assets/projects/pinpoint-kingfisher.webp">
+          <div class="prow-media">
+            <div class="stamp-face">
+              <img class="stamp-art" src="assets/projects/pinpoint-kingfisher.webp" width="1000" height="1250" alt="A kingfisher diving toward gold ripples beneath a vermilion sun" loading="lazy" decoding="async">
+              <div class="stamp-heading"><strong>Pinpoint</strong></div>
+            </div>
           </div>
-
-                  </div>
-        <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-python"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/python.svg#mark"/></svg><span>Python</span></li><li class="tech-badge tech-fastapi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/fastapi.svg#mark"/></svg><span>FastAPI</span></li><li class="tech-badge tech-whisper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/whisper.svg#mark"/></svg><span>Whisper</span></li><li class="tech-badge tech-ffmpeg"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/ffmpeg.svg#mark"/></svg><span>FFmpeg</span></li></ul></template>
+          <button class="stamp-open" type="button" aria-label="Open Pinpoint details">Details ↗</button>
+          <div class="project-info">
+            <div class="prow-head">
+              <span class="project-detail project-mark"><img src="assets/projects/pinpoint.svg" width="40" height="40" alt="" loading="lazy"></span>
+              <h3 id="project-4">Pinpoint</h3>
+            </div>
+            <p>Point at your UI. Your agent edits the code.</p>
+            <div class="prow-links">
+              <a class="iconlink" href="https://pinpoint.frommybalcony.com/" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-external"/></svg><span>Visit website</span></a>
+            </div>
+            <div class="project-detail project-terminal">
+              <span class="terminal-prompt" aria-hidden="true">$</span><code data-install-command>npx addfmb pinpoint</code>
+              <button type="button" data-copy-install aria-label="Copy Pinpoint install command"><svg class="detail-icon" aria-hidden="true"><use href="#pd-copy"/></svg><span data-copy-label>Copy</span></button>
+              <span class="visually-hidden" data-copy-status role="status" aria-live="polite"></span>
+            </div>
+          </div>
+          <template class="project-demo-template">
+            <section class="project-demo" aria-label="Pinpoint demo">
+              <video controls playsinline preload="none" width="960" height="572" poster="assets/projects/pinpoint-scan.webp" aria-label="Pinpoint scans a dashboard and reviews motion fixes">
+                <source src="assets/projects/pinpoint-scan.mp4" type="video/mp4">
+                <a href="assets/projects/pinpoint-scan.mp4">Watch the Pinpoint scan</a>
+              </video>
+            </section>
+          </template>
+          <template class="project-stack-template">
+            <ul class="project-stack" aria-label="Technology stack">
+              <li class="tech-badge tech-javascript"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/javascript.svg#mark"/></svg><span>JavaScript</span></li>
+              <li class="tech-badge tech-nodejs"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/nodejs.svg#mark"/></svg><span>Node.js</span></li>
+              <li class="tech-badge tech-vite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/vite.svg#mark"/></svg><span>Vite</span></li>
+            </ul>
+          </template>
         </article>
         <article class="prow project-card" tabindex="0" aria-labelledby="project-5" data-stamp="river" data-stamp-label="Speech, without the wait." data-stamp-side="TYPESCRIPT" data-img="assets/projects/streamssn-stamp.webp" data-alt="Illustrated cover: a flowing river beneath a mountain and red maple leaves">
           <div class="prow-media" data-stamp="river"><div class="stamp-face"><div class="stamp-heading"><span class="stamp-label">Speech, without the wait.</span><strong>StreamSSN</strong></div><div class="projx-camera"><img src="assets/projects/streamssn-stamp.webp" width="900" height="1125" alt="Illustrated cover: a flowing river beneath a mountain and red maple leaves" loading="lazy" decoding="async"></div></div></div>
@@ -481,7 +509,7 @@
   <div class="stamp-dialog-layout"><div class="stamp-dialog-visual"><div class="stamp-dialog-art" aria-hidden="true"></div><div class="stamp-dialog-stack"></div></div><div class="stamp-dialog-content"><div class="stamp-dialog-copy"></div><div class="stamp-dialog-demo"></div></div></div>
 </dialog>
 <script src="/assets/project-grid.js?v=6c53aec6eb" defer></script>
-<script src="/assets/site-fx.js?v=9a1738024b" defer></script>
+<script src="/assets/site-fx.js?v=8dd2de65d4" defer></script>
 <script src="/assets/profile-board.js?v=fae4a1b16a" defer></script>
 <script src="/assets/logo-brand.js?v=dc1ba3fbb6" defer></script>
 <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js" defer></script>
