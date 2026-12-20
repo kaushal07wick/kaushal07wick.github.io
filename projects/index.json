@@ -20,6 +20,25 @@
     "tags": ["agents", "testing", "tui", "execution"]
   },
   {
+    "name": "Folio",
+    "intro": "Edit interactive HTML slides and import PowerPoint decks on macOS and Windows.",
+    "live": "https://folio.frommybalcony.com/",
+    "image": "https://folio.frommybalcony.com/assets/folio-share.png",
+    "lang": "rust",
+    "status": "shipped",
+    "tags": ["presentations", "html", "powerpoint", "desktop"]
+  },
+  {
+    "name": "Vibe Notch",
+    "intro": "Review diffs and approve commands from your Mac’s notch. Available as an unsigned beta for Apple silicon.",
+    "repo": "https://github.com/kaushal07wick/Vibe-Notch",
+    "live": "https://vibenotch.frommybalcony.com/",
+    "image": "https://vibenotch.frommybalcony.com/assets/icon.png",
+    "lang": "swift",
+    "status": "active",
+    "tags": ["macos", "agents", "swiftui", "beta"]
+  },
+  {
     "name": "Pinpoint",
     "intro": "Select an element in your app and tell your coding agent what to change.",
     "live": "https://pinpoint.frommybalcony.com/",

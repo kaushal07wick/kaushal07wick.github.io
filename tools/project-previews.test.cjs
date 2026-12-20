@@ -237,8 +237,23 @@ test('Folio joins the main stamps with its own art, real mark, public link and c
   assert.match(cards[0],/>OsmoGrep</);const folio=cards.find(card=>card.includes('id="project-folio"'));assert.ok(folio);
   assert.match(folio,/assets\/projects\/folio-paper-stamp.webp/);
   assert.match(folio,/assets\/projects\/folio-icon.png/);
-  assert.match(folio,/HTML and PowerPoint, with local AI editing/);
+  assert.match(folio,/HTML slides and import PowerPoint decks/);
   assert.match(folio,/href="https:\/\/folio\.frommybalcony\.com\/"/);
   assert.doesNotMatch(folio,/github.com\/kaushal07wick\/folio["/]/);
   for(const tech of ['Rust','Tauri','Svelte'])assert.match(folio,new RegExp('<span>'+tech+'<'));
+});
+
+test('published desktop apps link to their sites and install sections from the details dialog', () => {
+  const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+  const projects = JSON.parse(readFileSync(resolve(root, 'projects/index.json'), 'utf8'));
+  const cards = html.match(/<article class="prow project-card"[\s\S]*?<\/article>/g);
+  for (const [name, host, anchor] of [['Folio', 'folio', '#download'], ['Vibe Notch', 'vibenotch', '#install']]) {
+    const card = cards.find(card => card.includes(`Open ${name} details`));
+    const url = `https://${host}.frommybalcony.com/`;
+    assert.equal(projects.find(p => p.name === name).live, url);
+    assert.ok(card.includes(`href="${url}"`));
+    assert.ok(card.includes(`href="${url}${anchor}"`));
+    assert.match(card, /project-detail project-release"><strong>Live<\/strong>/);
+    if (name === 'Vibe Notch') assert.match(card, /Unsigned beta/);
+  }
 });
