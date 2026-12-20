@@ -5,7 +5,7 @@ const { resolve } = require('node:path');
 const { runInNewContext } = require('node:vm');
 const source = readFileSync(resolve(__dirname, '../assets/site-motion.js'), 'utf8');
 
-function setup(reduced = false) {
+function setup(reduced = false, theme = 'light') {
   const events = {}, frames = new Map(), values = {}, classes = new Set(), media = {};
   let rect = { top: 0, height: 1000 }, next = 0;
   let clock = 0;
@@ -14,11 +14,25 @@ function setup(reduced = false) {
     getBoundingClientRect: () => ({ top: 1200 + rect.top, bottom: 1600 + rect.top, height: 400 }),
     style: { setProperty(name, value) { values[name] = value; } },
   };
-  const hero = { getBoundingClientRect: () => rect, style: { setProperty(name, value) { values[name] = value; } } };
+  const loads = [];
+  class Image {
+    dataset = {};
+    classList = new Set();
+    set src(url) { loads.push(url); }
+    get src() { return loads.at(-1); }
+    getAttribute(name) { return this[name]; }
+  }
+  const scenery = { style: {}, append(image) { this.image = image; } };
+  const toggle = { addEventListener(name, callback) { events[name] = callback; } };
+  const hero = {
+    querySelector: () => scenery,
+    getBoundingClientRect: () => rect,
+    style: { setProperty(name, value) { values[name] = value; } },
+  };
   const document = {
     hidden: false,
-    documentElement: { scrollHeight: 3000, classList: { toggle(name, enabled) { enabled ? classes.add(name) : classes.delete(name); } } },
-    querySelector: () => hero,
+    documentElement: { dataset: { theme }, scrollHeight: 3000, classList: { toggle(name, enabled) { enabled ? classes.add(name) : classes.delete(name); } } },
+    querySelector: selector => selector === '.cover' ? hero : toggle,
     querySelectorAll: () => [card],
     getElementById: () => dialog,
     addEventListener(name, callback) { events[name] = callback; },
@@ -29,7 +43,7 @@ function setup(reduced = false) {
     addEventListener(name, callback) { events[name] = callback; },
   };
   runInNewContext(source, {
-    window, document, performance: { now: () => clock },
+    window, document, Image, performance: { now: () => clock },
     matchMedia(query) {
       const state = { matches: query.includes('reduced') ? reduced : false, addEventListener(name, callback) { this.change = callback; } };
       media[query] = state; return state;
@@ -38,7 +52,8 @@ function setup(reduced = false) {
     cancelAnimationFrame(id) { frames.delete(id); },
   });
   return {
-    values, classes, frames, events, dialog, window,
+    values, classes, frames, events, dialog, window, scenery, loads,
+    portrait() { const m = media['(max-aspect-ratio:4/5)']; m.matches = true; m.change(); },
     flush(ms = 0) {
       clock += ms;
       const callbacks = [...frames.values()];
@@ -56,6 +71,26 @@ function setup(reduced = false) {
     hide(value) { document.hidden = value; events.visibilitychange(); },
   };
 }
+
+test('the hero keeps its first layer and requests the other only once before fading', () => {
+  const page = setup();
+  assert.equal(page.scenery.style.backgroundImage, 'var(--day)');
+  assert.deepEqual(page.loads, []);
+  page.events.pointerenter();
+  page.events.focus();
+  page.events.click();
+  assert.deepEqual(page.loads, ['/assets/hero-options/fuji-night.webp']);
+  assert.equal(page.scenery.image.classList.has('ready'), false);
+  page.scenery.image.onload();
+  assert.equal(page.scenery.image.classList.has('ready'), true);
+
+  const dark = setup(false, 'dark');
+  dark.portrait();
+  assert.equal(dark.scenery.style.backgroundImage, 'var(--night)');
+  assert.deepEqual(dark.loads, []);
+  dark.events.click();
+  assert.deepEqual(dark.loads, ['/assets/hero-options/fuji-day-portrait.webp']);
+});
 
 test('parallax uses one scheduled frame, clamps travel, and moves scenery slower than the page', () => {
   const page = setup();

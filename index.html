@@ -39,11 +39,14 @@
   /* cover */
   .cover{ min-height:100vh; min-height:100svh; display:flex; flex-direction:column; position:relative; z-index:2; padding:0; }
   .feat{ flex:1; margin:0; position:relative; background:var(--navy); min-height:100vh; min-height:100svh; overflow:hidden; }
-  .hero-scenery{background:center / cover no-repeat url('/assets/hero-options/fuji-day.webp')}
-  :root[data-theme="dark"] .hero-scenery{background-image:url('/assets/hero-options/fuji-night.webp')}
+  .hero-scenery{
+    --day:url('/assets/hero-options/fuji-day.webp');
+    --night:url('/assets/hero-options/fuji-night.webp');
+    background:center / cover no-repeat var(--day);
+  }
+  :root[data-theme="dark"] .hero-scenery{background-image:var(--night)}
   @media(max-aspect-ratio:4/5){
-    .hero-scenery{background-image:url('/assets/hero-options/fuji-day-portrait.webp')}
-    :root[data-theme="dark"] .hero-scenery{background-image:url('/assets/hero-options/fuji-night-portrait.webp')}
+    .hero-scenery{--day:url('/assets/hero-options/fuji-day-portrait.webp');--night:url('/assets/hero-options/fuji-night-portrait.webp')}
   }
 
   /* section header */
@@ -94,8 +97,8 @@
 <link rel="stylesheet" href="/assets/profile-board.css?v=9ce12b355a">
 <link rel="stylesheet" href="/assets/logo-brand.css?v=ddce7055e1">
 <link rel="stylesheet" href="/assets/experience.css?v=9c286a1ec8">
-<link rel="stylesheet" href="/assets/project-grid.css?v=5847d800f1">
-<link rel="stylesheet" href="/assets/site-motion.css?v=09e4a9f05d">
+<link rel="stylesheet" href="/assets/project-grid.css?v=139276c0c8">
+<link rel="stylesheet" href="/assets/site-motion.css?v=f55776f850">
 <link rel="stylesheet" href="/assets/footer.css?v=9d74b1577c">
 <link rel="stylesheet" href="/assets/collections.css?v=ad1511ea9f">
 </head>
@@ -512,7 +515,7 @@
 <script src="/assets/site-fx.js?v=2ac03aa6e7" defer></script>
 <script src="/assets/profile-board.js?v=fae4a1b16a" defer></script>
 <script src="/assets/logo-brand.js?v=dc1ba3fbb6" defer></script>
-<script src="/assets/site-motion.js?v=a5cd6776aa" defer></script>
+<script src="/assets/site-motion.js?v=eb41fe16d8" defer></script>
 <script type="module" src="/assets/footer-scene.js?v=8b1230c487"></script>
 
 </body>

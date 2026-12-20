@@ -9,6 +9,33 @@
   let frame = 0, previous = -1;
   let glide = 0, target = 0, lastFrame = 0, deadline = 0;
 
+  // Keep the first landscape visible until the other one is ready to fade in.
+  const scenery = hero.querySelector('.hero-scenery');
+  if (scenery) {
+    const dark = root.dataset.theme === 'dark';
+    scenery.style.backgroundImage = dark ? 'var(--night)' : 'var(--day)';
+    const alternate = new Image();
+    alternate.alt = '';
+    alternate.dataset.theme = dark ? 'light' : 'dark';
+    scenery.append(alternate);
+    const portrait = matchMedia('(max-aspect-ratio:4/5)');
+    function loadAlternate() {
+      const name = dark ? 'day' : 'night';
+      const url = `/assets/hero-options/fuji-${name}${portrait.matches ? '-portrait' : ''}.webp`;
+      if (alternate.getAttribute('src') !== url) alternate.src = url;
+    }
+    alternate.onload = () => alternate.classList.add('ready');
+    alternate.onerror = () => {
+      alternate.classList.remove('ready');
+      alternate.removeAttribute('src');
+    };
+    const toggle = document.querySelector('[data-theme-toggle]');
+    toggle.addEventListener('pointerenter', loadAlternate, { once: true });
+    toggle.addEventListener('focus', loadAlternate, { once: true });
+    toggle.addEventListener('click', loadAlternate);
+    portrait.addEventListener('change', () => { if (alternate.src) loadAlternate(); });
+  }
+
   function stopGlide() {
     cancelAnimationFrame(glide);
     glide = 0;
