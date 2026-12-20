@@ -8,6 +8,8 @@
   X-Frame-Options: SAMEORIGIN
 
 # HTML: always revalidate so content edits appear immediately after a push
+/
+  Cache-Control: public, max-age=0, must-revalidate
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
@@ -21,6 +23,20 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /*.js
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.mjs
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Local artwork and fonts can be reused across visits and pages.
+/assets/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/assets/*.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/assets/*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/assets/*.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/fonts/*
+  Cache-Control: public, max-age=2592000
 
 # Static media has stable filenames — cache hard for a year.
 /images/*

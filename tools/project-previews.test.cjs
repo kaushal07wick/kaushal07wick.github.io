@@ -22,7 +22,8 @@ function page(reduce = false, hasRecording = false, writeText = async () => {}, 
   }
   const artwork = element(), copy = element(), close = element(), dialog = element(), demo = element();
   const visual = element(), content = element(), stack = element();
-  const video = { pauses: 0, pause() { this.pauses++; } };
+  const video = { dataset: { poster: 'preview.webp' }, pauses: 0, pause() { this.pauses++; } };
+  demo.querySelector = () => demo.children.length ? video : null;
   demo.querySelectorAll = () => demo.children.length ? [video] : [];
   dialog.open = false; dialog.querySelector = s => ({ '.stamp-dialog-art': artwork, '.stamp-dialog-copy': copy, '.stamp-dialog-close': close, '.stamp-dialog-demo': demo, '.stamp-dialog-visual': visual, '.stamp-dialog-content': content, '.stamp-dialog-stack': stack })[s];
   dialog.showModal = () => { dialog.open = true; }; dialog.close = () => { dialog.open = false; dialog.emit('close'); };
@@ -113,11 +114,13 @@ test('denied or unavailable clipboard access leaves a retryable button and manua
 test('the recording is mounted only on open, paused on close, and absent for projects without a demo', () => {
   const p = page(false, true);
   assert.equal(p.demo.children.length, 0);
+  assert.equal(p.video.poster, undefined);
   p.dialog.scrollTop = 250;
   p.open();
   assert.equal(p.dialog.dataset.stamp, 'starfield');
   assert.equal(p.dialog.scrollTop, 0);
   assert.equal(p.demo.children[0].clonedRecording, true);
+  assert.equal(p.video.poster, 'preview.webp');
   p.dialog.close();
   assert.equal(p.video.pauses, 1);
   assert.equal(p.demo.children.length, 0);
@@ -139,7 +142,7 @@ test('the recording is mounted only on open, paused on close, and absent for pro
   assert.match(demos[0][1], /assets\/projects\/osmogrep-cli.mp4/);
   assert.match(demos[1][1], /assets\/projects\/pinpoint-scan.mp4/);
   assert.equal((html.match(/<video\b/g) || []).length, demos.length);
-  assert.match(html, /id="projectDialog"[^>]*data-lenis-prevent/);
+  assert.match(html, /<dialog [^>]*id="projectDialog"/);
 });
 
 test('opening a stamp clones its art and details, names the native dialog, and detaches its source', () => {
@@ -148,6 +151,7 @@ test('opening a stamp clones its art and details, names the native dialog, and d
   assert.equal(p.previewCalls[0],p.dialog);
   assert.equal(p.artwork.dataset.stamp, 'starfield');
   assert.equal(p.artwork.children[0].originalArtwork, true);
+  assert.ok(p.artwork.animations[0].options.duration < 100);
   assert.equal(p.copy.children[0].title.id, 'projectDialogTitle');
   assert.equal(p.title.id, 'original-project');
   assert.equal(p.copy.children[0].source, 'retained-project-description-and-links');

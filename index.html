@@ -7,18 +7,16 @@
 <script src="/assets/theme.js?v=3"></script>
 <title>Kaushal Choudhary — ML Engineer</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=fold1" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/site-fx.css?v=8ce2bb8ebf" />
+<link rel="preload" href="/fonts/SpaceMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site-fx.css?v=402f7aeae9" />
 <style>
   *{ margin:0; padding:0; box-sizing:border-box; }
   :root{
     --paper:#ffffff; --paper2:#ffffff; --ink:#16130d; --ac:#ff5a3c; --navy:#182a54;
     --muted:#8a7c5e; --rule:rgba(22,19,13,.16);
-    --disp:'Instrument Serif',serif; --grot:'Bricolage Grotesque',sans-serif; --mono:'Space Mono',monospace;
+    --grot:'Bricolage Grotesque',sans-serif; --mono:HeroSpace,monospace;
   }
-  html{ scroll-behavior:smooth; }
+  @font-face{font-family:'Bricolage Grotesque';src:url('/fonts/BricolageGrotesque.woff2') format('woff2');font-weight:200 800;font-display:swap}
   body{ font-family:var(--grot); background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; position:relative; overflow-x:hidden; }
   a{ color:inherit; }
   .wrap{ max-width:1120px; margin:0 auto; padding:0 clamp(24px,6vw,80px); }
@@ -27,7 +25,7 @@
   /* nav */
   nav{ position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
     padding:15px clamp(24px,6vw,80px); color:#fff; background:rgba(var(--nav-rgb,176,76,37),var(--nav-opacity,0));
-    transition:background .15s linear; }
+    transition:background 64ms linear; }
   nav .logo{ display:inline-flex; align-items:center; gap:9px; font-family:var(--grot); font-weight:650; font-size:17px; letter-spacing:-.02em; text-decoration:none; }
   nav .logo sup{ align-self:flex-start; margin:5px 0 0 -5px; font:6px/1 var(--grot); opacity:.7; }
   .nav-seal{ display:block; width:16px; height:16px; flex:none; opacity:.88; }
@@ -35,13 +33,18 @@
   nav .links{ display:flex; align-items:center; gap:30px; font-family:var(--mono); font-size:12px; letter-spacing:.04em; }
   nav .links a{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:32px; min-height:44px; text-decoration:none; position:relative; }
   nav a:focus-visible{ outline:2px solid #fff; outline-offset:6px; }
-  nav .links a::after{ content:""; position:absolute; left:0; bottom:-3px; width:0; height:1.5px; background:currentColor; transition:width .32s cubic-bezier(.2,.8,.2,1); }
+  nav .links a::after{ content:""; position:absolute; left:0; bottom:-3px; width:0; height:1.5px; background:currentColor; transition:width 64ms cubic-bezier(.2,.8,.2,1); }
   nav .links a:hover::after{ width:100%; }
 
   /* cover */
   .cover{ min-height:100vh; min-height:100svh; display:flex; flex-direction:column; position:relative; z-index:2; padding:0; }
   .feat{ flex:1; margin:0; position:relative; background:var(--navy); min-height:100vh; min-height:100svh; overflow:hidden; }
-  .featimg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero-scenery{background:center / cover no-repeat url('/assets/hero-options/fuji-day.webp')}
+  :root[data-theme="dark"] .hero-scenery{background-image:url('/assets/hero-options/fuji-night.webp')}
+  @media(max-aspect-ratio:4/5){
+    .hero-scenery{background-image:url('/assets/hero-options/fuji-day-portrait.webp')}
+    :root[data-theme="dark"] .hero-scenery{background-image:url('/assets/hero-options/fuji-night-portrait.webp')}
+  }
 
   /* section header */
   .shead{ display:flex; align-items:baseline; gap:16px; border-top:2px solid var(--ink); padding-top:13px; margin-bottom:clamp(30px,4vw,54px); }
@@ -52,7 +55,7 @@
   .shead .rt{ margin-left:auto; font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--muted); }
 
   /* About */
-  @font-face{font-family:ProfileMono;src:url('/fonts/GeistMono.ttf') format('truetype');font-weight:100 900;font-display:swap;}
+  @font-face{font-family:ProfileMono;src:url('/fonts/GeistMono.woff2') format('woff2');font-weight:100 900;font-display:swap;}
   #about{scroll-margin-top:90px;--profile-font:ProfileMono,monospace;}
   .profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,72px);align-items:center;}
   .profile-label{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;font:500 10px/1.5 var(--profile-font);letter-spacing:.08em;text-transform:uppercase;color:var(--secondary);}
@@ -73,7 +76,7 @@
   @keyframes kb{ from{ transform:scale(1.06); } to{ transform:scale(1.16) translate(-1.5%,1%); } }
   @keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(3px); } }
   @keyframes spin{ from{ transform:rotate(0); } to{ transform:rotate(360deg); } }
-  .reveal{ opacity:0; transform:translateY(20px); transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal{ opacity:0; transform:translateY(20px); transition:opacity 64ms cubic-bezier(.2,.8,.2,1), transform 64ms cubic-bezier(.2,.8,.2,1); }
   .reveal.in{ opacity:1; transform:none; }
 
   @media(max-width:800px){
@@ -87,15 +90,14 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/theme.css?v=5">
-<link rel="stylesheet" href="/assets/hero-type.css?v=03027f4fbb">
+<link rel="stylesheet" href="/assets/hero-type.css?v=a7e504f202">
 <link rel="stylesheet" href="/assets/profile-board.css?v=9ce12b355a">
 <link rel="stylesheet" href="/assets/logo-brand.css?v=ddce7055e1">
-<link rel="stylesheet" href="/assets/experience.css?v=e64a5f5b63">
-<link rel="stylesheet" href="/assets/project-grid.css?v=b2ffde74df">
-<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css">
-<link rel="stylesheet" href="/assets/site-motion.css?v=38da046753">
+<link rel="stylesheet" href="/assets/experience.css?v=9c286a1ec8">
+<link rel="stylesheet" href="/assets/project-grid.css?v=5847d800f1">
+<link rel="stylesheet" href="/assets/site-motion.css?v=09e4a9f05d">
 <link rel="stylesheet" href="/assets/footer.css?v=9d74b1577c">
-<link rel="stylesheet" href="/assets/collections.css?v=39799ddb01">
+<link rel="stylesheet" href="/assets/collections.css?v=ad1511ea9f">
 </head>
 <body>
 
@@ -130,9 +132,7 @@
 <!-- COVER -->
 <header class="cover" id="top">
   <div class="feat">
-    <div class="hero-scenery">
-      <img class="featimg hero-day" src="assets/hero-options/04-copper-fuji-dither.webp" width="1672" height="941" alt="Dithered illustration of Mount Fuji"><img class="featimg hero-night" src="assets/hero-options/06-fuji-night-dither.webp" width="1672" height="941" alt="" aria-hidden="true" loading="eager">
-    </div>
+    <div class="hero-scenery" role="img" aria-label="Dithered illustration of Mount Fuji"></div>
     <div class="hero-type-panel type-space">
       <h1>Forward-deployed<br>ML engineering.<br>Production inference.</h1>
       <p class="hero-type-summary">Native desktop apps for work and play.</p>
@@ -264,7 +264,7 @@
         <div class="project-featured">
           <div class="project-column">
             <article class="prow project-card" tabindex="0" aria-labelledby="project-1" data-stamp="starfield" data-img="assets/projects/osmogrep-heron.webp">
-          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="assets/projects/osmogrep-heron.webp" width="1000" height="1250" alt="Moonlit heron, vermilion observatory and gold constellations on bottle-green ink" loading="lazy" decoding="async"><div class="stamp-issue" aria-hidden="true"><span>01</span><span>26</span></div><div class="stamp-heading"><span class="stamp-label">A coding partner. In your terminal.</span><strong>OsmoGrep</strong></div></div></div>
+          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="assets/projects/osmogrep-heron.webp" width="840" height="1050" alt="Moonlit heron, vermilion observatory and gold constellations on bottle-green ink" loading="lazy" decoding="async"><div class="stamp-issue" aria-hidden="true"><span>01</span><span>26</span></div><div class="stamp-heading"><span class="stamp-label">A coding partner. In your terminal.</span><strong>OsmoGrep</strong></div></div></div>
           <button class="stamp-open" type="button" aria-label="Open OsmoGrep details">Details ↗</button>
           <div class="project-info">
           <div class="prow-head"><span class="project-detail project-mark"><img src="assets/projects/osmogrep-mark.svg" width="28" height="26" alt="" loading="lazy"></span><h3 id="project-1">OsmoGrep</h3></div>
@@ -277,11 +277,11 @@
             <span class="visually-hidden" data-copy-status role="status" aria-live="polite"></span>
           </div>
           </div>
-        <template class="project-demo-template"><section class="project-demo" aria-label="OsmoGrep demo"><figure><video controls playsinline preload="none" width="1920" height="1094" poster="assets/projects/osmogrep-cli-poster.jpg" aria-label="OsmoGrep terminal walkthrough"><source src="assets/projects/osmogrep-cli.mp4" type="video/mp4"><a href="assets/projects/osmogrep-cli.mp4">Open the terminal recording</a></video></figure></section></template>
+        <template class="project-demo-template"><section class="project-demo" aria-label="OsmoGrep demo"><figure><video controls playsinline preload="none" width="1920" height="1094" data-poster="assets/projects/osmogrep-cli-poster.jpg" aria-label="OsmoGrep terminal walkthrough"><source src="assets/projects/osmogrep-cli.mp4" type="video/mp4"><a href="assets/projects/osmogrep-cli.mp4">Open the terminal recording</a></video></figure></section></template>
         <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-rust"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/rust.svg#mark"/></svg><span>Rust</span></li><li class="tech-badge tech-nextjs"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/nextjs.svg#mark"/></svg><span>Next.js</span></li><li class="tech-badge tech-e2b"><img src="assets/tech/e2b.png" alt="" width="31" height="14" loading="lazy"><span class="visually-hidden">E2B</span></li></ul></template>
         </article>
             <article class="prow project-card" tabindex="0" aria-labelledby="project-2" data-stamp="edition" data-img="/assets/stamps/roman/coral.webp">
-          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="/assets/stamps/roman/coral.webp" width="1400" height="788" alt="Dithered Roman equestrian statue on coral sky" loading="lazy" decoding="async"><div class="stamp-heading"><span class="stamp-label">One workspace. Everything connected.</span><strong>Antimatter</strong></div></div></div>
+          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="/assets/stamps/roman/coral.webp" width="1152" height="649" alt="Dithered Roman equestrian statue on coral sky" loading="lazy" decoding="async"><div class="stamp-heading"><span class="stamp-label">One workspace. Everything connected.</span><strong>Antimatter</strong></div></div></div>
           <button class="stamp-open" type="button" aria-label="Open Antimatter details">Details ↗</button>
           <div class="project-info">
           <div class="prow-head"><span class="project-detail project-mark"><img src="assets/projects/antimatter-icon.png" width="40" height="40" alt="" loading="lazy"></span><h3 id="project-2">Antimatter</h3></div>
@@ -293,7 +293,7 @@
           </div>
           <div class="project-column">
             <article class="prow project-card" tabindex="0" aria-labelledby="project-folio" data-stamp="folio" data-img="assets/projects/folio-paper-stamp.webp">
-          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="assets/projects/folio-paper-stamp.webp" width="1000" height="1250" alt="Ivory paper sheets unfolding into sculptural sails against an amber sun and charcoal ink" loading="lazy" decoding="async"><div class="stamp-issue" aria-hidden="true"><span>02</span><span>26</span></div><div class="stamp-heading"><span class="stamp-label">Give your ideas a stage.</span><strong>Folio</strong></div></div></div>
+          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="assets/projects/folio-paper-stamp.webp" width="840" height="1050" alt="Ivory paper sheets unfolding into sculptural sails against an amber sun and charcoal ink" loading="lazy" decoding="async"><div class="stamp-issue" aria-hidden="true"><span>02</span><span>26</span></div><div class="stamp-heading"><span class="stamp-label">Give your ideas a stage.</span><strong>Folio</strong></div></div></div>
           <button class="stamp-open" type="button" aria-label="Open Folio details">Details ↗</button>
           <div class="project-info">
             <div class="prow-head"><span class="project-detail project-mark"><img src="assets/projects/folio-icon.png" width="40" height="40" alt="" loading="lazy"></span><h3 id="project-folio">Folio</h3></div>
@@ -303,7 +303,7 @@
           <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-rust"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/rust.svg#mark"/></svg><span>Rust</span></li><li class="tech-badge tech-tauri"><svg class="detail-icon" aria-hidden="true"><use href="#pd-window"/></svg><span>Tauri</span></li><li class="tech-badge tech-svelte"><svg class="detail-icon" aria-hidden="true"><use href="#pd-terminal"/></svg><span>Svelte</span></li></ul></template>
         </article>
             <article class="prow project-card" tabindex="0" aria-labelledby="project-3" data-stamp="noir" data-img="/assets/stamps/roman/midnight.webp">
-          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="/assets/stamps/roman/midnight.webp" width="1400" height="788" alt="Roman columns under a blue starry night sky" loading="lazy" decoding="async"><div class="stamp-heading"><span class="stamp-label">Small notch. Big picture.</span><strong>Vibe Notch</strong></div></div></div>
+          <div class="prow-media"><div class="stamp-face"><img class="stamp-art" src="/assets/stamps/roman/midnight.webp" width="1152" height="649" alt="Roman columns under a blue starry night sky" loading="lazy" decoding="async"><div class="stamp-heading"><span class="stamp-label">Small notch. Big picture.</span><strong>Vibe Notch</strong></div></div></div>
           <button class="stamp-open" type="button" aria-label="Open Vibe Notch details">Details ↗</button>
           <div class="project-info">
           <div class="prow-head"><span class="project-detail project-mark"><img src="assets/projects/vibe-notch-icon.png" width="40" height="40" alt="" loading="lazy"></span><h3 id="project-3">Vibe Notch</h3></div>
@@ -318,7 +318,7 @@
         <article class="prow project-card" id="pinpoint" tabindex="0" aria-labelledby="project-4" data-stamp="kingfisher" data-img="assets/projects/pinpoint-kingfisher.webp">
           <div class="prow-media">
             <div class="stamp-face">
-              <img class="stamp-art" src="assets/projects/pinpoint-kingfisher.webp" width="1000" height="1250" alt="A kingfisher diving toward gold ripples beneath a vermilion sun" loading="lazy" decoding="async">
+              <img class="stamp-art" src="assets/projects/pinpoint-kingfisher.webp" width="840" height="1050" alt="A kingfisher diving toward gold ripples beneath a vermilion sun" loading="lazy" decoding="async">
               <div class="stamp-heading"><strong>Pinpoint</strong></div>
             </div>
           </div>
@@ -340,7 +340,7 @@
           </div>
           <template class="project-demo-template">
             <section class="project-demo" aria-label="Pinpoint demo">
-              <video controls playsinline preload="none" width="960" height="572" poster="assets/projects/pinpoint-scan.webp" aria-label="Pinpoint scans a dashboard and reviews motion fixes">
+              <video controls playsinline preload="none" width="960" height="572" data-poster="assets/projects/pinpoint-scan.webp" aria-label="Pinpoint scans a dashboard and reviews motion fixes">
                 <source src="assets/projects/pinpoint-scan.mp4" type="video/mp4">
                 <a href="assets/projects/pinpoint-scan.mp4">Watch the Pinpoint scan</a>
               </video>
@@ -355,7 +355,7 @@
           </template>
         </article>
         <article class="prow project-card" tabindex="0" aria-labelledby="project-5" data-stamp="river" data-stamp-label="Speech, without the wait." data-stamp-side="TYPESCRIPT" data-img="assets/projects/streamssn-stamp.webp" data-alt="Illustrated cover: a flowing river beneath a mountain and red maple leaves">
-          <div class="prow-media" data-stamp="river"><div class="stamp-face"><div class="stamp-heading"><span class="stamp-label">Speech, without the wait.</span><strong>StreamSSN</strong></div><div class="projx-camera"><img src="assets/projects/streamssn-stamp.webp" width="900" height="1125" alt="Illustrated cover: a flowing river beneath a mountain and red maple leaves" loading="lazy" decoding="async"></div></div></div>
+          <div class="prow-media" data-stamp="river"><div class="stamp-face"><div class="stamp-heading"><span class="stamp-label">Speech, without the wait.</span><strong>StreamSSN</strong></div><div class="projx-camera"><img src="assets/projects/streamssn-stamp.webp" width="840" height="1050" alt="Illustrated cover: a flowing river beneath a mountain and red maple leaves" loading="lazy" decoding="async"></div></div></div>
           <button class="stamp-open" type="button" aria-label="Open StreamSSN details">Details ↗</button>
           <div class="project-info">
           <div class="prow-head"><span class="project-detail project-mark"><svg class="detail-icon" aria-hidden="true"><use href="#pd-audio"/></svg></span><h3 id="project-5">StreamSSN</h3></div>
@@ -366,7 +366,7 @@
         <template class="project-stack-template"><ul class="project-stack" aria-label="Technology stack"><li class="tech-badge tech-python"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/python.svg#mark"/></svg><span>Python</span></li><li class="tech-badge tech-nextjs"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/nextjs.svg#mark"/></svg><span>Next.js</span></li><li class="tech-badge tech-fastapi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/fastapi.svg#mark"/></svg><span>FastAPI</span></li><li class="tech-badge tech-whisper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/tech/whisper.svg#mark"/></svg><span>Faster-Whisper</span></li></ul></template>
         </article>
         <article class="prow project-card" tabindex="0" aria-labelledby="project-6" data-stamp="tiger" data-stamp-label="Know where the tokens go." data-stamp-side="PYTHON" data-img="assets/projects/litellm-stamp.webp" data-alt="Illustrated cover: an amber tiger among peonies and midnight clouds">
-          <div class="prow-media" data-stamp="tiger"><div class="stamp-face"><div class="stamp-heading"><span class="stamp-label">Know where the tokens go.</span><strong>LiteLLM Aggregator</strong></div><div class="projx-camera"><img src="assets/projects/litellm-stamp.webp" width="900" height="1125" alt="Illustrated cover: an amber tiger among peonies and midnight clouds" loading="lazy" decoding="async"></div></div></div>
+          <div class="prow-media" data-stamp="tiger"><div class="stamp-face"><div class="stamp-heading"><span class="stamp-label">Know where the tokens go.</span><strong>LiteLLM Aggregator</strong></div><div class="projx-camera"><img src="assets/projects/litellm-stamp.webp" width="840" height="1050" alt="Illustrated cover: an amber tiger among peonies and midnight clouds" loading="lazy" decoding="async"></div></div></div>
           <button class="stamp-open" type="button" aria-label="Open LiteLLM Aggregator details">Details ↗</button>
           <div class="project-info">
           <div class="prow-head"><span class="project-detail project-mark"><svg class="detail-icon" aria-hidden="true"><use href="#pd-chart"/></svg></span><h3 id="project-6">LiteLLM Aggregator</h3></div>
@@ -386,7 +386,7 @@
   <div class="wrap">
     <div class="experience-intro reveal">
       <div class="experience-intro-copy"><div class="postal-heading"><span class="postal-number">02</span><h2>Experience</h2></div><h3>From the first conversation<br>to the system running live.</h3><p>Customer-facing engineering across model training, distributed systems, edge deployment, and the interfaces that connect them. From the first deployment through daily operation.</p></div>
-      <figure class="experience-art"><div class="experience-art-window postage-edge"><img src="assets/experience/coastal-ruins-selected.webp" width="1600" height="900" alt="Dithered coastal ruins above a blue sea beneath a peach-colored sky" loading="lazy" decoding="async"></div></figure>
+      <figure class="experience-art"><div class="experience-art-window postage-edge"><img src="assets/experience/coastal-ruins-selected.webp" width="1280" height="720" alt="Dithered coastal ruins above a blue sea beneath a peach-colored sky" loading="lazy" decoding="async"></div></figure>
     </div>
     <div class="work-history">
       <article class="work-role reveal" data-company="wiredleap" aria-labelledby="work-role-1">
@@ -504,16 +504,15 @@
   </div>
 </footer>
 
-<dialog class="stamp-dialog" id="projectDialog" aria-labelledby="projectDialogTitle" data-lenis-prevent>
+<dialog class="stamp-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
   <button class="stamp-dialog-close" type="button" aria-label="Close project details" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
   <div class="stamp-dialog-layout"><div class="stamp-dialog-visual"><div class="stamp-dialog-art" aria-hidden="true"></div><div class="stamp-dialog-stack"></div></div><div class="stamp-dialog-content"><div class="stamp-dialog-copy"></div><div class="stamp-dialog-demo"></div></div></div>
 </dialog>
-<script src="/assets/project-grid.js?v=6c53aec6eb" defer></script>
-<script src="/assets/site-fx.js?v=8dd2de65d4" defer></script>
+<script src="/assets/project-grid.js?v=3add9630c1" defer></script>
+<script src="/assets/site-fx.js?v=2ac03aa6e7" defer></script>
 <script src="/assets/profile-board.js?v=fae4a1b16a" defer></script>
 <script src="/assets/logo-brand.js?v=dc1ba3fbb6" defer></script>
-<script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js" defer></script>
-<script src="/assets/site-motion.js?v=8564e1dd22" defer></script>
+<script src="/assets/site-motion.js?v=a5cd6776aa" defer></script>
 <script type="module" src="/assets/footer-scene.js?v=8b1230c487"></script>
 
 </body>

@@ -13,7 +13,7 @@
 .work-role[data-company="quartermaster"]{--work-ink:#f8f5ec;--work-tint:#27282b;--work-accent:#54535d}
 .work-role[data-company="lancedb"]{--work-ink:#291b15;--work-tint:#ff5c2b;--work-accent:#b93815}
 .work-role[data-company="fisclouds"]{--work-ink:#fff;--work-tint:#1254ff;--work-accent:#1254e8}
-.company-stamp{display:flex;flex-direction:column;align-items:start;gap:8px;width:100%;min-height:142px;padding:14px 15px 12px;background:var(--work-tint);color:var(--work-ink);text-decoration:none;transition:transform .8s cubic-bezier(.16,1,.3,1),background .3s}
+.company-stamp{display:flex;flex-direction:column;align-items:start;gap:8px;width:100%;min-height:142px;padding:14px 15px 12px;background:var(--work-tint);color:var(--work-ink);text-decoration:none;transition:transform 72ms cubic-bezier(.16,1,.3,1),background 72ms}
 a.company-stamp:hover,a.company-stamp:focus-visible{transform:translateY(-4px) rotate(-1deg)}
 .company-stamp:focus-visible{outline:2px solid currentColor;outline-offset:-9px}
 .company-stamp-top,.company-stamp-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font:500 9px/1.4 ProfileMono,monospace}

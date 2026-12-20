@@ -9,7 +9,7 @@
   // ---------- scroll reveal ----------
   const obs = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); }
-  }), { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  }), { rootMargin: "0px 0px 80px" });
   window.fxObserve = function (root) {
     (root || document).querySelectorAll(".reveal:not(.in), .fx-rise:not(.in)").forEach((el) => obs.observe(el));
   };
@@ -264,20 +264,19 @@
 
   // ---------- custom cursor ----------
   const root = document.documentElement;
-  root.classList.add("fx-on");
   const dot  = document.createElement("div"); dot.className  = "fx-dot";
   const ring = document.createElement("div"); ring.className = "fx-ring";
   document.body.append(ring, dot);
 
-  let mx = innerWidth / 2, my = innerHeight / 2;
-  let dx = mx, dy = my, rx = mx, ry = my;
-
-  addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; root.classList.remove("fx-hidden"); }, { passive: true });
-  document.addEventListener("mouseleave", () => root.classList.add("fx-hidden"));
-  document.addEventListener("mouseenter", () => root.classList.remove("fx-hidden"));
+  addEventListener("mousemove", (event) => {
+    const position = `translate3d(${event.clientX}px,${event.clientY}px,0)`;
+    dot.style.transform = ring.style.transform = position;
+    if (!root.classList.contains("fx-on")) root.classList.add("fx-on");
+  }, { passive: true });
+  document.addEventListener("mouseleave", () => root.classList.remove("fx-on"));
   addEventListener("mousedown", () => root.classList.add("fx-down"));
   addEventListener("mouseup",   () => root.classList.remove("fx-down"));
-  addEventListener("blur",      () => root.classList.add("fx-hidden"));
+  addEventListener("blur",      () => root.classList.remove("fx-on", "fx-down"));
 
   const HOVER = "a,button,select,summary,.os-item,.prow,.col,.role,.erow,.cap,.tool,.btn,.copy-btn,[data-cursor]";
   const TEXT  = "input,textarea,[contenteditable=''],[contenteditable=true]";
@@ -285,12 +284,4 @@
     root.classList.toggle("fx-hover", !!(e.target.closest && e.target.closest(HOVER)));
     root.classList.toggle("fx-text",  !!(e.target.closest && e.target.closest(TEXT)));
   });
-
-  (function loop() {
-    dx += (mx - dx) * 0.38; dy += (my - dy) * 0.38;   // dot: snappy
-    rx += (mx - rx) * 0.17; ry += (my - ry) * 0.17;   // ring: trails
-    dot.style.transform  = `translate(${dx}px,${dy}px)`;
-    ring.style.transform = `translate(${rx}px,${ry}px)`;
-    requestAnimationFrame(loop);
-  })();
 })();

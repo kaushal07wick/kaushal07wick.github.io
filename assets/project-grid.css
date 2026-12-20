@@ -10,7 +10,7 @@
 .project-column:last-child{align-self:stretch}
 .project-card,.stamp-dialog-art,.stamp-dialog,.postage-edge{mask-image:radial-gradient(circle at 50% 0,transparent 4px,#000 4.6px),radial-gradient(circle at 50% 100%,transparent 4px,#000 4.6px),radial-gradient(circle at 0 50%,transparent 4px,#000 4.6px),radial-gradient(circle at 100% 50%,transparent 4px,#000 4.6px);mask-size:18px 100%,18px 100%,100% 18px,100% 18px;mask-repeat:repeat-x,repeat-x,repeat-y,repeat-y;mask-composite:intersect}
 .project-card,.stamp-dialog-art{--card-paper:#0e2922;--card-ink:#fff4df;position:relative;isolation:isolate;background:var(--card-paper);color:var(--card-ink);font-family:ProfileMono,monospace}
-.project-card{width:100%;aspect-ratio:4/5;min-width:0;overflow:hidden;transition:opacity .4s,transform .7s cubic-bezier(.16,1,.3,1)}
+.project-card{width:100%;aspect-ratio:4/5;min-width:0;overflow:hidden;transition:opacity 64ms,transform 72ms cubic-bezier(.3,0,.2,1)}
 .project-card:is([data-stamp="edition"],[data-stamp="noir"]){aspect-ratio:1400/788}
 .project-card[data-stamp="noir"]{flex:1;aspect-ratio:auto}
 [data-stamp="folio"]{--card-paper:#211c18;--card-ink:#fff5e3}
@@ -23,14 +23,14 @@
 [data-stamp="tiger"]{--card-paper:#991d1c;--card-ink:#fff0cf}
 .prow-media,.stamp-face,.projx-camera{position:absolute;inset:0}
 .stamp-art,.projx-camera img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:none;filter:none}
-.stamp-heading{position:absolute;inset:auto 22px 25px;z-index:2;display:flex;flex-direction:column;gap:8px;color:#fff;transition:transform .95s cubic-bezier(.16,1,.3,1)}
+.stamp-heading{position:absolute;inset:auto 22px 25px;z-index:2;display:flex;flex-direction:column;gap:8px;color:#fff;transition:transform 72ms cubic-bezier(.3,0,.2,1)}
 .stamp-heading strong{font:650 clamp(20px,2.4vw,31px)/1.1 ProfileMono,monospace;letter-spacing:-.055em;overflow-wrap:anywhere}
 .stamp-label{font:500 9px/1.5 ProfileMono,monospace;max-width:28ch}
 [data-stamp="starfield"] .stamp-heading,[data-stamp="folio"] .stamp-heading{inset:auto 28px 26px}
 [data-stamp="starfield"] .stamp-heading strong,[data-stamp="folio"] .stamp-heading strong{font-size:clamp(28px,3vw,38px)}
 .stamp-issue{position:absolute;inset:19px 24px auto;z-index:3;display:flex;justify-content:space-between;color:#fff4df;font:500 9px/1 ProfileMono,monospace}
 [data-stamp="edition"] .stamp-heading,[data-stamp="noir"] .stamp-heading{inset:auto 24px 25px}
-.project-info{position:absolute;inset:auto 22px 24px;z-index:4;padding:0;background:transparent;border:0;box-shadow:none;color:#fff;opacity:1;transform:none;pointer-events:none;transition:bottom .85s cubic-bezier(.16,1,.3,1)}
+.project-info{position:absolute;inset:auto 22px 24px;z-index:4;padding:0;background:transparent;border:0;box-shadow:none;color:#fff;opacity:1;transform:none;pointer-events:none;transition:bottom 72ms cubic-bezier(.3,0,.2,1)}
 .project-card:is(:hover,:focus-within) .project-info{bottom:56px;pointer-events:auto}
 .project-card .stamp-heading{display:none}
 .project-card .project-info :is(h3,p,.ptag,a,span){color:#fff}
@@ -40,7 +40,7 @@
 .prow-links{display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px;font:500 10px/1.4 ProfileMono,monospace}
 .prow-links a{display:inline-flex;align-items:center;min-height:30px;color:inherit;text-decoration:none;text-underline-offset:5px}.prow-links a:hover{text-decoration:underline}.prow-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .project-card .prow-links{display:none}
-.stamp-open{position:absolute;right:20px;bottom:17px;z-index:5;min-height:30px;min-width:44px;padding:0;border:0;background:none;color:#fff;font:500 10px/1.4 ProfileMono,monospace;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .4s,transform .85s cubic-bezier(.16,1,.3,1)}
+.stamp-open{position:absolute;right:20px;bottom:17px;z-index:5;min-height:30px;min-width:44px;padding:0;border:0;background:none;color:#fff;font:500 10px/1.4 ProfileMono,monospace;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity 64ms,transform 72ms cubic-bezier(.3,0,.2,1)}
 .project-card:is(:hover,:focus-within) .stamp-open{opacity:1;pointer-events:auto;transform:none}.stamp-open:hover{text-decoration:underline;text-underline-offset:4px}
 .project-card[data-stamp="starfield"] .stamp-open{bottom:16px;right:28px}
 .project-card:focus-visible{outline:2px solid var(--card-ink);outline-offset:-10px}.stamp-open:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -56,10 +56,10 @@ html:has(.stamp-dialog[open]){overflow:hidden}
 .stamp-dialog[data-stamp="kingfisher"]{--detail-accent:#ac3915;--detail-tint:#fae6da}
 .stamp-dialog[data-stamp="river"]{--detail-accent:#28616b;--detail-tint:#e5ece9}
 .stamp-dialog[data-stamp="tiger"]{--detail-accent:#943b2d;--detail-tint:#f1e5dc}
-.stamp-dialog::backdrop{background:#090b10bd;backdrop-filter:blur(14px)}
+.stamp-dialog::backdrop{background:#090b10c9}
 html.fx-on .stamp-dialog,html.fx-on .stamp-dialog *,.stamp-dialog::backdrop{cursor:auto!important}html.fx-on .stamp-dialog :is(button,a){cursor:pointer!important}
 .stamp-dialog a:focus-visible,.stamp-dialog button:focus-visible{outline:2px solid var(--detail-accent);outline-offset:4px}
-.stamp-dialog-close{position:absolute;top:12px;right:16px;display:grid;place-items:center;width:36px;height:36px;min-width:44px;min-height:44px;padding:0;border:1px solid #24251f25;border-radius:50%;background:#fffdf7;color:#30372d;cursor:pointer;transition:background .2s,color .2s,transform .25s;z-index:2}
+.stamp-dialog-close{position:absolute;top:12px;right:16px;display:grid;place-items:center;width:36px;height:36px;min-width:44px;min-height:44px;padding:0;border:1px solid #24251f25;border-radius:50%;background:#fffdf7;color:#30372d;cursor:pointer;transition:background 64ms,color 64ms,transform 64ms;z-index:2}
 .stamp-dialog-close svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 .stamp-dialog-close:hover{background:var(--detail-accent);color:#fffdf7;transform:rotate(90deg)}
 .stamp-dialog-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);align-items:start;gap:clamp(28px,4vw,46px)}
@@ -72,7 +72,7 @@ html.fx-on .stamp-dialog,html.fx-on .stamp-dialog *,.stamp-dialog::backdrop{curs
 .stamp-dialog-copy .prow-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.stamp-dialog-copy .prow-head h3{font:650 clamp(26px,3vw,36px)/1.12 ProfileMono,monospace;letter-spacing:-.065em;overflow-wrap:anywhere;min-width:0;flex:1}
 .stamp-dialog-copy .project-info>p{font:400 14px/1.8 ProfileMono,monospace;margin:22px 0;color:#43483d}
 .stamp-dialog-copy .prow-links{gap:10px;font:500 11px/1.3 ProfileMono,monospace;margin:22px 0 0}
-.stamp-dialog-copy .prow-links a{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:44px;padding:0 16px;border:1px solid #24251f35;border-radius:8px;color:#30332b;background:transparent;text-decoration:none;transition:transform .25s,background .25s,box-shadow .25s}
+.stamp-dialog-copy .prow-links a{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:44px;padding:0 16px;border:1px solid #24251f35;border-radius:8px;color:#30332b;background:transparent;text-decoration:none;transition:transform 64ms,background 64ms,box-shadow 64ms}
 .stamp-dialog-copy .prow-links a:first-child{background:var(--detail-accent);color:#fffdf6;border-color:var(--detail-accent);box-shadow:0 2px 0 #24251f13}
 .stamp-dialog-copy .prow-links a:hover{transform:translateY(-2px);box-shadow:0 4px 10px #24251f12}.stamp-dialog-copy .prow-links .ico{width:18px;height:18px}.stamp-dialog-copy .prow-links .detail-icon{width:16px;height:16px}
 .stamp-dialog-stack{margin-top:16px}
@@ -96,7 +96,7 @@ html.fx-on .stamp-dialog,html.fx-on .stamp-dialog *,.stamp-dialog::backdrop{curs
 .stamp-dialog .project-terminal button:focus-visible{outline-color:#bce7ce;outline-offset:-2px}
 .stamp-dialog-demo:empty{display:none}.project-demo{margin-top:24px}.project-demo figure{margin:0;min-width:0}
 .project-demo video{display:block;width:100%;height:auto;background:#09090b;border-radius:9px;border:1px solid #24251f28}
-@media(min-width:651px){.stamp-dialog[open] .stamp-dialog-copy{animation:project-notes-in .6s cubic-bezier(.16,1,.3,1) both}@keyframes project-notes-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+@media(min-width:651px){.stamp-dialog[open] .stamp-dialog-copy{animation:project-notes-in 40ms ease-out both}@keyframes project-notes-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}}
 @media(max-width:1050px){
  .project-bento,.project-featured,.project-column{gap:20px}
  .project-card .project-info>p{font-size:12px}
@@ -114,13 +114,13 @@ html.fx-on .stamp-dialog,html.fx-on .stamp-dialog *,.stamp-dialog::backdrop{curs
  .stamp-dialog{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:58px 22px 28px}.stamp-dialog-close{top:10px;right:13px}.stamp-dialog-layout{grid-template-columns:1fr;gap:26px}.stamp-dialog-visual{position:relative;top:auto;width:min(100%,270px);margin:auto}.stamp-dialog-art{width:100%}.stamp-dialog-copy .prow-head h3{font-size:clamp(24px,6vw,32px)}.stamp-dialog-copy .project-info>p{font-size:13px}.project-terminal{padding-left:12px;gap:8px}.stamp-dialog .project-info .project-terminal code{font-size:11px}
 
 }
-@media(prefers-reduced-motion:reduce){.project-card,.project-info,.project-card .project-info>p,.stamp-heading,.stamp-open,.project-card .prow-links{transition:none!important;transform:none!important}.stamp-dialog::backdrop{backdrop-filter:none}.stamp-dialog[open] .stamp-dialog-copy{animation:none}.stamp-dialog-copy .prow-links a,.stamp-dialog-close{transition:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.project-card,.project-info,.project-card .project-info>p,.stamp-heading,.stamp-open,.project-card .prow-links{transition:none!important;transform:none!important}.stamp-dialog[open] .stamp-dialog-copy{animation:none}.stamp-dialog-copy .prow-links a,.stamp-dialog-close{transition:none;transform:none}}
 
 .project-card .project-info .prow-head{display:flex}
 .project-card .prow-head h3{font-size:clamp(23px,2.4vw,31px)}
 .project-column .project-card:is([data-stamp="starfield"],[data-stamp="folio"]) .prow-head h3{font-size:clamp(28px,3vw,38px)}
 .project-bento>.project-card .prow-head h3{font-size:25px}
-.project-card .project-info>p{font:450 14px/1.65 ProfileMono,monospace;max-width:38ch;max-height:0;overflow:hidden;margin:0;opacity:0;transform:translateY(10px);transition:max-height .85s cubic-bezier(.16,1,.3,1),margin .85s cubic-bezier(.16,1,.3,1),opacity .45s,transform .85s cubic-bezier(.16,1,.3,1)}
+.project-card .project-info>p{font:450 14px/1.65 ProfileMono,monospace;max-width:38ch;max-height:0;overflow:hidden;margin:0;opacity:0;transform:translateY(10px);transition:max-height 72ms cubic-bezier(.3,0,.2,1),margin 72ms cubic-bezier(.3,0,.2,1),opacity 64ms,transform 72ms cubic-bezier(.3,0,.2,1)}
 .project-card:is(:hover,:focus-within) .project-info>p{max-height:12em;margin-top:12px;opacity:1;transform:none}
 @media(hover:none){
  .project-card .project-info{bottom:56px;pointer-events:auto}

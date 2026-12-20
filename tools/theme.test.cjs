@@ -69,9 +69,10 @@ test('current pages include the theme controls and both Fuji images', () => {
     assert.equal([...html.matchAll(/data-theme-toggle/g)].length, 1, file);
   }
   const html = readFileSync(resolve(root, 'index.html'), 'utf8');
-  for (const theme of ['day', 'night']) {
-    const source = html.match(new RegExp(`<img class="featimg hero-${theme}" src="([^"]+)"`));
-    assert.ok(source, `${theme} hero is included`);
-    assert.ok(existsSync(resolve(root, source[1])), `${theme} hero asset exists`);
+  assert.doesNotMatch(html, /<img [^>]*src="[^"]*hero-options/);
+  for (const variant of ['day', 'night', 'day-portrait', 'night-portrait']) {
+    const file = `assets/hero-options/fuji-${variant}.webp`;
+    assert.ok(html.includes(`url('/${file}')`), file);
+    assert.ok(existsSync(resolve(root, file)), file);
   }
 });

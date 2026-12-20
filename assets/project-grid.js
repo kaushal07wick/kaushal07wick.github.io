@@ -25,6 +25,8 @@
     copy.replaceChildren(info);
     const recording = card.querySelector('.project-demo-template');
     demo.replaceChildren(...(recording ? [recording.content.cloneNode(true)] : []));
+    const video = demo.querySelector('video[data-poster]');
+    if (video) video.poster = video.dataset.poster;
     stack.replaceChildren(card.querySelector('.project-stack-template').content.cloneNode(true));
     (card.dataset.stamp === 'edition' ? content : visual).append(stack);
     selected = card; opener = trigger;
@@ -35,9 +37,9 @@
     close.focus({ preventScroll: true });
     if (!reduced.matches && artwork.animate) {
       flight = artwork.animate([
-        { transform: 'translateY(22px) scale(.96)', opacity: 0 },
+        { transform: 'translateY(10px) scale(.98)', opacity: 0 },
         { transform: 'translateY(0) scale(1)', opacity: 1 }
-      ], { duration: 800, easing: 'cubic-bezier(.16,1,.3,1)' });
+      ], { duration: 40, easing: 'ease-out' });
     }
   }
   cards.forEach(card => {
