@@ -75,6 +75,8 @@ html.fx-on .stamp-dialog,html.fx-on .stamp-dialog *,.stamp-dialog::backdrop{curs
 .stamp-dialog-copy .prow-links{gap:10px;font:500 11px/1.3 ProfileMono,monospace;margin:22px 0 0}
 .stamp-dialog-copy .prow-links a{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:44px;padding:0 16px;border:1px solid #24251f35;border-radius:8px;color:#30332b;background:transparent;text-decoration:none;transition:transform 64ms,background 64ms,box-shadow 64ms}
 .stamp-dialog-copy .prow-links a:first-child{background:var(--detail-accent);color:#fffdf6;border-color:var(--detail-accent);box-shadow:0 2px 0 #24251f13}
+.stamp-dialog-copy .app-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stamp-dialog-copy .app-links a{gap:6px;padding-inline:4px;text-align:center}
 .stamp-dialog-copy .prow-links a:hover{transform:translateY(-2px);box-shadow:0 4px 10px #24251f12}.stamp-dialog-copy .prow-links .ico{width:18px;height:18px}.stamp-dialog-copy .prow-links .detail-icon{width:16px;height:16px}
 .stamp-dialog-stack{margin-top:16px}
 .project-stack{display:flex;align-items:center;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
@@ -99,6 +101,7 @@ html.fx-on .stamp-dialog,html.fx-on .stamp-dialog *,.stamp-dialog::backdrop{curs
 .project-demo video{display:block;width:100%;height:auto;background:#09090b;border-radius:9px;border:1px solid #24251f28}
 @media(min-width:651px){.stamp-dialog[open] .stamp-dialog-copy{animation:project-notes-in 40ms ease-out both}@keyframes project-notes-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}}
 @media(max-width:1050px){
+ .stamp-dialog-copy .app-links{grid-template-columns:repeat(2,minmax(0,1fr))}
  .project-bento,.project-featured,.project-column{gap:20px}
  .project-card .project-info>p{font-size:12px}
  .project-card .project-info{left:16px;right:16px}

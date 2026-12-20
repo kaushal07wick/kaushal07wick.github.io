@@ -125,22 +125,25 @@ test('the recording is mounted only on open, paused on close, and absent for pro
   assert.equal(p.video.pauses, 1);
   assert.equal(p.demo.children.length, 0);
   p.card.hasRecording = false;
-  p.card.dataset.stamp = 'noir';
+  p.card.dataset.stamp = 'river';
   p.open();
-  assert.equal(p.dialog.dataset.stamp, 'noir');
+  assert.equal(p.dialog.dataset.stamp, 'river');
   assert.equal(p.demo.children.length, 0);
   p.dialog.close();
   assert.equal(p.video.pauses, 1);
 
   const html = readFileSync(resolve(root, 'index.html'), 'utf8');
   const demos = [...html.matchAll(/<template class="project-demo-template">([\s\S]*?)<\/template>/g)];
-  assert.equal(demos.length, 2);
+  assert.equal(demos.length, 4);
   for (const [, template] of demos) {
     assert.match(template, /<video controls playsinline preload="none"/);
     assert.doesNotMatch(template, /autoplay/);
+    const poster = template.match(/data-poster="([^"]+)"/)[1];
+    const clip = template.match(/<source src="([^"]+\.mp4)"/)[1];
+    for (const file of [poster, clip]) assert.ok(existsSync(resolve(root, file)), file);
   }
-  assert.match(demos[0][1], /assets\/projects\/osmogrep-cli.mp4/);
-  assert.match(demos[1][1], /assets\/projects\/pinpoint-scan.mp4/);
+  assert.match(html, /<source src="assets\/projects\/osmogrep-cli\.mp4"/);
+  assert.match(html, /<source src="assets\/projects\/pinpoint-scan\.mp4"/);
   assert.equal((html.match(/<video\b/g) || []).length, demos.length);
   assert.match(html, /<dialog [^>]*id="projectDialog"/);
 });
@@ -243,16 +246,25 @@ test('Folio joins the main stamps with its own art, real mark, public link and c
   for(const tech of ['Rust','Tauri','Svelte'])assert.match(folio,new RegExp('<span>'+tech+'<'));
 });
 
-test('published desktop apps link to their sites and install sections from the details dialog', () => {
+test('desktop app details include the matching demo, install help and platform downloads', () => {
   const html = readFileSync(resolve(root, 'index.html'), 'utf8');
   const projects = JSON.parse(readFileSync(resolve(root, 'projects/index.json'), 'utf8'));
   const cards = html.match(/<article class="prow project-card"[\s\S]*?<\/article>/g);
-  for (const [name, host, anchor] of [['Folio', 'folio', '#download'], ['Vibe Notch', 'vibenotch', '#install']]) {
+  for (const [name, host, anchor, clip, installers] of [
+    ['Folio', 'folio', '#download', 'folio-showcase', ['darwin-aarch64.dmg', 'darwin-x86_64.dmg', 'windows-x86_64.exe']],
+    ['Vibe Notch', 'vibenotch', '#install', 'vibe-notch-approval', ['UNSIGNED-BETA.dmg']]
+  ]) {
     const card = cards.find(card => card.includes(`Open ${name} details`));
     const url = `https://${host}.frommybalcony.com/`;
     assert.equal(projects.find(p => p.name === name).live, url);
     assert.ok(card.includes(`href="${url}"`));
     assert.ok(card.includes(`href="${url}${anchor}"`));
+    assert.ok(card.includes(`<source src="assets/projects/${clip}.mp4"`));
+    const links = [...card.matchAll(/href="([^"]+)" download aria-label="Download /g)].map(m => m[1]);
+    assert.equal(links.length, installers.length);
+    for (const file of installers) {
+      assert.ok(links.some(link => link.startsWith(url + 'downloads/') && link.endsWith(file)), file);
+    }
     assert.match(card, /project-detail project-release"><strong>Live<\/strong>/);
     if (name === 'Vibe Notch') assert.match(card, /Unsigned beta/);
   }
